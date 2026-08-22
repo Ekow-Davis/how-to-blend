@@ -7,145 +7,628 @@ hours: 55
 icon: Bone
 demo: rig
 demo_label: DRAG THE CONTROL · RECORD · PLAY
-summary: >
-  The bridge between a static model and a moving one.
-why: >
-  The most technical domain in the roadmap — expect it to feel harder than everything
-  before it. Its hard prerequisite is topology, not sculpting: a rig needs joint loops
-  that already exist in the mesh.
+summary: 'The bridge between a static model and a moving one.
+
+  '
+why: 'The most technical domain in the roadmap — expect it to feel harder than everything
+  before it. Its hard prerequisite is topology, not sculpting: a rig needs joint loops that
+  already exist in the mesh.
+
+  '
 unlocks:
-  - A character that deforms cleanly when animated
-  - Controls an animator can actually grab
+- A character that deforms cleanly when animated
+- Controls an animator can actually grab
 prereqs:
-  - id: "02"
-    label: 02.4 Topology
-    type: hard
-  - id: "03"
-    label: 03.4 Retopology
-    type: soft
+- id: '02'
+  label: 02.4 Topology
+  type: hard
+- id: '03'
+  label: 03.4 Retopology
+  type: soft
 topics:
-  - num: "08.1"
-    id: rigging.armature-basics
-    title: Armature Basics
-    hours: 10
-    summary: Bones, hierarchy, and naming that is functional rather than cosmetic.
-    why: >
-      Understanding that edit mode defines the rest state and pose mode defines
-      deviations from it removes most early confusion about why a change did not stick.
-    lessons:
-      - label: Bones — head, tail, roll
-        note: Roll defines rotation axis; inconsistent roll makes animation confusing later.
-      - label: The three armature modes
-        note: Object places it, Edit builds the rest state, Pose deviates from it.
-      - label: Parenting and hierarchy
-        note: Connected chains versus unconnected parents — this hierarchy is the rig's structure.
-      - label: Naming conventions
-        note: .L / .R is functional — mirroring, pose flipping and Rigify all depend on it.
-    checkpoint: A symmetrical 6-bone arm chain built with correct naming and mirroring.
-  - num: "08.2"
-    id: rigging.skinning
-    title: Skinning
-    hours: 14
-    summary: Weight painting, and where automatic weights predictably fail.
-    why: >
-      Weight painting is a visual interface for editing numbers. Knowing it is numeric
-      data underneath makes the tool far less mysterious — and makes it obvious why a
-      vertex influenced by three bones behaves as it does.
-    lessons:
-      - label: Automatic weights
-        note: 80% of the way, then broken at shoulders, hips, jaw and armpits.
-      - label: Vertex groups
-        note: Each bone has a group; each vertex carries a 0–1 weight. That is all it is.
-      - label: Brush, blur, normalise, levels
-        note: Blur fixes hard creases; unnormalised weights make geometry shrink or explode.
-      - label: Diagnosing deformation failures
-        note: Pinching is blending, candy-wrapper is a single twisting bone, stray influence is a group too wide.
-    checkpoint: An arm that bends 90° at the elbow with no volume collapse.
-  - num: "08.3"
-    id: rigging.constraints-ik
-    title: Constraints & IK
-    hours: 12
-    summary: IK versus FK — the distinction you can drag in the demo above.
-    why: >
-      Legs are almost always IK because feet need to stay planted; arms are frequently
-      FK for free motion and IK when interacting with something. Production rigs
-      provide both and let the animator switch.
-    lessons:
-      - label: IK versus FK
-        note: FK rotates down the chain; IK positions the extremity and solves backwards.
-      - label: Pole targets
-        note: Without one, elbows and knees flip unpredictably mid-animation.
-      - label: Copy and Limit constraints
-        note: Inherited rotation, locked location, and joints that cannot bend impossibly.
-      - label: Drivers
-        note: A rig can contain logic, not just structure.
-    checkpoint: A leg with working IK and a pole target that never flips.
-  - num: "08.4"
-    id: rigging.rigify
-    title: Rigify
-    hours: 12
-    summary: Meta-rig to generated rig, and fixing generation errors.
-    why: >
-      Using Rigify is not a shortcut to be embarrassed about — hand-building a full
-      production rig is weeks of specialist work. The quality of the result is almost
-      entirely determined by how carefully the meta-rig is placed.
-    lessons:
-      - label: Meta-rig placement
-        note: A knee marker slightly wrong produces a rig that bends in the wrong place.
-      - label: The generated rig
-        note: IK/FK switching, pole targets, foot rolls — and which controls not to touch.
-      - label: Bone collections and layers
-        note: Show only the face controls, or only the left arm, instead of a thicket.
-      - label: Custom bone shapes
-        note: Not cosmetic — a rig you can grab confidently is measurably faster to animate.
-      - label: Fixing generation errors
-        note: Failures are reported explicitly and usually trace back to the meta-rig.
-    checkpoint: A generated Rigify rig fully posed into a running pose.
-  - num: "08.5"
-    id: rigging.shape-keys
-    title: Shape Keys & Face
-    hours: 7
-    tag: recommended
-    summary: When shape change beats rotation.
-    why: >
-      Facial animation relies on shape keys heavily while limbs rely on bones, because
-      the deformation is about shape rather than rotation.
-    lessons:
-      - label: Shape keys
-        note: Alternative mesh shapes blended 0–1 — a smile, a blink, a clenched fist.
-      - label: Drivers linking sliders to shapes
-        note: The animator moves one control and the expression follows.
-      - label: Corrective shape keys
-        note: Sculpt the fix by hand, drive it to appear only at that joint angle.
-    checkpoint: A blink and a smile driven by two custom sliders.
+- num: '08.1'
+  id: rigging.armature-basics
+  title: Armature Basics
+  hours: 10
+  summary: Bones, hierarchy, and naming that is functional rather than cosmetic.
+  why: 'Understanding that edit mode defines the rest state and pose mode defines deviations
+    from it removes most early confusion about why a change did not stick.
+
+    '
+  lessons:
+  - label: Bones — head, tail, roll
+    note: Roll defines rotation axis; inconsistent roll makes animation confusing later.
+    what: >-
+      A bone has a head (its base), a tail (its tip), and a roll — the rotation around its
+      own length. Head and tail set position and direction; roll decides which way the bone
+      considers 'up', and therefore which axis an animator's rotation control turns around.
+      Inconsistent roll across a chain makes an arm that bends sensibly on one bone and diagonally
+      on the next, which is confusing to animate and tedious to fix later.
+    tools:
+    - name: Add bone
+      shortcut: Shift+A in Edit Mode on an armature
+    - name: Extrude bone
+      shortcut: E — creates a connected child
+    - name: Recalculate Roll
+      shortcut: Ctrl+N in Edit Mode
+    - name: Axes overlay
+      where: Armature Data ▸ Viewport Display ▸ Axes — see roll directly
+    practice: >-
+      Build a three-bone arm, turn on the axes overlay, and deliberately misalign one bone's
+      roll. Pose it and watch that joint rotate on a different plane from its neighbours.
+    understood: >-
+      You check roll with the axes overlay before skinning, and you use Recalculate Roll on
+      a chain rather than fixing bones individually.
+    pitfall: >-
+      Ignoring roll because the rest pose looks fine. Roll has no visible effect until you
+      rotate the bone, so the problem surfaces during animation when it is expensive to fix.
+  - label: The three armature modes
+    note: Object places it, Edit builds the rest state, Pose deviates from it.
+    what: >-
+      An armature has three modes doing three different jobs. Object Mode places the armature
+      in the world like any other object. Edit Mode builds the skeleton — where bones are,
+      how long, how connected — and this defines the rest pose the mesh is bound to. Pose
+      Mode moves bones away from that rest pose, and it is the only one an animator should
+      ever be in. Editing in the wrong mode is a common and confusing error.
+    tools:
+    - name: Mode switching
+      shortcut: Tab for Edit, Ctrl+Tab for Pose
+    - name: Rest / Pose Position
+      where: Armature Data Properties ▸ Skeleton — toggle what the mesh follows
+    - name: Clear pose transforms
+      shortcut: Alt+G, Alt+R, Alt+S in Pose Mode
+    - name: Apply Pose as Rest Pose
+      where: Pose ▸ Apply — destructive, changes the bind
+    practice: >-
+      Pose a rig, then switch to Edit Mode and observe that the bones snap back to rest. Understanding
+      that these are two separate states is the whole lesson.
+    understood: You know which mode you are in without looking, and Alt+G/R/S to clear a pose
+      is reflex.
+    pitfall: >-
+      Editing bone positions in Edit Mode after skinning. It changes the rest pose the weights
+      were computed against, and the mesh deforms wrongly from then on.
+  - label: Parenting and hierarchy
+    note: Connected chains versus unconnected parents — this hierarchy is the rig's structure.
+    what: >-
+      How bones relate. A connected bone's head is locked to its parent's tail, which is right
+      for a limb chain. An unconnected parent-child relationship means the child follows the
+      parent's movement but can sit anywhere — right for a head on a neck, or fingers on a
+      palm. This hierarchy is the rig's actual structure: rotating a shoulder should carry
+      the whole arm, and that only happens if the hierarchy says so.
+    tools:
+    - name: Parent bone
+      shortcut: Ctrl+P in Edit Mode ▸ Keep Offset or Connected
+    - name: Clear parent
+      shortcut: Alt+P
+    - name: Relations panel
+      where: Bone Properties ▸ Relations ▸ Parent and Connected
+    - name: Outliner
+      where: Read the hierarchy as a tree
+    practice: >-
+      Build a hand: a palm bone with five unconnected finger chains parented to it. Rotate
+      the palm and confirm every finger follows.
+    understood: >-
+      You decide connected versus unconnected per joint based on whether the two should share
+      a point in space.
+    pitfall: >-
+      Connecting everything because it looks tidier. A connected bone cannot be moved independently,
+      which makes things like a floating head control impossible.
+  - label: Naming conventions
+    note: .L / .R is functional — mirroring, pose flipping and Rigify all depend on it.
+    what: >-
+      Bone names ending in .L and .R are not cosmetic — Blender uses them functionally. Symmetrise
+      mirrors a half-built rig by matching names. Pose flipping copies a pose from left to
+      right. Rigify depends on them entirely. Adopting the convention from the first bone
+      costs nothing; retrofitting it to a finished rig is tedious and error-prone.
+    tools:
+    - name: Naming
+      where: upper_arm.L, upper_arm.R — the suffix is what matters
+    - name: Symmetrize
+      where: Armature ▸ Symmetrize in Edit Mode
+    - name: Auto-name Left/Right
+      where: Armature ▸ Names ▸ Auto-Name Left/Right
+    - name: Batch rename
+      shortcut: Ctrl+F2
+    practice: >-
+      Build one side of a rig with .L suffixes throughout, then Symmetrize. The other side
+      appears named correctly. Then try it with badly-named bones and watch it fail.
+    understood: >-
+      You name bones as you create them, and .L/.R is automatic rather than something you
+      remember to add.
+    pitfall: >-
+      Using _L or -Left instead. Blender matches specific patterns, and a near-miss means
+      Symmetrize and pose flipping silently do nothing.
+  checkpoint: A symmetrical 6-bone arm chain built with correct naming and mirroring.
+- num: '08.2'
+  id: rigging.skinning
+  title: Skinning
+  hours: 14
+  summary: Weight painting, and where automatic weights predictably fail.
+  why: 'Weight painting is a visual interface for editing numbers. Knowing it is numeric data
+    underneath makes the tool far less mysterious — and makes it obvious why a vertex influenced
+    by three bones behaves as it does.
+
+    '
+  lessons:
+  - label: Automatic weights
+    note: 80% of the way, then broken at shoulders, hips, jaw and armpits.
+    what: >-
+      Blender's algorithm for guessing how much each bone should influence each vertex, based
+      on proximity and bone volume. It gets you roughly eighty percent of the way in one click
+      and it reliably breaks in the same places: shoulders, hips, jaw, armpits and anywhere
+      two bones are close to a lot of geometry. Treating it as a starting point rather than
+      a result is the correct expectation.
+    tools:
+    - name: Parent with Automatic Weights
+      shortcut: Select mesh, shift-select armature, Ctrl+P ▸ With Automatic Weights
+    - name: Armature modifier
+      where: What the parenting actually creates
+    - name: Weight Paint mode
+      where: Where the fixing happens
+    - name: Clear and re-parent
+      where: Alt+P then re-parent if the first attempt is badly wrong
+    practice: >-
+      Bind a character with automatic weights and then test every major joint by posing it
+      to an extreme. Make a list of what broke — that list is your weight-painting task list.
+    understood: You expect to fix shoulders and hips and budget time for it, rather than being
+      surprised.
+    pitfall: >-
+      Accepting automatic weights without testing extremes. Problems that are invisible at
+      a 20-degree bend are catastrophic at 90, and animation will find them.
+  - label: Vertex groups
+    note: Each bone has a group; each vertex carries a 0–1 weight. That is all it is.
+    what: >-
+      The underlying mechanism. Each bone has a matching vertex group; each vertex in that
+      group carries a weight from 0 to 1 saying how much that bone moves it. Weight painting
+      is just a brush that edits those numbers. Understanding this makes the whole system
+      concrete: a deformation problem is always a number being wrong on some vertices, and
+      it can always be inspected and corrected directly.
+    tools:
+    - name: Vertex Groups
+      where: Object Data Properties ▸ Vertex Groups
+    - name: Item panel weight
+      shortcut: N in Edit Mode — read and set a selected vertex's weight numerically
+    - name: Weight Paint mode
+      where: Ctrl+Tab with the mesh selected
+    - name: Remove from group
+      where: Edit Mode ▸ the Remove button, for stray influence
+    practice: >-
+      Select a single problem vertex in Edit Mode and read its weights in the N-panel. Set
+      them by hand. Doing this once makes weight painting stop feeling like magic.
+    understood: >-
+      You can diagnose a deformation problem by selecting a vertex and reading its numbers
+      rather than painting hopefully.
+    pitfall: >-
+      Painting on the wrong bone. Weight paint edits the group of whichever bone is active
+      — check which bone is selected before every stroke.
+  - label: Brush, blur, normalise, levels
+    note: Blur fixes hard creases; unnormalised weights make geometry shrink or explode.
+    what: >-
+      The weight-painting toolkit. The brush adds or subtracts weight. Blur softens hard transitions,
+      which is the fix for a crease that looks like a fold in cardboard. Normalise forces
+      every vertex's weights to sum to 1 — unnormalised weights make geometry shrink toward
+      the origin or blow outward when posed. Levels scales weights globally. Blur and Normalise
+      between them fix most problems.
+    tools:
+    - name: Weight Paint brushes
+      where: Draw, Blur, Average, Smear
+    - name: Normalize All
+      where: Weights ▸ Normalize All — with Lock Active if needed
+    - name: Limit Total
+      where: Weights ▸ Limit Total — caps bones per vertex, usually at 4
+    - name: Levels / Smooth
+      where: Weights menu — global adjustments
+    practice: >-
+      Find a joint that creases badly, apply Blur along it, then run Normalize All. Pose it
+      again. Most bad deformations improve substantially from those two operations alone.
+    understood: >-
+      You run Normalize All as routine hygiene, and Blur is your first response to a hard
+      crease.
+    pitfall: >-
+      Painting weights up without normalising. A vertex with weights summing to 1.6 gets pushed
+      further than the bones move, which reads as the mesh exploding at extremes.
+  - label: Diagnosing deformation failures
+    note: >-
+      Pinching is blending, candy-wrapper is a single twisting bone, stray influence is a
+      group too wide.
+    what: >-
+      Reading a broken deformation back to its cause. Pinching at a joint means weights are
+      blending across too narrow a band — blur it. A candy-wrapper twist, where the mesh cinches
+      to a point as a limb rotates, means a single bone is doing all the twisting and the
+      chain needs a dedicated twist bone. Geometry moving that should not means a vertex group
+      extends too far. Each symptom has a specific cause.
+    tools:
+    - name: Weight Paint overlay
+      where: Shows influence as a heat map — blue is 0, red is 1
+    - name: Blur brush
+      where: For pinching
+    - name: Twist bones
+      where: An extra bone in the forearm carrying half the wrist rotation
+    - name: Pose extremes
+      where: Rotate to 90° and beyond — that is where failures appear
+    practice: >-
+      Deliberately create each of the three failures on a test cylinder, then fix each. Building
+      the symptom-to-cause lookup yourself makes it stick better than reading it.
+    understood: You can name the likely cause of a bad deformation before touching the weights.
+    pitfall: >-
+      Fixing symptoms by adding geometry. If the loops are there and it still creases, it
+      is weights — adding more loops makes a denser bad deformation.
+  checkpoint: An arm that bends 90° at the elbow with no volume collapse.
+- num: '08.3'
+  id: rigging.constraints-ik
+  title: Constraints & IK
+  hours: 12
+  summary: IK versus FK — the distinction you can drag in the demo above.
+  why: 'Legs are almost always IK because feet need to stay planted; arms are frequently FK
+    for free motion and IK when interacting with something. Production rigs provide both and
+    let the animator switch.
+
+    '
+  lessons:
+  - label: IK versus FK
+    note: FK rotates down the chain; IK positions the extremity and solves backwards.
+    what: >-
+      Two ways of controlling a chain. Forward kinematics rotates each bone in turn from the
+      root down — rotate the shoulder, then the elbow, then the wrist. Inverse kinematics
+      goes the other way: you position the hand and the solver works out what the shoulder
+      and elbow must do. FK gives beautiful arcs and is right for a free-swinging arm; IK
+      is right whenever the extremity must stay put, like a hand on a table or a foot on the
+      ground.
+    tools:
+    - name: IK constraint
+      where: Bone Constraint Properties ▸ Inverse Kinematics
+    - name: Chain Length
+      where: The IK constraint — how many bones up the chain it solves
+    - name: Rigify IK/FK switch
+      where: Generated rigs expose this as a slider per limb
+    - name: Pose Mode rotation
+      shortcut: R — the FK method
+    practice: >-
+      Animate a hand reaching for and resting on a table twice, once in FK and once in IK.
+      The FK version will slide off the table; that difference is the whole argument.
+    understood: >-
+      You choose per shot based on whether the extremity is planted, and you know that most
+      good rigs offer both.
+    pitfall: >-
+      Using IK for everything. Free-moving limbs animated in IK lose their natural arcs and
+      read as floaty, because the solver has no reason to swing.
+  - label: Pole targets
+    note: Without one, elbows and knees flip unpredictably mid-animation.
+    what: >-
+      An extra target that tells an IK solver which way a joint should bend. Without one,
+      the solver has no way to choose between the many valid solutions and the elbow or knee
+      will flip unpredictably — often mid-animation, producing a sudden snap that is difficult
+      to diagnose. A pole target placed behind the elbow removes the ambiguity permanently.
+    tools:
+    - name: Pole Target
+      where: The IK constraint ▸ Pole Target, usually an empty or a bone
+    - name: Pole Angle
+      where: IK constraint — offsets the resolved rotation, often needs tuning
+    - name: Empty as pole
+      shortcut: Shift+A ▸ Empty, placed behind the joint
+    - name: Rigify
+      where: Generates pole targets automatically
+    practice: >-
+      Build an IK arm without a pole target and rotate it through a full range until the elbow
+      flips. Add a pole target and repeat — the flip is gone.
+    understood: You add a pole target as part of setting up any IK limb, not as a fix after
+      seeing a flip.
+    pitfall: >-
+      Placing the pole target too close to the joint. Small movements then swing the elbow
+      wildly; it belongs a good distance behind the bend.
+  - label: Copy and Limit constraints
+    note: Inherited rotation, locked location, and joints that cannot bend impossibly.
+    what: >-
+      Constraints that add rules rather than solving chains. Copy Rotation makes one bone
+      inherit another's rotation, which is how a twist bone takes half the wrist's turn. Limit
+      Rotation stops a joint bending in impossible directions, so an elbow cannot hyperextend.
+      Limit Location pins something in place. Together they encode anatomy into the rig, so
+      the animator cannot accidentally produce something broken.
+    tools:
+    - name: Copy Rotation
+      where: Bone Constraint Properties, with an Influence slider
+    - name: Limit Rotation
+      where: Bone Constraints — per-axis minimum and maximum
+    - name: Child Of
+      where: Switchable parenting, for a hand picking up an object
+    - name: Influence
+      where: Every constraint has one, and it is keyframeable
+    practice: >-
+      Add Limit Rotation to an elbow so it cannot bend backwards. Then add a forearm twist
+      bone with Copy Rotation at 0.5 influence from the wrist and watch the candy-wrapper
+      problem disappear.
+    understood: >-
+      You add limits to joints that have real-world limits, and Copy Rotation at partial influence
+      is your standard twist solution.
+    pitfall: >-
+      Setting limits too tightly. Animation often needs poses slightly past anatomically comfortable,
+      and an over-constrained rig fights the animator.
+  - label: Drivers
+    note: A rig can contain logic, not just structure.
+    what: >-
+      Expressions that make one property control another. A driver can make a finger curl
+      when a slider moves, make a corrective shape appear as an elbow bends, or make a wheel
+      spin as a car moves forward. This is what turns a rig from a skeleton into a small machine
+      with logic in it — the animator moves one obvious control and several things happen
+      correctly.
+    tools:
+    - name: Add Driver
+      where: Right-click any property ▸ Add Driver
+    - name: Drivers Editor
+      where: An editor type — where the expression and mapping live
+    - name: Custom property
+      where: Bone Properties ▸ Custom Properties — the usual slider source
+    - name: Scripted Expression
+      where: Driver type — for anything beyond a linear relationship
+    practice: >-
+      Add a custom property to a control bone and drive a finger's rotation from it. Then
+      drive three fingers from the same slider for a fist control.
+    understood: >-
+      You add a driver when a relationship is mechanical rather than keyframing both sides,
+      and the Drivers Editor is not intimidating.
+    pitfall: >-
+      Building drivers before the rig is stable. They reference specific bones by name, so
+      renaming or rebuilding breaks them silently.
+  checkpoint: A leg with working IK and a pole target that never flips.
+- num: '08.4'
+  id: rigging.rigify
+  title: Rigify
+  hours: 12
+  summary: Meta-rig to generated rig, and fixing generation errors.
+  why: 'Using Rigify is not a shortcut to be embarrassed about — hand-building a full production
+    rig is weeks of specialist work. The quality of the result is almost entirely determined
+    by how carefully the meta-rig is placed.
+
+    '
+  lessons:
+  - label: Meta-rig placement
+    note: A knee marker slightly wrong produces a rig that bends in the wrong place.
+    what: >-
+      Rigify generates a full production rig from a simplified template you position. All
+      the work is in that positioning: the generated rig's joints go exactly where you put
+      the meta-rig's, so a knee marker slightly above the actual knee produces a character
+      that bends above the knee, and no amount of weight painting fixes it. Careful placement
+      is the entire input to the process.
+    tools:
+    - name: Add meta-rig
+      shortcut: Shift+A ▸ Armature ▸ Human (Meta-Rig)
+    - name: X-Ray
+      shortcut: Alt+Z — see bones through the mesh while placing them
+    - name: Snap to vertex
+      where: Ctrl during a move, with vertex snapping on
+    - name: Symmetry
+      where: Armature ▸ X-Axis Mirror in Edit Mode
+    practice: >-
+      Place a meta-rig on a character with X-ray on, checking every joint from front and side.
+      Then generate and test each joint by bending it — every error traces back to placement.
+    understood: You spend most of your Rigify time on the meta-rig and treat generation as
+      a formality.
+    pitfall: >-
+      Placing joints from the front view only. A knee correct from the front can be well in
+      front of or behind the actual joint in side view.
+  - label: The generated rig
+    note: IK/FK switching, pole targets, foot rolls — and which controls not to touch.
+    what: >-
+      What Rigify produces: a full animation rig with IK/FK switching per limb, pole targets,
+      foot roll controls, layered bone collections and custom control shapes. It also produces
+      internal mechanism bones the animator should never touch — they are on hidden collections
+      for exactly that reason. Knowing which controls are for you and which are plumbing is
+      most of learning to use it.
+    tools:
+    - name: Generate Rig
+      where: Armature Data Properties ▸ Rigify Buttons ▸ Generate Rig
+    - name: Rig Layers / Bone Collections
+      where: The N-panel Item tab on the generated rig
+    - name: IK/FK slider
+      where: Per-limb, in the rig UI panel
+    - name: Re-generate
+      where: Regenerating updates the rig from an edited meta-rig
+    practice: >-
+      Generate a rig and spend an hour just posing with it — switch IK to FK mid-pose, use
+      the foot roll, hide and show collections. Learn the controls before animating with them.
+    understood: >-
+      You can find the IK/FK switch and the foot roll without looking, and you leave mechanism
+      bones alone.
+    pitfall: >-
+      Editing the generated rig directly. Regenerating from the meta-rig discards those edits
+      — changes belong in the meta-rig or in the Rigify parameters.
+  - label: Bone collections and layers
+    note: Show only the face controls, or only the left arm, instead of a thicket.
+    what: >-
+      Named groups of bones with visibility toggles, so an animator can show only the face
+      controls, or only the left arm, instead of navigating a thicket of overlapping shapes.
+      On a full character rig this is the difference between selecting the control you want
+      and repeatedly selecting the one behind it. Rigify sets these up automatically; hand-built
+      rigs should have them too.
+    tools:
+    - name: Bone Collections
+      where: Armature Data Properties ▸ Bone Collections
+    - name: Assign bones
+      where: Pose or Edit Mode ▸ select bones ▸ Assign in the collection panel
+    - name: Rig UI panel
+      where: N-panel ▸ Item — Rigify's generated toggles
+    - name: Hide bones
+      shortcut: H and Alt+H in Pose Mode, for temporary hiding
+    practice: >-
+      On a generated rig, hide everything except the face controls and animate a short expression.
+      Then switch to body-only. The reduction in visual noise is substantial.
+    understood: >-
+      You work with only the relevant collection visible, and hand-built rigs of yours have
+      collections from the start.
+    pitfall: >-
+      Using H to hide bones instead of collections. Hidden bones are easy to lose track of
+      and do not survive as a reusable working state.
+  - label: Custom bone shapes
+    note: Not cosmetic — a rig you can grab confidently is measurably faster to animate.
+    what: >-
+      Replacing the default octahedral bone display with a custom mesh — a circle around a
+      wrist, a cube at a foot, a curved arrow for a rotation control. This is not decoration:
+      a control you can see and click confidently is measurably faster to use than one you
+      have to hunt for, and shape communicates function. Over a long animation the time saved
+      is significant.
+    tools:
+    - name: Custom Object
+      where: Bone Properties ▸ Viewport Display ▸ Custom Object
+    - name: Wireframe display
+      where: Armature Data ▸ Viewport Display ▸ Display As ▸ Wire
+    - name: Scale / rotate the shape
+      where: Bone Properties ▸ Viewport Display — offsets without moving the bone
+    - name: Bone colours
+      where: Bone Collections ▸ colour by side or function
+    practice: >-
+      Replace the controls on a simple rig with shapes you make — circles for rotation, cubes
+      for translation. Animate with it and compare against the default display.
+    understood: >-
+      You give controls shapes that communicate what they do, and you colour left and right
+      differently.
+    pitfall: >-
+      Making shapes so large they overlap each other. Overlapping controls are harder to select
+      than default bones, which defeats the purpose.
+  - label: Fixing generation errors
+    note: Failures are reported explicitly and usually trace back to the meta-rig.
+    what: >-
+      Rigify reports failures explicitly rather than failing silently, and the messages name
+      the bone at fault. Almost every error traces back to the meta-rig — a bone missing from
+      a required chain, an incorrect parent, a limb with the wrong bone count, or a naming
+      mismatch. Reading the error and going back to the meta-rig is the fix; editing the generated
+      rig is not.
+    tools:
+    - name: Info editor
+      where: Switch an area to Info to read the full error text
+    - name: Status bar
+      where: Errors appear briefly at the bottom
+    - name: Rigify Type panel
+      where: Bone Properties ▸ Rigify Type — check each chain's assigned type
+    - name: Start from the stock meta-rig
+      where: Rather than building chains by hand
+    practice: >-
+      Deliberately break a meta-rig — delete a bone from the arm chain — and generate. Read
+      the error, then fix it. Learning to read these messages saves hours later.
+    understood: You read the error text and go to the named bone, rather than regenerating
+      hopefully.
+    pitfall: >-
+      Assuming a generation error means Rigify is broken. It is almost always the meta-rig,
+      and the message usually says exactly where.
+  checkpoint: A generated Rigify rig fully posed into a running pose.
+- num: '08.5'
+  id: rigging.shape-keys
+  title: Shape Keys & Face
+  hours: 7
+  tag: recommended
+  summary: When shape change beats rotation.
+  why: 'Facial animation relies on shape keys heavily while limbs rely on bones, because the
+    deformation is about shape rather than rotation.
+
+    '
+  lessons:
+  - label: Shape keys
+    note: Alternative mesh shapes blended 0–1 — a smile, a blink, a clenched fist.
+    what: >-
+      Stored alternative shapes for the same mesh, blended in from 0 to 1. The base shape
+      is the Basis; each key records vertex positions for one variation — a smile, a blink,
+      a clenched fist, a bulging bicep. They are how facial animation works, because a face's
+      expressions are not rotations of bones but reshapings of a surface.
+    tools:
+    - name: Shape Keys
+      where: Object Data Properties ▸ Shape Keys
+    - name: Add key
+      where: The + button — the first is Basis, subsequent ones are variations
+    - name: Edit a key
+      where: Select it, enter Edit Mode, move vertices
+    - name: Value slider
+      where: 0 to 1 — keyframeable like any property
+    practice: >-
+      Make five facial shape keys on a head — smile, frown, blink left, blink right, mouth
+      open — and blend between them. Combining two at once is where the interesting expressions
+      are.
+    understood: >-
+      You know that shape keys store positions rather than deltas of bone motion, and you
+      can build a small expression set without help.
+    pitfall: >-
+      Adding shape keys after the topology is final but before testing them at full strength.
+      A face with insufficient loops around the mouth cannot produce a convincing smile no
+      matter how the key is sculpted.
+  - label: Drivers linking sliders to shapes
+    note: The animator moves one control and the expression follows.
+    what: >-
+      Connecting a shape key's value to a rig control, so the animator moves a visible control
+      and the expression follows. Without this, facial animation means hunting through a list
+      of sliders in a properties panel — workable but slow and disconnected from the character.
+      With it, the face is animated the same way the body is, by grabbing things in the viewport.
+    tools:
+    - name: Add Driver
+      where: Right-click the shape key value ▸ Add Driver
+    - name: Custom property on a control bone
+      where: The usual driver input
+    - name: Transform Channel
+      where: Driver variable type — drive from a bone's actual movement
+    - name: Drivers Editor
+      where: Tune the mapping curve
+    practice: >-
+      Drive a smile shape key from the vertical position of a control bone near the mouth.
+      Move the bone up and watch the smile appear — this is how production face rigs work.
+    understood: >-
+      You expose shape keys through viewport controls rather than expecting an animator to
+      use the properties panel.
+    pitfall: >-
+      Driving from a bone's raw location without limiting it. The shape then continues past
+      1.0 into distortion — clamp the driver's range.
+  - label: Corrective shape keys
+    note: Sculpt the fix by hand, drive it to appear only at that joint angle.
+    what: >-
+      A shape key that appears only at a specific joint angle, to fix a deformation that weights
+      alone cannot solve. A shoulder raised to ninety degrees may collapse no matter how carefully
+      weighted; the fix is to sculpt what it should look like at that angle and drive that
+      shape to blend in as the joint approaches it. This is the standard professional answer
+      to deformation that weight painting cannot reach.
+    tools:
+    - name: Shape key + driver
+      where: Driven by the joint's rotation via a Transform Channel variable
+    - name: Corrective Smooth modifier
+      where: A cheaper partial alternative for mild cases
+    - name: Edit in pose
+      where: Sculpt the corrective while the rig is posed to that angle
+    - name: Driver curve
+      where: Ease the blend in so it does not pop
+    practice: >-
+      Pose a shoulder to its worst angle, sculpt a corrective shape that fixes the collapse,
+      and drive it from the shoulder's rotation. Check that it blends in smoothly rather than
+      snapping.
+    understood: >-
+      You reach for a corrective when weights have plateaued, rather than continuing to paint
+      indefinitely.
+    pitfall: >-
+      Driving it linearly from zero, so the correction is partly applied at rest and subtly
+      distorts the neutral pose. It should stay at zero until the joint is well into its range.
+  checkpoint: A blink and a smile driven by two custom sliders.
 tasks:
-  - level: easy
-    label: Rig a single hinge — a swinging lamp arm or a door
-    proves: Bone creation, parenting, posing
-  - level: medium
-    label: Rig a hand and curl the fingers into a convincing fist
-    proves: Hierarchies and weight cleanup on small joints
-  - level: hard
-    label: Rig a full humanoid and pose a punch with no pinching at any joint
-    proves: Weight painting under real deformation stress
-diagnostic: >
-  Easy and hard fine but medium stiff? That is a reference gap, not a rigging gap —
-  film your own hand and match it rather than guessing from memory. If joints tear or
-  spike, it is weight painting (08.2). If limbs bend the wrong way, it is pole targets
-  (08.3).
+- level: easy
+  label: Rig a single hinge — a swinging lamp arm or a door
+  proves: Bone creation, parenting, posing
+- level: medium
+  label: Rig a hand and curl the fingers into a convincing fist
+  proves: Hierarchies and weight cleanup on small joints
+- level: hard
+  label: Rig a full humanoid and pose a punch with no pinching at any joint
+  proves: Weight painting under real deformation stress
+diagnostic: 'Easy and hard fine but medium stiff? That is a reference gap, not a rigging gap
+  — film your own hand and match it rather than guessing from memory. If joints tear or spike,
+  it is weight painting (08.2). If limbs bend the wrong way, it is pole targets (08.3).
+
+  '
 resources:
-  - title: Blender Manual — Rigging
-    url: ""
-    kind: docs
-    cost: free
-    verify: true
-  - title: CGDive — rigging & weight painting
-    url: ""
-    kind: video
-    cost: free
-    verify: true
+- title: Blender Manual — Rigging
+  url: ''
+  kind: docs
+  cost: free
+  verify: true
+- title: CGDive — rigging & weight painting
+  url: ''
+  kind: video
+  cost: free
+  verify: true
 gallery:
-  - slot: rigging-weights
-    caption: Weight paint on a shoulder before and after correction.
-  - slot: rigging-punch
-    caption: The full humanoid punch pose — no pinching at any joint.
+- slot: rigging-weights
+  caption: Weight paint on a shoulder before and after correction.
+- slot: rigging-punch
+  caption: The full humanoid punch pose — no pinching at any joint.

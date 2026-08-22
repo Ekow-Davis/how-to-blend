@@ -22,7 +22,7 @@ import TopNav from "@/components/ui/TopNav.vue";
         <nav class="foot__links mono" aria-label="Footer">
           <RouterLink to="/roadmap">Roadmap</RouterLink>
           <RouterLink to="/why-this-order">Why this order</RouterLink>
-          <RouterLink to="/hardware">Hardware</RouterLink>
+          <RouterLink to="/hardware">About Blender &amp; hardware</RouterLink>
           <RouterLink to="/about">About &amp; licences</RouterLink>
         </nav>
       </div>

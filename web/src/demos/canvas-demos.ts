@@ -20,6 +20,10 @@ interface Tokens {
   mid: string;
   light: string;
   dark: string;
+  /** Subject colours — see the note in tokens() below. */
+  warm: string;
+  warmDeep: string;
+  cool: string;
 }
 
 function tokens(el: Element): Tokens {
@@ -28,6 +32,12 @@ function tokens(el: Element): Tokens {
     cs.getPropertyValue(n).trim() || fallback;
   return {
     ink: read("--color-text", "#201e1d"),
+    // Subject colours. The demos previously drew every subject in neutral greys,
+    // which made them read as diagrams rather than as renders — these give each
+    // pad an actual palette while still coming from the token sheet.
+    warm: read("--color-accent-400", "#f0a445"),
+    warmDeep: read("--color-accent-600", "#c2620a"),
+    cool: read("--color-accent-2", "#2a5da8"),
     accent: read("--color-accent", "#ec3013"),
     mid: read("--color-neutral-400", "#bab6b6"),
     light: read("--color-neutral-200", "#eae7e7"),
@@ -125,7 +135,8 @@ export function sculptPad(
       }
     }
     ctx.closePath();
-    ctx.fillStyle = retopo ? t.light : t.mid;
+    // Retopologised reads as a cool, structured mesh; the raw sculpt as warm clay.
+    ctx.fillStyle = retopo ? "#9fc0ea" : "#c98a63";
     ctx.fill();
     ctx.lineWidth = 2;
     ctx.strokeStyle = t.ink;
@@ -269,7 +280,8 @@ export function renderPad(
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = t.light;
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = t.mid;
+    // Warm floor rather than grey — the render pad is about how light behaves.
+    ctx.fillStyle = "#d8c3a6";
     ctx.fillRect(0, h * 0.72, w, h * 0.28);
 
     const cx = w / 2;
@@ -293,9 +305,11 @@ export function renderPad(
     }
 
     const bg = ctx.createRadialGradient(cx - r * 0.4, cy - r * 0.5, r * 0.1, cx, cy, r);
-    bg.addColorStop(0, "#f8f4f4");
-    bg.addColorStop(engine === "cycles" ? 0.75 : 0.9, t.mid);
-    bg.addColorStop(1, t.dark);
+    bg.addColorStop(0, "#fff4e2");
+    // Cycles rolls off through a warm midtone into a cool shadow; Eevee's
+    // approximation holds its midtone much later, which is the visible tell.
+    bg.addColorStop(engine === "cycles" ? 0.75 : 0.9, engine === "cycles" ? "#e0a25c" : "#cbb9a4");
+    bg.addColorStop(1, "#3d4a63");
     ctx.fillStyle = bg;
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -496,6 +510,50 @@ interface Shard {
   rot: number;
 }
 
+/**
+ * Per-shard colour for the compositing demo.
+ *
+ * The point of the raw/composited wipe is to show what a grade actually does, and
+ * that is invisible on flat grey blocks. So each shard gets a hue from a small
+ * palette and the two sides of the wipe treat it differently:
+ *
+ *   raw  — the hue at low saturation and flat lightness, no shading. This is what
+ *          an ungraded render out of the engine looks like: correct, and dead.
+ *   comp — the same hue saturated, with a warm-to-cool vertical ramp per shard,
+ *          a lit top edge and a rim. Same geometry, same colours underneath.
+ *
+ * Hues are spaced around the wheel from a fixed offset so the set reads as a
+ * deliberate palette rather than as random confetti, and the sequence is stable
+ * between renders because it is derived from the index.
+ */
+const SHARD_HUES = [24, 38, 8, 196, 210, 52, 168, 340];
+
+function shardHue(i: number): number {
+  return SHARD_HUES[i % SHARD_HUES.length];
+}
+
+/** Ungraded: the hue is there, but flat and desaturated. */
+function rawFill(i: number): string {
+  return `hsl(${shardHue(i)} 22% 63%)`;
+}
+
+/** Graded: saturated, with a light-to-shadow ramp across the shard. */
+function compFill(
+  ctx: CanvasRenderingContext2D,
+  i: number,
+  w: number,
+  h: number
+): CanvasGradient {
+  const hue = shardHue(i);
+  const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+  // warm, bright key on the upper-left of each piece
+  g.addColorStop(0, `hsl(${hue + 8} 82% 68%)`);
+  g.addColorStop(0.55, `hsl(${hue} 72% 52%)`);
+  // cool shadow side — the classic warm-key/cool-shadow grade from 10.3
+  g.addColorStop(1, `hsl(${hue - 26} 46% 30%)`);
+  return g;
+}
+
 export function shatterPad(
   canvas: HTMLCanvasElement,
   opts: { onSettled?: () => void } = {}
@@ -566,32 +624,34 @@ export function shatterPad(
     ctx.fillStyle = mode === "comp" ? t.dark : t.light;
     ctx.fillRect(0, 0, w, h);
 
-    for (const s of shards) {
+    shards.forEach((s, i) => {
       ctx.save();
       ctx.translate(s.x + s.ox + s.w / 2, s.y + s.oy + s.h / 2);
       ctx.rotate(s.rot);
       ctx.beginPath();
-      s.poly.forEach((p, i) =>
-        i
+      s.poly.forEach((p, k) =>
+        k
           ? ctx.lineTo(p[0] - s.w / 2, p[1] - s.h / 2)
           : ctx.moveTo(p[0] - s.w / 2, p[1] - s.h / 2)
       );
       ctx.closePath();
+
       if (mode === "comp") {
-        ctx.fillStyle = "rgba(255,255,255,0.30)";
+        ctx.fillStyle = compFill(ctx, i, s.w, s.h);
         ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = t.accent;
+        // A bright rim on the lit edge — the separation a grade buys you.
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `hsl(${shardHue(i) + 14} 92% 76%)`;
         ctx.stroke();
       } else {
-        ctx.fillStyle = t.mid;
+        ctx.fillStyle = rawFill(i);
         ctx.fill();
         ctx.lineWidth = 1;
-        ctx.strokeStyle = t.dark;
+        ctx.strokeStyle = "rgba(40,38,36,0.45)";
         ctx.stroke();
       }
       ctx.restore();
-    }
+    });
 
     if (mode === "comp") {
       const gr = ctx.createRadialGradient(

@@ -49,7 +49,10 @@ const SQUISH_DELAY: Record<string, string> = {
 .mark {
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: clamp(46px, 10.5vw, 164px);
+  /* Sized from a variable so a container can override it. The hero is a two-column
+     layout, where a raw vw value overflows the column and collides with whatever is
+     beside it — LandingPage sets --wm-size for exactly that reason. */
+  font-size: var(--wm-size, clamp(46px, 10.5vw, 164px));
   line-height: 0.86;
   letter-spacing: -0.045em;
   margin: 0 0 30px;

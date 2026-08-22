@@ -1,4 +1,4 @@
-id: "06"
+id: '06'
 slug: rendering
 title: Rendering
 tier: domain
@@ -7,123 +7,475 @@ hours: 32
 icon: Aperture
 demo: render
 demo_label: SAMPLES vs TIME · DENOISE · EEVEE vs CYCLES
-summary: >
-  How the image actually gets made — and how to make it on the hardware you have.
-why: >
-  How the work gets delivered, and deliberately not a prerequisite for animation,
-  which is judged in the viewport. Contains the optimisation topic that low-spec
-  hardware depends on — treat 06.3 as essential, not optional.
+summary: 'How the image actually gets made — and how to make it on the hardware you have.
+
+  '
+why: 'How the work gets delivered, and deliberately not a prerequisite for animation, which
+  is judged in the viewport. Contains the optimisation topic that low-spec hardware depends
+  on — treat 06.3 as essential, not optional.
+
+  '
 unlocks:
-  - Frames that finish in a time you can actually afford
-  - A scene that would not render at all, rendering
+- Frames that finish in a time you can actually afford
+- A scene that would not render at all, rendering
 prereqs:
-  - id: "05"
-    label: 05 Lighting
-    type: hard
-  - id: "04"
-    label: 04 Materials
-    type: soft
+- id: '05'
+  label: 05 Lighting
+  type: hard
+- id: '04'
+  label: 04 Materials
+  type: soft
 topics:
-  - num: "06.1"
-    id: rendering.engines
-    title: Engines
-    hours: 8
-    summary: Eevee versus Cycles — speed against physical truth.
-    why: >
-      The real skill is not memorising which engine is "better" — it is reading a
-      scene and predicting which engine's approximations will show. Choose per shot,
-      not out of habit.
-    lessons:
-      - label: How each engine works
-        note: Rasterised approximation versus traced light — the same category as a game engine.
-      - label: What Eevee fakes
-        note: Reflections, refraction and indirect light, each with a situation where it breaks.
-      - label: Choosing per project
-        note: Eevee is your default on low-VRAM hardware; a glass-on-a-windowsill shot needs Cycles.
-    checkpoint: Render the same scene in both, and articulate three visible differences.
-  - num: "06.2"
-    id: rendering.settings
-    title: Samples, Noise & Denoising
-    hours: 8
-    summary: The cost curve you can drag in the demo above.
-    why: >
-      Noise is a symptom of insufficient information, not a bug. The actual skill is
-      finding where the line sits: enough samples that the denoiser has real data,
-      not so many that you spend render time on cleanliness it would have handled free.
-    lessons:
-      - label: Samples and noise
-        note: Noise halves for roughly four times the samples; render time scales with sample count.
-      - label: Denoising
-        note: A denoiser is guessing — at very low samples it blurs detail into a waxy flatness.
-      - label: Resolution percentage
-        note: Test-render at 25–50% while decisions are still being made. It costs nothing.
-    checkpoint: Find the lowest sample count that still looks clean after denoising.
-  - num: "06.3"
-    id: rendering.optimisation
-    title: Optimisation
-    hours: 10
-    summary: Essential on low-spec hardware — not an optional extra.
-    why: >
-      On a low-VRAM laptop this is the difference between concluding "Blender doesn't
-      work for me" and correctly diagnosing "this specific scene needs CPU today".
-    hardware_note: >
-      GPU rendering does not degrade gracefully when a scene exceeds VRAM — it fails
-      outright. CPU rendering falls back to system RAM and will often still complete.
-    lessons:
-      - label: GPU versus CPU compute
-        note: GPU fails outright past VRAM; CPU leans on system RAM and finishes, slowly.
-      - label: The Simplify panel
-        note: Cap viewport subdivision separately from render — it costs final quality nothing.
-      - label: Instancing
-        note: A thousand linked duplicates cost roughly one mesh. Alt+D, not Shift+D.
-      - label: Texture resolution discipline
-        note: 4K on a background prop is VRAM spent on pixels nobody will resolve.
-      - label: Persistent data and image sequences
-        note: A crash on frame 340 should cost frame 340, not the two hours before it.
-    checkpoint: Take a scene that will not render and make it render, documenting what you changed.
-  - num: "06.4"
-    id: rendering.output-colour
-    title: Output & Colour
-    hours: 6
-    summary: Formats, passes, and why raw renders look washed out.
-    why: >
-      Colour management is responsible for more "why does my render look wrong"
-      moments than any actual lighting mistake. Switching view transform is often the
-      single biggest visual upgrade available, ahead of any light you could add.
-    lessons:
-      - label: PNG versus OpenEXR
-        note: EXR holds far more per pixel and can carry multiple passes in one file.
-      - label: Standard, Filmic, AgX
-        note: Standard clips to flat white; the others roll off like film and the human eye.
-      - label: Render passes
-        note: Introduced here, used properly in Domain 10's compositor.
-    checkpoint: Output an EXR with separate passes and reassemble it.
+- num: '06.1'
+  id: rendering.engines
+  title: Engines
+  hours: 8
+  summary: Eevee versus Cycles — speed against physical truth.
+  why: 'The real skill is not memorising which engine is "better" — it is reading a scene
+    and predicting which engine''s approximations will show. Choose per shot, not out of habit.
+
+    '
+  lessons:
+  - label: How each engine works
+    note: Rasterised approximation versus traced light — the same category as a game engine.
+    what: >-
+      Eevee rasterises: it draws geometry to the screen and approximates lighting with the
+      same techniques a game engine uses, which is why it renders in milliseconds. Cycles
+      path-traces: it fires rays from the camera, bounces them around the scene, and accumulates
+      what they find, which is physically correct and much slower. Neither is better — they
+      answer different questions, and knowing which one a shot needs is the actual skill.
+    tools:
+    - name: Render Engine
+      where: Render Properties ▸ Render Engine
+    - name: Rendered viewport
+      shortcut: Z ▸ Rendered — live preview in either engine
+    - name: Render image
+      shortcut: F12
+    - name: Viewport render
+      where: View ▸ Viewport Render Image — quick previews at viewport quality
+    practice: >-
+      Render the same scene in both engines at comparable quality and time both. Then find
+      a shot where Eevee visibly fails — glass, or a room lit only by bounced light.
+    understood: >-
+      You can predict which engine a given shot needs before rendering, and you understand
+      why the time difference exists.
+    pitfall: >-
+      Treating Cycles as always more 'professional'. Plenty of finished work is Eevee, and
+      on limited hardware Eevee finishing is worth more than Cycles not finishing.
+  - label: What Eevee fakes
+    note: Reflections, refraction and indirect light, each with a situation where it breaks.
+    what: >-
+      Eevee approximates the three things path tracing gets for free. Reflections come from
+      screen space, so anything not currently on screen cannot be reflected. Refraction is
+      approximated and needs to be switched on per material. Indirect light — the bounce that
+      lights a room through a window — is not computed at all unless you place irradiance
+      probes. Each has a specific scene where it breaks visibly, and recognising those scenes
+      is what tells you to switch.
+    tools:
+    - name: Screen Space Reflections
+      where: Render Properties ▸ Screen Space Reflections
+    - name: Screen Space Refraction
+      where: Material Settings ▸ per material, plus the render toggle
+    - name: Irradiance Volume
+      where: Add ▸ Light Probe — then Bake Indirect Lighting
+    - name: Reflection Cubemap
+      where: Add ▸ Light Probe — local reflections beyond screen space
+    practice: >-
+      Build a room lit only by a window and render it in Eevee with no probes, then with a
+      baked irradiance volume, then in Cycles. The three results tell you exactly what Eevee
+      is and is not doing.
+    understood: >-
+      You recognise a screen-space reflection artifact on sight, and you know when a scene
+      needs probes rather than an engine change.
+    pitfall: >-
+      Assuming Eevee is broken when reflections disappear at the frame edge. That is screen-space
+      reflection working as designed — it is a limitation, not a bug.
+  - label: Choosing per project
+    note: Eevee is your default on low-VRAM hardware; a glass-on-a-windowsill shot needs Cycles.
+    what: >-
+      The decision is made per shot, not per project, and it comes down to what the image
+      depends on. Eevee is the default on low-VRAM hardware and for anything stylised, motion-heavy,
+      or where the lighting is directly placed. Cycles is required when the image depends
+      on accurate light transport — glass on a windowsill, a room lit by bounce, caustics,
+      or realistic skin. Many productions use both across different shots.
+    tools:
+    - name: Per-scene engine
+      where: Each scene has its own engine, so one file can use both
+    - name: View Layers
+      where: Render different elements with different settings
+    - name: Test renders
+      where: Compare at low resolution before committing
+    - name: Render Properties ▸ Device
+      where: CPU vs GPU, set per scene
+    practice: >-
+      Take three shots from a project and justify an engine for each in one sentence. If you
+      cannot justify it, you have not identified what the image actually depends on.
+    understood: >-
+      You can defend an engine choice with a reason about the image rather than a preference,
+      and you know both are legitimate finished-work engines.
+    pitfall: >-
+      Choosing Cycles for a scene with no transparency, no caustics and directly-placed lights
+      — paying path-tracing time for a result Eevee would have matched.
+  checkpoint: Render the same scene in both, and articulate three visible differences.
+- num: '06.2'
+  id: rendering.settings
+  title: Samples, Noise & Denoising
+  hours: 8
+  summary: The cost curve you can drag in the demo above.
+  why: 'Noise is a symptom of insufficient information, not a bug. The actual skill is finding
+    where the line sits: enough samples that the denoiser has real data, not so many that
+    you spend render time on cleanliness it would have handled free.
+
+    '
+  lessons:
+  - label: Samples and noise
+    note: Noise halves for roughly four times the samples; render time scales with sample
+      count.
+    what: >-
+      Cycles builds an image by averaging many random light paths per pixel. Few samples means
+      the average is rough, which appears as grain. The relationship is unforgiving: halving
+      the noise takes roughly four times the samples, and render time scales linearly with
+      sample count. This is why the difference between a fast render and a slow one is usually
+      a decision about acceptable noise rather than about quality settings.
+    tools:
+    - name: Max Samples
+      where: Render Properties ▸ Sampling ▸ Render
+    - name: Noise Threshold
+      where: Sampling ▸ adaptive sampling — stops early where a pixel has converged
+    - name: Viewport samples
+      where: Sampling ▸ Viewport — keep low for responsiveness
+    - name: Time Limit
+      where: Sampling ▸ set a hard ceiling per frame
+    practice: >-
+      Render one frame at 32, 128, 512 and 2048 samples, recording the time for each. Look
+      at where the visible improvement stops being worth the minutes.
+    understood: >-
+      You pick a sample count from a noise-versus-time judgement rather than a round number,
+      and adaptive sampling is on by default in your files.
+    pitfall: >-
+      Rendering an animation at the sample count that looked clean on a still. Noise varies
+      frame to frame and reads as crawling grain in motion — animation needs more samples
+      or stronger denoising than a still.
+  - label: Denoising
+    note: A denoiser is guessing — at very low samples it blurs detail into a waxy flatness.
+    what: >-
+      An algorithm that removes noise by inferring what the converged image would have looked
+      like. It is a guess — an extremely good one at reasonable sample counts, and a poor
+      one at very low counts, where it smears fine detail into a waxy plastic flatness. Used
+      well it can cut render times by a large factor; used to rescue a 16-sample render it
+      produces images that look subtly synthetic.
+    tools:
+    - name: Denoise
+      where: Render Properties ▸ Sampling ▸ Denoise — OpenImageDenoise or OptiX
+    - name: Viewport Denoise
+      where: Separate toggle — makes the rendered preview usable
+    - name: Denoising Data pass
+      where: View Layer Properties — needed to denoise in the compositor instead
+    - name: Compositor Denoise node
+      where: Denoise after the fact with more control
+    practice: >-
+      Render at 32 samples denoised and 512 samples undenoised, at similar times. Look closely
+      at fine texture detail in both — the failure mode of denoising is specific and worth
+      recognising.
+    understood: >-
+      You can spot over-denoised output by its waxy quality, and you use denoising to save
+      time rather than to rescue an under-sampled render.
+    pitfall: >-
+      Denoising an animation frame by frame at low samples. The denoiser makes different guesses
+      per frame, which produces a distinctive shimmering that is worse than the noise it removed.
+  - label: Resolution percentage
+    note: Test-render at 25–50% while decisions are still being made. It costs nothing.
+    what: >-
+      A single slider that scales the output resolution without changing anything else. At
+      25% a test render takes roughly a sixteenth of the time, which turns a five-minute check
+      into twenty seconds. While composition, lighting and materials are still being decided,
+      full resolution is spent on detail nobody is looking at — this is the cheapest speed-up
+      available and the one most consistently forgotten.
+    tools:
+    - name: Resolution %
+      where: Output Properties ▸ Format ▸ Resolution %
+    - name: Resolution X / Y
+      where: The base dimensions the percentage scales
+    - name: Render Region
+      shortcut: Ctrl+B in the camera view — render only part of the frame
+    - name: Clear Render Region
+      shortcut: Ctrl+Alt+B
+    practice: >-
+      Work through a whole lighting pass at 25%. Only when the lighting is decided, put it
+      back to 100% for a final check. Time the difference across the session.
+    understood: >-
+      You drop resolution while making decisions and raise it to commit, and you use render
+      regions to iterate on one part of a frame.
+    pitfall: >-
+      Leaving it at 25% and rendering the final. It is one of the easiest settings to forget,
+      and the output is quietly quarter-sized — check it before any final render.
+  checkpoint: Find the lowest sample count that still looks clean after denoising.
+- num: '06.3'
+  id: rendering.optimisation
+  title: Optimisation
+  hours: 10
+  summary: Essential on low-spec hardware — not an optional extra.
+  why: 'On a low-VRAM laptop this is the difference between concluding "Blender doesn''t work
+    for me" and correctly diagnosing "this specific scene needs CPU today".
+
+    '
+  hardware_note: 'GPU rendering does not degrade gracefully when a scene exceeds VRAM — it
+    fails outright. CPU rendering falls back to system RAM and will often still complete.
+
+    '
+  lessons:
+  - label: GPU versus CPU compute
+    note: GPU fails outright past VRAM; CPU leans on system RAM and finishes, slowly.
+    what: >-
+      A GPU renders far faster but must fit the entire scene in its video memory; exceed that
+      and Cycles either falls back to slow out-of-core rendering or fails outright. A CPU
+      is slower but uses system RAM, which is usually far larger, so it finishes scenes a
+      GPU cannot start. On a machine with modest VRAM this is not a performance question but
+      a completion question.
+    tools:
+    - name: Cycles Render Devices
+      where: Edit ▸ Preferences ▸ System
+    - name: Device
+      where: Render Properties ▸ Device — CPU or GPU Compute, per scene
+    - name: Status bar memory readout
+      where: Right-click the status bar ▸ Scene Statistics ▸ shows memory in use
+    - name: Tile size
+      where: Performance ▸ Memory — smaller tiles reduce peak usage
+    practice: >-
+      Render a heavy scene on GPU, watch the memory figure, and note what happens as it approaches
+      your card's limit. Then render the same scene on CPU and compare time and outcome.
+    understood: >-
+      You know your card's VRAM figure and check scene memory against it before starting a
+      long render.
+    pitfall: >-
+      Assuming an out-of-memory failure means the scene is too complex. Usually it means textures
+      are too large — 4K maps on background props are the most common cause.
+  - label: The Simplify panel
+    note: Cap viewport subdivision separately from render — it costs final quality nothing.
+    what: >-
+      A set of global overrides that cap expensive settings, with separate values for viewport
+      and render. Capping viewport subdivision to 1 while leaving render subdivision at 3
+      costs the final image nothing and can make an unusable scene responsive again. There
+      are equivalent caps for texture size, child particles and volume resolution — all of
+      which do the same thing.
+    tools:
+    - name: Simplify
+      where: Render Properties ▸ Simplify — enable the checkbox first
+    - name: Max Subdivision
+      where: Separate Viewport and Render values
+    - name: Texture Limit
+      where: Cap texture resolution in the viewport
+    - name: Max Child Particles
+      where: Thin dense hair or grass while working
+    practice: >-
+      Take a scene that is slow to navigate and turn Simplify on with viewport subdivision
+      capped at 1. The viewport becomes usable and the final render is unchanged.
+    understood: >-
+      Simplify is on in every heavy file you work in, and you check that the render column
+      is set correctly before a final render.
+    pitfall: >-
+      Setting the render column too low and shipping a final at reduced quality. The viewport
+      column is the one to be aggressive with; the render column should usually be left alone.
+  - label: Instancing
+    note: A thousand linked duplicates cost roughly one mesh. Alt+D, not Shift+D.
+    what: >-
+      A linked duplicate shares its mesh data with the original, so a thousand of them cost
+      roughly one mesh in memory instead of a thousand. This is how forests, crowds and cities
+      are possible at all. The distinction is one keystroke — Alt+D creates a linked duplicate,
+      Shift+D creates a full independent copy — and using the wrong one is the difference
+      between a scene that renders and one that exhausts memory.
+    tools:
+    - name: Linked duplicate
+      shortcut: Alt+D
+    - name: Full duplicate
+      shortcut: Shift+D
+    - name: Make Single User
+      where: Object ▸ Relations ▸ Make Single User — break the link when you need to edit
+        one
+    - name: Collection Instances
+      where: Add ▸ Collection Instance — instance a whole group of objects
+    practice: >-
+      Fill a scene with 500 trees using Alt+D and check the memory reading. Do it again with
+      Shift+D and compare. The difference is dramatic and immediate.
+    understood: >-
+      Alt+D is your default for repeated objects, and you know that editing one linked duplicate
+      edits them all — which is usually what you want.
+    pitfall: >-
+      Using Alt+D and then being confused when editing one changes them all. That is the feature;
+      use Make Single User on the one you need to differ.
+  - label: Texture resolution discipline
+    note: 4K on a background prop is VRAM spent on pixels nobody will resolve.
+    what: >-
+      Matching texture size to how much of the screen an object occupies. A 4K texture on
+      a prop that is fifty pixels wide in the final frame is fifteen megabytes of VRAM producing
+      detail that cannot be resolved. Downscaling background textures to 1K or 512 is usually
+      invisible and frequently the difference between a scene fitting in video memory and
+      not.
+    tools:
+    - name: Texture Limit
+      where: Render Properties ▸ Simplify ▸ Texture Limit
+    - name: Image resize
+      where: Image editor ▸ Image ▸ Resize, then save
+    - name: Poly Haven resolution choice
+      where: Download 1K or 2K rather than defaulting to the largest
+    - name: Scene Statistics
+      where: Status bar — watch the memory figure as you work
+    practice: >-
+      Take a finished scene and halve every background texture. Render before and after at
+      final resolution and try to see the difference. In most cases you will not.
+    understood: >-
+      You choose texture resolution by screen coverage when downloading, rather than always
+      taking the largest available.
+    pitfall: >-
+      Downloading 8K textures because they are free. VRAM is the constraint on a modest machine,
+      and texture size is almost always where it goes.
+  - label: Persistent data and image sequences
+    note: A crash on frame 340 should cost frame 340, not the two hours before it.
+    what: >-
+      Two settings that protect long renders. Persistent Data keeps the scene in memory between
+      frames, avoiding the rebuild cost each frame — a large saving on scenes with heavy geometry,
+      at the cost of higher memory use. Rendering to an image sequence rather than straight
+      to video means a crash on frame 340 costs frame 340 and not the two hours before it,
+      because every completed frame is already on disk.
+    tools:
+    - name: Persistent Data
+      where: Render Properties ▸ Performance ▸ Final Render
+    - name: Output format PNG / EXR
+      where: Output Properties ▸ Output — choose an image format, not a video one
+    - name: Overwrite / Placeholders
+      where: Output Properties — lets a stopped render resume where it left off
+    - name: Video Sequence Editor
+      where: Assemble the frames into a video afterward — covered in 10.4
+    practice: >-
+      Render a short animation to PNG, kill Blender halfway, and restart it with Overwrite
+      off. It picks up from where it stopped rather than starting again.
+    understood: >-
+      You never render an animation directly to video, and you know how to resume an interrupted
+      sequence.
+    pitfall: >-
+      Rendering straight to MP4 for a long animation. A crash, a power cut or a mistake at
+      frame 900 loses everything, and there is no way to re-render a single bad frame.
+  checkpoint: Take a scene that will not render and make it render, documenting what you changed.
+- num: '06.4'
+  id: rendering.output-colour
+  title: Output & Colour
+  hours: 6
+  summary: Formats, passes, and why raw renders look washed out.
+  why: 'Colour management is responsible for more "why does my render look wrong" moments
+    than any actual lighting mistake. Switching view transform is often the single biggest
+    visual upgrade available, ahead of any light you could add.
+
+    '
+  lessons:
+  - label: PNG versus OpenEXR
+    note: EXR holds far more per pixel and can carry multiple passes in one file.
+    what: >-
+      PNG stores 8 or 16 bits per channel and clips anything brighter than white — fine for
+      a finished image, lossy for anything you intend to grade. OpenEXR stores 32-bit floating
+      point, so values above white survive and can be pulled back down in post, and it can
+      carry many render passes inside a single file. If the image is going into a compositor,
+      it should be EXR.
+    tools:
+    - name: File Format
+      where: Output Properties ▸ Output ▸ File Format
+    - name: OpenEXR MultiLayer
+      where: Stores every pass in one file — what 10.3 needs
+    - name: Colour Depth
+      where: Output settings — Float (Half) is usually enough and half the size
+    - name: Codec
+      where: EXR compression — ZIP is a sensible lossless default
+    practice: >-
+      Render an over-bright scene to both PNG and EXR. In the compositor, try to bring the
+      highlights back down in each. The PNG's blown areas are gone permanently; the EXR's
+      are recoverable.
+    understood: >-
+      You choose EXR whenever the render is not final, and you know why a blown highlight
+      in a PNG cannot be recovered.
+    pitfall: >-
+      Rendering finals to EXR and delivering them. EXR is a working format — deliverables
+      should be PNG for stills or an encoded video for motion.
+  - label: Standard, Filmic, AgX
+    note: Standard clips to flat white; the others roll off like film and the human eye.
+    what: >-
+      View transforms — the curve applied between the raw rendered values and what you see.
+      Standard maps values directly, so anything above 1.0 clips to flat white and bright
+      scenes look harsh and plastic. Filmic and AgX roll highlights off gradually, the way
+      film and the human eye do, retaining colour and detail in bright areas. AgX is the current
+      default and handles saturated bright colours notably better.
+    tools:
+    - name: View Transform
+      where: Render Properties ▸ Color Management ▸ View Transform
+    - name: Look
+      where: Color Management ▸ Look — contrast presets on top of the transform
+    - name: Exposure
+      where: Color Management ▸ Exposure, in stops
+    - name: Standard
+      where: Correct for UI graphics and textures that are already display-referred
+    practice: >-
+      Render a scene with a very bright light using Standard and then AgX. Look at the area
+      around the light source — Standard will be a flat white blob, AgX will hold colour and
+      shape.
+    understood: >-
+      You know which transform a file is using and why, and Standard reads as obviously clipped
+      to you.
+    pitfall: >-
+      Grading a render toward what looks right under Standard, then switching transforms.
+      The transform should be chosen first, because everything else is judged through it.
+  - label: Render passes
+    note: Introduced here, used properly in Domain 10's compositor.
+    what: >-
+      Separating a render into components — the diffuse contribution, the shadows, the reflections,
+      the depth, an ID mask per object. Each becomes its own image, and in a compositor they
+      can be adjusted independently: brighten only reflections, recolour only one object,
+      add fog based on depth. Enabling them costs little at render time and gives enormous
+      control afterward. Domain 10 uses them properly; this is where they are switched on.
+    tools:
+    - name: Passes panel
+      where: View Layer Properties ▸ Passes
+    - name: Cryptomatte
+      where: Passes ▸ Cryptomatte — per-object and per-material masks
+    - name: Mist pass
+      where: Passes ▸ Data ▸ Mist, with range set in World ▸ Mist Pass
+    - name: OpenEXR MultiLayer
+      where: The output format that carries them all
+    practice: >-
+      Enable diffuse, glossy, mist and cryptomatte passes on a scene and render to multilayer
+      EXR. Open it in the compositor and view each pass in turn to see what it contains.
+    understood: >-
+      You enable the passes you expect to need before rendering, knowing that adding one afterward
+      means re-rendering.
+    pitfall: >-
+      Forgetting to enable passes before a long render. They cannot be extracted from a finished
+      image — the render has to be run again.
+  checkpoint: Output an EXR with separate passes and reassemble it.
 tasks:
-  - level: easy
-    label: Render one clean still with correct colour management
-    proves: Output settings and sampling
-  - level: medium
-    label: Render the same scene in Eevee and Cycles; justify which suits it
-    proves: Engine judgement
-  - level: hard
-    label: Optimise a heavy scene to render on constrained hardware without visible quality loss
-    proves: Real production problem-solving
-diagnostic: >
-  If renders look washed out, it is colour management (06.4), not lighting. If they
-  are noisy, it is samples. If Blender crashes, it is VRAM — go to 06.3.
+- level: easy
+  label: Render one clean still with correct colour management
+  proves: Output settings and sampling
+- level: medium
+  label: Render the same scene in Eevee and Cycles; justify which suits it
+  proves: Engine judgement
+- level: hard
+  label: Optimise a heavy scene to render on constrained hardware without visible quality
+    loss
+  proves: Real production problem-solving
+diagnostic: 'If renders look washed out, it is colour management (06.4), not lighting. If
+  they are noisy, it is samples. If Blender crashes, it is VRAM — go to 06.3.
+
+  '
 resources:
-  - title: Blender Manual — Rendering
-    url: ""
-    kind: docs
-    cost: free
-    verify: true
-  - title: Blender colour management guide
-    url: ""
-    kind: docs
-    cost: free
-    verify: true
+- title: Blender Manual — Rendering
+  url: ''
+  kind: docs
+  cost: free
+  verify: true
+- title: Blender colour management guide
+  url: ''
+  kind: docs
+  cost: free
+  verify: true
 gallery:
-  - slot: rendering-samples
-    caption: The same frame at your lowest acceptable sample count, and at four times it.
-  - slot: rendering-optimised
-    caption: The scene that would not render, rendering.
+- slot: rendering-samples
+  caption: The same frame at your lowest acceptable sample count, and at four times it.
+- slot: rendering-optimised
+  caption: The scene that would not render, rendering.

@@ -50,11 +50,14 @@ function base(canvas: HTMLCanvasElement, opts: SceneOpts, fitRadius = 1.5): Base
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
   camera.position.set(0, 0, distanceFor(fitRadius, 1));
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x2d2b2b, 1.1));
-  const key = new THREE.DirectionalLight(0xffffff, 2.1);
+  // Coloured rig rather than white-on-grey. A warm key against a cool sky
+  // bounce is the standard setup from 05.2, and it makes the demo objects read
+  // as lit things rather than as flat clay tests.
+  scene.add(new THREE.HemisphereLight(0xbcd4f5, 0x3a3230, 1.15));
+  const key = new THREE.DirectionalLight(0xfff0d8, 2.1);
   key.position.set(2.4, 3, 2.6);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.8);
+  const rim = new THREE.DirectionalLight(0x8fb8ef, 0.95);
   rim.position.set(-3, -1, -2);
   scene.add(rim);
 
@@ -122,7 +125,7 @@ export function materialsScene(canvas: HTMLCanvasElement, opts: SceneOpts = {}):
   const ctx = base(canvas, opts, 2.1);
   const geo = new THREE.IcosahedronGeometry(1.25, 40);
   const rest = Float32Array.from(geo.attributes.position.array);
-  const mat = new THREE.MeshStandardMaterial({ color: 0xd7d3d3, roughness: 0.35, metalness: 0.05 });
+  const mat = new THREE.MeshStandardMaterial({ color: 0xe8a34d, roughness: 0.35, metalness: 0.05 });
   const mesh = new THREE.Mesh(geo, mat);
   ctx.scene.add(mesh);
   mesh.rotation.set(0.24, 0.6, 0);
@@ -161,7 +164,8 @@ export function materialsScene(canvas: HTMLCanvasElement, opts: SceneOpts = {}):
     },
     setWear(v) {
       mat.roughness = 0.08 + v * 0.9;
-      mat.color.setHex(v > 0.55 ? 0x9b9797 : 0xd7d3d3);
+      // Subdivided reads warmer and richer; the blocky state stays pale and raw.
+      mat.color.setHex(v > 0.55 ? 0xe87d0d : 0xe8c9a0);
       if (ctx.isStatic) ctx.render();
     },
     dispose() {
@@ -184,13 +188,13 @@ export function modelingScene(canvas: HTMLCanvasElement, opts: SceneOpts = {}): 
   const ctx = base(canvas, opts, 1.55);
   const geo = new THREE.BoxGeometry(1.7, 1.7, 1.7, 14, 14, 14);
   const rest = Float32Array.from(geo.attributes.position.array);
-  const mat = new THREE.MeshStandardMaterial({ color: 0xbab6b6, roughness: 0.5, metalness: 0.05 });
+  const mat = new THREE.MeshStandardMaterial({ color: 0xc98a63, roughness: 0.62, metalness: 0.02 });
   const mesh = new THREE.Mesh(geo, mat);
 
   // The cage stays cubic while the surface it controls does not — the whole point
   // about control loops rather than more subdivisions.
   const cageGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.72, 1.72, 1.72, 2, 2, 2));
-  const cageMat = new THREE.LineBasicMaterial({ color: 0x201e1d });
+  const cageMat = new THREE.LineBasicMaterial({ color: 0x2a5da8 });
   const cage = new THREE.LineSegments(cageGeo, cageMat);
 
   ctx.scene.add(mesh, cage);
@@ -261,7 +265,7 @@ export function orientationScene(
 
   // A Suzanne stand-in built from primitives — no asset to license or download.
   const group = new THREE.Group();
-  const grey = new THREE.MeshStandardMaterial({ color: 0xbab6b6, roughness: 0.55, metalness: 0.05 });
+  const grey = new THREE.MeshStandardMaterial({ color: 0x7fa6d9, roughness: 0.55, metalness: 0.05 });
   const headGeo = new THREE.SphereGeometry(1, 48, 32);
   const head = new THREE.Mesh(headGeo, grey);
   head.scale.set(1, 0.92, 1.06);
@@ -282,9 +286,9 @@ export function orientationScene(
   // the 3D cursor: accent + ink concentric rings, billboarded to camera
   const cursor = new THREE.Group();
   const ringGeo = new THREE.TorusGeometry(0.16, 0.02, 8, 32);
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0xec3013 });
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xe87d0d });
   const ring2Geo = new THREE.TorusGeometry(0.09, 0.015, 8, 24);
-  const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x201e1d });
+  const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x2a5da8 });
   cursor.add(new THREE.Mesh(ringGeo, ringMat), new THREE.Mesh(ring2Geo, ring2Mat));
   cursor.visible = false;
   ctx.scene.add(cursor);

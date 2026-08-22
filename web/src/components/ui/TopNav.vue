@@ -13,6 +13,7 @@ const { currentStreak, practisedToday } = useStreak();
     <nav class="nav__links mono" aria-label="Primary">
       <RouterLink to="/why-this-order">Why this order</RouterLink>
       <RouterLink to="/roadmap">Roadmap</RouterLink>
+      <RouterLink to="/hardware">About Blender</RouterLink>
       <RouterLink to="/profile">Profile</RouterLink>
     </nav>
 

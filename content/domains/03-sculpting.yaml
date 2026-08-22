@@ -1,4 +1,4 @@
-id: "03"
+id: '03'
 slug: sculpting
 title: Sculpting & Retopology
 tier: domain
@@ -8,127 +8,498 @@ hours: 45
 icon: Brush
 demo: sculpt
 demo_label: PUSH / PULL, THEN RETOPOLOGISE
-summary: >
-  The organic-form branch — and the retopology half that makes a sculpt usable.
-why: >
-  A branch, not a gate. Skip it entirely if you only want environments, hard-surface
-  or motion graphics and you lose nothing on the main path. It is explicitly not a
-  prerequisite for rigging; its retopology half is what makes a sculpt usable
-  downstream.
+summary: 'The organic-form branch — and the retopology half that makes a sculpt usable.
+
+  '
+why: 'A branch, not a gate. Skip it entirely if you only want environments, hard-surface or
+  motion graphics and you lose nothing on the main path. It is explicitly not a prerequisite
+  for rigging; its retopology half is what makes a sculpt usable downstream.
+
+  '
 unlocks:
-  - Characters and creatures that box modelling reaches only slowly
-  - A high-detail sculpt turned into a mesh that can actually be rigged
+- Characters and creatures that box modelling reaches only slowly
+- A high-detail sculpt turned into a mesh that can actually be rigged
 prereqs:
-  - id: "01"
-    label: 01 Orientation
-    type: hard
-  - id: "02"
-    label: 02 Modeling
-    type: soft
+- id: '01'
+  label: 01 Orientation
+  type: hard
+- id: '02'
+  label: 02 Modeling
+  type: soft
 topics:
-  - num: "03.1"
-    id: sculpting.basics
-    title: Sculpt Mode Basics
-    hours: 10
-    summary: Brushes, and the three answers to "where does the geometry come from".
-    why: >
-      Most sculpts are built from a small handful of brushes used well, not from
-      exotic ones. What separates them is how you supply geometry to push around.
-    lessons:
-      - label: The brush families
-        note: Draw, Clay Strips, Grab, Smooth, Crease, Inflate — each has a distinct job.
-      - label: Dyntopo, Remesh, Multires
-        note: On-the-fly detail, uniform rebuild, or stepped levels — Multires plays best with retopology.
-      - label: Symmetry and falloff
-        note: Turn symmetry on before starting, not after. Falloff decides soft swell or hard ridge.
-    checkpoint: Sculpt a recognisable rock with believable planar breakup.
-  - num: "03.2"
-    id: sculpting.form
-    title: Form & Silhouette
-    hours: 12
-    summary: Primary, secondary, tertiary — in that order, without exception.
-    why: >
-      The commonest beginner failure is inverting this order: detailing a face before
-      its proportions are right, producing a sculpt that is simultaneously very
-      detailed and clearly wrong. Detail cannot rescue bad proportion.
-    lessons:
-      - label: Primary forms
-        note: The big masses — overall gesture and proportion. Block large first.
-      - label: Secondary forms
-        note: Muscle groups, major folds, the planes of a face.
-      - label: Tertiary detail
-        note: Pores, scratches, fine wrinkles — last, and be willing to throw them away.
-      - label: Reading silhouette
-        note: Flat black against light. If it is not recognisable, no detail will save it.
-    checkpoint: Your sculpt is recognisable as a pure black silhouette.
-  - num: "03.3"
-    id: sculpting.detailing
-    title: Detailing
-    hours: 10
-    summary: Creases, cloth, masking, face sets, alphas.
-    why: >
-      Masking and face sets are how you protect parts of a sculpt from your own
-      brushes — which is what makes a complex sculpt manageable rather than a
-      constant fight.
-    lessons:
-      - label: Crease and Pinch
-        note: Hard folds, lip lines, and the seams where forms meet.
-      - label: The cloth brush
-        note: Folds that hang and bunch plausibly rather than being carved by hand.
-      - label: Masking and face sets
-        note: A temporary shield, and named regions you can isolate or hide.
-      - label: Alphas and stencils
-        note: Image-based detail stamped rather than hand-sculpted — tertiary work, last.
-    checkpoint: Add fabric folds that follow an implied body underneath.
-  - num: "03.4"
-    id: sculpting.retopology
-    title: Retopology
-    hours: 13
-    tag: conditional
-    tag_condition: essential if you sculpted a character you intend to rig
-    summary: The half that makes a sculpt usable downstream.
-    why: >
-      A finished sculpt might carry several million triangles in whatever uneven
-      pattern dyntopo produced. That is fine for a static sculpt and useless for
-      anything else — it cannot be rigged, animated at a workable speed, or
-      UV-unwrapped cleanly.
-    lessons:
-      - label: Why retopologise
-        note: A four-million-triangle sculpt cannot be rigged or UV'd. Shape kept, structure replaced.
-      - label: Poly Build and shrinkwrap
-        note: Building faces onto the surface, or snapping a rough mesh onto the form.
-      - label: Retopologising for deformation
-        note: Concentric loops at every joint that will bend — otherwise the exercise is wasted.
-      - label: Baking detail down
-        note: Normal maps carry the sculpt's detail onto the low-poly mesh.
-    checkpoint: A sculpt retopologised under 20k tris with clean joint loops.
+- num: '03.1'
+  id: sculpting.basics
+  title: Sculpt Mode Basics
+  hours: 10
+  summary: Brushes, and the three answers to "where does the geometry come from".
+  why: 'Most sculpts are built from a small handful of brushes used well, not from exotic
+    ones. What separates them is how you supply geometry to push around.
+
+    '
+  lessons:
+  - label: The brush families
+    note: Draw, Clay Strips, Grab, Smooth, Crease, Inflate — each has a distinct job.
+    what: >-
+      Sculpt Mode replaces vertex-pushing with brushes that move the surface the way clay
+      responds to a thumb. The families divide by job: Draw adds material, Clay Strips builds
+      up in slabs and is the workhorse for blocking, Grab moves whole regions without adding
+      detail, Smooth relaxes, Crease cuts sharp folds, Inflate pushes along normals. Knowing
+      which family a problem belongs to is most of the skill.
+    tools:
+    - name: Draw / Clay Strips
+      shortcut: X / C
+    - name: Grab
+      shortcut: G
+    - name: Smooth
+      shortcut: S — or hold Shift with any brush
+    - name: Crease / Inflate
+      shortcut: Shift+C / I
+    - name: Brush strength and size
+      shortcut: F for size, Shift+F for strength
+    practice: >-
+      Sculpt the same simple head shape three times, restricting yourself to one family each
+      time — only Grab, then only Clay Strips, then only Crease. You will learn what each
+      cannot do, which is the useful half.
+    understood: >-
+      You reach for a brush because of what it does to form, not because it is the one you
+      always use, and holding Shift to smooth is automatic.
+    pitfall: >-
+      Sculpting at high strength on a low-resolution mesh. The brush cannot move detail that
+      is not there, so the surface stretches into faceted lumps rather than taking the shape
+      you are pushing.
+  - label: Dyntopo, Remesh, Multires
+    note: >-
+      On-the-fly detail, uniform rebuild, or stepped levels — Multires plays best with retopology.
+    what: >-
+      Three ways of getting geometry where you need it. Dyntopo adds and removes triangles
+      under the brush as you work, so detail appears on demand — great for exploring, destructive
+      to UVs. Remesh rebuilds the whole mesh at a uniform density in one operation, which
+      is how you reset a stretched sculpt. Multires adds subdivision levels you can step up
+      and down, keeping a clean base cage underneath — the only one that plays well with later
+      retopology and normal-map baking.
+    tools:
+    - name: Dyntopo
+      shortcut: Ctrl+D to toggle; Ctrl+R for detail size
+    - name: Voxel Remesh
+      shortcut: Ctrl+R in the Remesh panel; R to adjust voxel size
+    - name: Multiresolution
+      where: Modifier Properties ▸ Add Modifier ▸ Generate ▸ Multiresolution
+    - name: Level Viewport / Sculpt
+      where: The Multires panel — step down to change big forms, up to detail
+    practice: >-
+      Block a rough figure with Dyntopo, then Voxel Remesh it to even out the density, then
+      add Multires and detail at level 3. That sequence is the standard sculpting pipeline
+      in miniature.
+    understood: >-
+      You can say which of the three a given stage of work needs, and you step down Multires
+      levels to fix proportion instead of fighting big changes at full detail.
+    pitfall: >-
+      Detailing heavily under Dyntopo and only then thinking about retopology. Dyntopo output
+      is unstructured triangles — usable as a sculpt, useless as a model, and the detail has
+      to be baked rather than kept.
+  - label: Symmetry and falloff
+    note: Turn symmetry on before starting, not after. Falloff decides soft swell or hard
+      ridge.
+    what: >-
+      Symmetry mirrors every stroke across an axis, so a face or a body is sculpted once and
+      appears on both sides. Falloff is the curve describing how brush strength drops from
+      the centre of the cursor to its edge — a smooth falloff swells, a sharp one ridges.
+      Both are set before you start, because turning symmetry on halfway through does not
+      retroactively mirror what you already did.
+    tools:
+    - name: Symmetry
+      where: The Sculpt Mode header ▸ the X / Y / Z buttons
+    - name: Falloff curve
+      where: Brush Settings ▸ Falloff — Smooth, Sharp, Root, Constant
+    - name: Mirror modifier
+      where: An alternative when you want true mirrored geometry, not mirrored strokes
+    - name: Symmetrize
+      where: Sculpt ▸ Symmetrize — copies one half over the other after the fact
+    practice: >-
+      Sculpt a face with X symmetry on. Then deliberately break symmetry for the last ten
+      percent — a slightly higher eyebrow, an asymmetric jaw — and see how much more alive
+      it reads.
+    understood: >-
+      You turn symmetry on before the first stroke as reflex, and you can name the falloff
+      you want before adjusting it.
+    pitfall: >-
+      Leaving symmetry on for the whole sculpt. Perfectly symmetrical faces read as uncanny;
+      real ones never are, and the last pass should break it deliberately.
+  checkpoint: Sculpt a recognisable rock with believable planar breakup.
+- num: '03.2'
+  id: sculpting.form
+  title: Form & Silhouette
+  hours: 12
+  summary: Primary, secondary, tertiary — in that order, without exception.
+  why: 'The commonest beginner failure is inverting this order: detailing a face before its
+    proportions are right, producing a sculpt that is simultaneously very detailed and clearly
+    wrong. Detail cannot rescue bad proportion.
+
+    '
+  lessons:
+  - label: Primary forms
+    note: The big masses — overall gesture and proportion. Block large first.
+    what: >-
+      The largest masses of the piece — the overall gesture, the proportions, the big volumes
+      that decide whether it reads as a bear or a man from across the room. Primary form is
+      what the silhouette is made of, and it is the only stage where large changes are cheap.
+      Getting it right is worth more than every detail pass combined.
+    tools:
+    - name: Grab
+      shortcut: G — the primary-form brush
+    - name: Snake Hook
+      shortcut: K — pulling out limbs and protrusions
+    - name: Elastic Deform
+      where: Toolbar — moves large regions while preserving surface detail
+    - name: Multires level down
+      where: Work at level 0–1, where big changes are still possible
+    practice: >-
+      Spend a full hour on a character sculpt without leaving primary form. No features, no
+      detail. When the hour ends, check it against reference in silhouette only.
+    understood: >-
+      You can resist detailing before proportion is right, and you can identify from someone
+      else's finished sculpt whether its primary forms were solid.
+    pitfall: >-
+      Moving to secondary form because primary is boring. Every hour of detail on wrong proportions
+      is an hour you will throw away, and the pull to skip ahead is strongest exactly when
+      it is most expensive.
+  - label: Secondary forms
+    note: Muscle groups, major folds, the planes of a face.
+    what: >-
+      The next scale down — muscle groups, the planes of a face, the major folds of clothing,
+      the way a bicep meets a deltoid. Secondary form is where anatomy lives and where a sculpt
+      starts to look like something specific rather than something general. It sits on top
+      of primary form and must not contradict it.
+    tools:
+    - name: Clay Strips
+      shortcut: C — building up muscle mass in slabs
+    - name: Scrape / Flatten
+      shortcut: Shift+T — establishing the planes between masses
+    - name: Inflate
+      shortcut: I — swelling a region without moving it
+    - name: Face Sets
+      where: Isolate a muscle group so strokes cannot spill onto neighbours
+    practice: >-
+      Take a finished primary-form torso and add only the major muscle groups. Use Scrape
+      to establish flat planes between them — the planes are what make anatomy read, more
+      than the bulges do.
+    understood: >-
+      You think in planes and masses rather than in lines, and you can point at where two
+      forms meet on a reference photo.
+    pitfall: >-
+      Sculpting muscles as separate sausages laid on the surface. Real anatomy interlocks
+      and shares planes; isolated bulges read as a costume rather than a body.
+  - label: Tertiary detail
+    note: Pores, scratches, fine wrinkles — last, and be willing to throw them away.
+    what: >-
+      The finest scale — pores, fine wrinkles, scratches, fabric weave, skin texture. Tertiary
+      detail is applied last, adds enormous perceived quality, and is genuinely disposable:
+      it can be thrown away and redone in an afternoon, whereas primary form cannot. Treating
+      it as precious is what causes people to preserve bad sculpts.
+    tools:
+    - name: Alphas and stencils
+      where: Brush Settings ▸ Texture — image-based detail stamped on
+    - name: Multires level up
+      where: Tertiary detail needs the highest subdivision level
+    - name: Draw Sharp
+      shortcut: Fine creases and scratches
+    - name: Layer brush
+      where: Adds detail up to a fixed height — good for consistent skin texture
+    practice: >-
+      Add pore and wrinkle detail to a finished head at the top Multires level. Then step
+      down two levels, change the shape of the jaw, step back up, and see the detail survive.
+    understood: >-
+      You leave tertiary detail until the end without feeling like the sculpt is unfinished
+      before it, and you are willing to delete a detail pass to fix a form underneath.
+    pitfall: >-
+      Adding tertiary detail on a mesh with no Multires, so any later form change destroys
+      it and you become unwilling to make form changes at all.
+  - label: Reading silhouette
+    note: Flat black against light. If it is not recognisable, no detail will save it.
+    what: >-
+      Judging a sculpt by its outline alone, with the interior filled flat black. Silhouette
+      is what the eye resolves first and at distance, and it is the most honest test of whether
+      a form is working. If a character is not recognisable in silhouette, no amount of surface
+      detail will rescue it — this is a rule from character design that applies exactly to
+      sculpting.
+    tools:
+    - name: Flat / MatCap shading
+      where: Viewport shading ▸ Flat, with a black material
+    - name: Backlit view
+      where: Orbit until the subject is against the brightest part of the background
+    - name: Local view
+      shortcut: / — isolate the object with nothing else in frame
+    - name: Reference image side by side
+      where: Add ▸ Image ▸ Reference
+    practice: >-
+      Render your sculpt as a flat black shape against white every hour. Compare against a
+      black-filled version of your reference. Fix what the silhouette tells you before touching
+      anything else.
+    understood: >-
+      You check silhouette routinely rather than at the end, and you can diagnose a vague
+      sculpt as a silhouette problem rather than a detail deficit.
+    pitfall: >-
+      Judging silhouette only from the front. A shape that reads well head-on can be completely
+      flat in profile — check at least three angles.
+  checkpoint: Your sculpt is recognisable as a pure black silhouette.
+- num: '03.3'
+  id: sculpting.detailing
+  title: Detailing
+  hours: 10
+  summary: Creases, cloth, masking, face sets, alphas.
+  why: 'Masking and face sets are how you protect parts of a sculpt from your own brushes
+    — which is what makes a complex sculpt manageable rather than a constant fight.
+
+    '
+  lessons:
+  - label: Crease and Pinch
+    note: Hard folds, lip lines, and the seams where forms meet.
+    what: >-
+      Two brushes that make edges sharper rather than moving mass. Crease cuts a narrow valley
+      — lip lines, the fold between nose and cheek, the seam where two panels meet. Pinch
+      pulls surrounding geometry toward the stroke, tightening a soft transition into a defined
+      one. Together they are what turn a soft blob into something with structure.
+    tools:
+    - name: Crease
+      shortcut: Shift+C — hold Ctrl to invert into a ridge
+    - name: Pinch
+      shortcut: P
+    - name: Draw Sharp
+      where: Toolbar — a harder-edged Draw for fine seams
+    - name: Smooth
+      shortcut: Hold Shift — the counterweight when a crease goes too far
+    practice: >-
+      Sculpt a closed mouth using only Crease for the lip line, then soften either side with
+      Smooth. The interplay between the two is the whole technique.
+    understood: >-
+      You use Crease to define where forms meet rather than to carve decoration, and you always
+      follow it with a smoothing pass.
+    pitfall: >-
+      Creasing at full strength, which produces a razor-thin gash that catches light unnaturally
+      and cannot be smoothed out without losing the form around it.
+  - label: The cloth brush
+    note: Folds that hang and bunch plausibly rather than being carved by hand.
+    what: >-
+      A brush that runs a small cloth simulation under the cursor, so fabric folds hang, bunch
+      and drape the way gravity and collision would produce rather than the way you imagine
+      them. It is far faster than hand-sculpting folds and much more plausible, because folds
+      follow physical rules most people cannot reproduce from memory.
+    tools:
+    - name: Cloth brush
+      where: Toolbar ▸ Cloth — modes include Drag, Pinch, Expand, Grab
+    - name: Cloth Filter
+      where: Toolbar ▸ Cloth Filter — applies gravity or inflation to the whole mesh
+    - name: Masking
+      shortcut: M — pin the parts that should not move
+    - name: Simulation area
+      where: Brush settings — limits the sim to a local radius, which keeps it fast
+    practice: >-
+      Mask a shoulder area to pin it, then use the Cloth Filter with gravity on a simple draped
+      plane. Compare the result to folds you sculpt by hand in the same time.
+    understood: >-
+      You mask before using cloth tools rather than after, and you can tell a simulated fold
+      from a carved one on someone else's work.
+    pitfall: >-
+      Running cloth tools on the whole mesh with nothing masked, which drags the entire sculpt
+      downward into a puddle.
+  - label: Masking and face sets
+    note: A temporary shield, and named regions you can isolate or hide.
+    what: >-
+      Masking paints a temporary shield — masked areas ignore brushes entirely, so you can
+      sculpt right up against a boundary without disturbing what is behind it. Face sets are
+      the persistent version: named regions of the mesh you can isolate, hide, or use as automatic
+      mask boundaries. Between them they solve the single most common sculpting frustration,
+      which is a brush affecting something you did not want it to.
+    tools:
+    - name: Mask brush
+      shortcut: M — Ctrl+I to invert, Alt+M to clear
+    - name: Box / Lasso Mask
+      shortcut: B / Ctrl+Shift+LMB drag
+    - name: Face Sets
+      shortcut: Ctrl+W to create from the current mask
+    - name: Isolate a face set
+      shortcut: Shift+H with the cursor over it
+    practice: >-
+      Sculpt an ear without touching the head around it: mask the head, invert, and work freely.
+      Then convert that mask into a face set so it can be recalled.
+    understood: >-
+      You mask by reflex when working near a boundary, and you build face sets for regions
+      you return to repeatedly.
+    pitfall: >-
+      Forgetting a mask is active and concluding a brush is broken. The masked area is shaded
+      slightly darker — check for that shading before troubleshooting anything else.
+  - label: Alphas and stencils
+    note: Image-based detail stamped rather than hand-sculpted — tertiary work, last.
+    what: >-
+      Image-based detail applied with a brush rather than sculpted stroke by stroke. An alpha
+      is a greyscale image that shapes the brush tip — a pore pattern, a scale, a stitched
+      seam. A stencil projects an image onto the surface so you can paint detail through it
+      in position. Both belong to tertiary work, and both are how a sculpt gains texture that
+      would take days by hand.
+    tools:
+    - name: Brush texture
+      where: Brush Settings ▸ Texture — load a greyscale alpha
+    - name: Mapping ▸ Stencil
+      where: Brush Settings ▸ Texture ▸ Mapping — then move it with RMB
+    - name: Stencil controls
+      shortcut: RMB move, Shift+RMB scale, Ctrl+RMB rotate
+    - name: Free alpha sources
+      where: Poly Haven and ambientCG both offer CC0 alpha sets
+    practice: >-
+      Apply a skin-pore alpha across a sculpted face at the top Multires level. Then apply
+      a fabric weave to a piece of clothing using a stencil so the pattern follows the surface.
+    understood: >-
+      You can position a stencil confidently with the three mouse shortcuts, and you use alphas
+      for repeating texture rather than trying to hand-sculpt it.
+    pitfall: >-
+      Applying alphas at uniform strength across the whole surface. Real texture varies —
+      heavier in creases, worn smooth on prominences — and uniform application reads as wallpaper.
+  checkpoint: Add fabric folds that follow an implied body underneath.
+- num: '03.4'
+  id: sculpting.retopology
+  title: Retopology
+  hours: 13
+  tag: conditional
+  tag_condition: essential if you sculpted a character you intend to rig
+  summary: The half that makes a sculpt usable downstream.
+  why: 'A finished sculpt might carry several million triangles in whatever uneven pattern
+    dyntopo produced. That is fine for a static sculpt and useless for anything else — it
+    cannot be rigged, animated at a workable speed, or UV-unwrapped cleanly.
+
+    '
+  lessons:
+  - label: Why retopologise
+    note: A four-million-triangle sculpt cannot be rigged or UV'd. Shape kept, structure replaced.
+    what: >-
+      A sculpt is millions of unstructured triangles optimised for pushing clay. It cannot
+      be rigged, cannot be UV unwrapped sensibly, and will not deform. Retopology means building
+      a new, clean, low-polygon quad mesh over the top of the sculpt — the shape is kept,
+      the structure is replaced. This is the bridge between Domain 03 and everything that
+      comes after it.
+    tools:
+    - name: Shrinkwrap modifier
+      where: Snaps the new mesh onto the sculpt's surface
+    - name: Snap to Face with Project Individual Elements
+      where: The magnet dropdown — makes vertices stick to the sculpt
+    - name: Poly Build
+      where: Edit Mode toolbar — builds quads by clicking
+    - name: Hide the sculpt
+      shortcut: Work in wireframe or with the sculpt at reduced opacity
+    practice: >-
+      Retopologise a sculpted head to under 3,000 quads. Time it. It will be slow and it is
+      the exercise that makes topology from 02.4 concrete rather than theoretical.
+    understood: >-
+      You can explain to someone why their beautiful sculpt cannot be animated, and name what
+      has to happen before it can.
+    pitfall: >-
+      Retopologising evenly across the whole model. Density belongs where it deforms or curves
+      sharply — an even grid wastes polygons on flat areas and starves the joints.
+  - label: Poly Build and shrinkwrap
+    note: Building faces onto the surface, or snapping a rough mesh onto the form.
+    what: >-
+      The two ways of doing it. Poly Build is manual: you click vertices onto the sculpt's
+      surface and quads appear between them, giving total control over edge flow at the cost
+      of time. Shrinkwrap is semi-automatic: you model a rough cage the usual way and a modifier
+      pulls it onto the sculpt. Most real work uses both — shrinkwrap for the broad shapes,
+      Poly Build for the areas that need specific flow.
+    tools:
+    - name: Poly Build
+      where: Edit Mode toolbar — Ctrl+click to extend, Ctrl+Shift+click to delete
+    - name: Shrinkwrap
+      where: Add Modifier ▸ Deform ▸ Shrinkwrap, target the sculpt
+    - name: Snap ▸ Face Project
+      where: Magnet dropdown — with Project Individual Elements on
+    - name: Mirror
+      where: Retopologise half; mirror the rest
+    practice: >-
+      Retopologise a sculpted arm two ways — once entirely with Poly Build, once with a shrinkwrapped
+      cylinder. Compare how long each took and how good the edge flow is.
+    understood: >-
+      You choose the method per region rather than committing to one, and shrinkwrap offsets
+      no longer surprise you.
+    pitfall: >-
+      Shrinkwrapping without an offset, so the new mesh sits exactly on the sculpt and z-fights
+      into a flickering mess. A small offset fixes it.
+  - label: Retopologising for deformation
+    note: Concentric loops at every joint that will bend — otherwise the exercise is wasted.
+    what: >-
+      The point of the exercise. Every joint that will bend — elbow, knee, shoulder, hip,
+      jaw, knuckles — needs concentric loops running around the bend, concentrated at the
+      crease. This is the same rule from 02.4, and retopology is the moment it either gets
+      applied or gets skipped. Skipping it means the rig cannot deform the mesh no matter
+      how good the weights are.
+    tools:
+    - name: Loop Cut
+      shortcut: Ctrl+R
+    - name: Edge Slide
+      shortcut: G G — concentrating loops at the crease
+    - name: Test rig
+      where: Two bones and automatic weights is enough to check a joint
+    - name: Checker Deselect
+      where: Select ▸ Checker Deselect — thin an over-dense band
+    practice: >-
+      Retopologise an elbow, rig it with two bones, and bend it 90 degrees. If it creases
+      badly, add loops and try again. Repeat until it folds like an arm.
+    understood: >-
+      You test joints by bending them before finishing the retopology, rather than discovering
+      the problem during rigging.
+    pitfall: >-
+      Placing loops at the joint but spacing them evenly. They need to bunch at the crease
+      and spread away from it, or the fold reads as a kink.
+  - label: Baking detail down
+    note: Normal maps carry the sculpt's detail onto the low-poly mesh.
+    what: >-
+      Transferring the sculpt's fine detail onto the low-poly mesh as a normal map. The high-poly
+      surface is sampled and its shape is recorded as an image that makes the low-poly mesh
+      *shade* as though the detail were there. This is how a 3,000-triangle game character
+      appears to have pores — the detail is in the texture, not the geometry.
+    tools:
+    - name: Bake panel
+      where: Render Properties ▸ Bake — Cycles only, set Bake Type to Normal
+    - name: Selected to Active
+      where: The Bake panel — select high-poly, then shift-select low-poly last
+    - name: Cage / Extrusion
+      where: Bake settings — controls how far out the rays are cast
+    - name: Multires bake
+      where: Faster alternative when the detail came from a Multires modifier
+    practice: >-
+      Bake the normal map from a detailed sculpt onto its retopologised version. View the
+      low-poly with the map applied next to the original sculpt at the same distance.
+    understood: >-
+      You can set up a Selected-to-Active bake without a tutorial, and you know what a cage
+      is for.
+    pitfall: >-
+      Baking before UV unwrapping. The bake writes into UV space, so a mesh with no usable
+      UVs produces a garbled map — 04.2 has to come first.
+  checkpoint: A sculpt retopologised under 20k tris with clean joint loops.
 tasks:
-  - level: easy
-    label: Sculpt a stylised rock, mushroom, or cartoon cloud
-    proves: Brush control and form blocking
-  - level: medium
-    label: Sculpt a stylised creature or character head from a base mesh
-    proves: Proportion and anatomy under symmetry
-  - level: hard
-    label: Sculpt a full bust with clothing folds and asymmetry, then retopologise it
-    proves: Detail hierarchy plus production-ready output
-diagnostic: >
-  If your sculpts look busy but unclear, you are detailing before the silhouette is
-  solved — go back to 03.2. If the silhouette is good but the surface is lumpy, that
-  is brush control: more time in 03.1 with Smooth and Clay Strips.
+- level: easy
+  label: Sculpt a stylised rock, mushroom, or cartoon cloud
+  proves: Brush control and form blocking
+- level: medium
+  label: Sculpt a stylised creature or character head from a base mesh
+  proves: Proportion and anatomy under symmetry
+- level: hard
+  label: Sculpt a full bust with clothing folds and asymmetry, then retopologise it
+  proves: Detail hierarchy plus production-ready output
+diagnostic: 'If your sculpts look busy but unclear, you are detailing before the silhouette
+  is solved — go back to 03.2. If the silhouette is good but the surface is lumpy, that is
+  brush control: more time in 03.1 with Smooth and Clay Strips.
+
+  '
 resources:
-  - title: Blender Manual — Sculpting
-    url: ""
-    kind: docs
-    cost: free
-    verify: true
-  - title: YanSculpts — beginner sculpting
-    url: ""
-    kind: video
-    cost: free
-    verify: true
+- title: Blender Manual — Sculpting
+  url: ''
+  kind: docs
+  cost: free
+  verify: true
+- title: YanSculpts — beginner sculpting
+  url: ''
+  kind: video
+  cost: free
+  verify: true
 gallery:
-  - slot: sculpting-silhouette
-    caption: Your sculpt as a flat black silhouette — the 03.2 checkpoint.
-  - slot: sculpting-retopo
-    caption: High-poly sculpt beside its retopologised cage.
+- slot: sculpting-silhouette
+  caption: Your sculpt as a flat black silhouette — the 03.2 checkpoint.
+- slot: sculpting-retopo
+  caption: High-poly sculpt beside its retopologised cage.

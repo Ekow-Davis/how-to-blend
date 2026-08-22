@@ -1,116 +1,399 @@
-id: "11"
+id: '11'
 slug: capstone
 title: Capstone
 tier: capstone
 tag: essential
 hours: 80
 icon: Trophy
-summary: >
-  Every domain, used together, under real constraints.
-why: >
-  This is where learning becomes capability. Choose a recreation — a 5–15 second scene
+summary: 'Every domain, used together, under real constraints.
+
+  '
+why: 'This is where learning becomes capability. Choose a recreation — a 5–15 second scene
   from something you love, rebuilt — or an original 15–30 second story beat of your own.
+
+  '
 unlocks:
-  - A finished piece rather than a folder of exercises
-  - Proof that the sequencing worked
+- A finished piece rather than a folder of exercises
+- Proof that the sequencing worked
 prereqs:
-  - id: "02"
-    label: All essential domains
-    type: hard
+- id: '02'
+  label: All essential domains
+  type: hard
 topics:
-  - num: "11.1"
-    id: capstone.pre-production
-    title: Pre-production
-    hours: 15
-    summary: Reference board, shot list, rough storyboard — before any modeling.
-    why: >
-      This phase feels like a delay and is the one most likely to be skipped. Skipping
-      it is also the single most common reason capstone projects stall. A few hours
-      here prevents weeks of aimless remodelling.
-    lessons:
-      - label: Reference board
-        note: Gather in PureRef before modelling, not during.
-      - label: Shot list
-        note: Framing, focal length and camera move noted per shot.
-      - label: Storyboard
-        note: Stick figures genuinely suffice — the value is in having decided.
-    checkpoint: A reference board and a numbered shot list, complete, before any geometry exists.
-  - num: "11.2"
-    id: capstone.blocking
-    title: Blocking
-    hours: 15
-    summary: Build the whole thing badly on purpose.
-    why: >
-      Problems with pacing, staging and shot flow are obvious while everything is grey
-      and cheap to change, and nearly invisible once everything is detailed.
-    lessons:
-      - label: Grey stand-in models
-        note: Proportion and placement only — no detail, no materials.
-      - label: Rough camera and stepped timing
-        note: See the complete piece end to end while it is still cheap to change.
-      - label: Judging the whole
-        note: If the piece does not work grey, detail will not rescue it.
-    checkpoint: The full scene blocked out — grey models, cameras placed, timing stepped.
-  - num: "11.3"
-    id: capstone.production
-    title: Production
-    hours: 35
-    summary: The bulk — real modeling, texturing, rigging, animation.
-    why: >
-      Work in order of screen prominence. The object the camera lingers on deserves the
-      detail; the one visible for four frames in the background does not.
-    lessons:
-      - label: Replacing stand-ins progressively
-        note: Keep the piece watchable end to end at every stage.
-      - label: Screen-prominence ordering
-        note: Detail follows the camera, not your interest.
-      - label: Knowing when a shot is done
-        note: Done is "reads correctly at playback speed", not "perfect when paused".
-    checkpoint: Every blocking stand-in replaced, with the piece still playing end to end.
-  - num: "11.4"
-    id: capstone.post
-    title: Post
-    hours: 15
-    summary: Lighting, rendering, compositing, grading, and the final edit.
-    why: >
-      Budget genuinely for this rather than treating it as a quick final step — it is
-      where a technically-complete project becomes a finished-looking one, and it is
-      the phase most often crushed by an overrunning production stage.
-    lessons:
-      - label: Final lighting and render
-        note: The decisions from Domains 05 and 06, applied for real under a deadline.
-      - label: Compositing and grade
-        note: Passes, glare, colour balance, vignette, grain.
-      - label: Edit, sound, export
-        note: Cut it together, lay in audio, encode something that plays anywhere.
-    checkpoint: A finished, rendered, composited, exported piece.
+- num: '11.1'
+  id: capstone.pre-production
+  title: Pre-production
+  hours: 15
+  summary: Reference board, shot list, rough storyboard — before any modeling.
+  why: 'This phase feels like a delay and is the one most likely to be skipped. Skipping it
+    is also the single most common reason capstone projects stall. A few hours here prevents
+    weeks of aimless remodelling.
+
+    '
+  lessons:
+  - label: Reference board
+    note: Gather in PureRef before modelling, not during.
+    what: >-
+      A collected wall of images that define what you are making — lighting you like, materials,
+      shapes, colour palettes, camera angles. It is gathered before modelling starts, not
+      during, because searching for reference mid-build interrupts the work and biases the
+      choices toward whatever you happen to find. A good board answers questions before you
+      know you have them.
+    tools:
+    - name: PureRef
+      where: Free, stays on top, holds hundreds of images on an infinite canvas
+    - name: Blender reference images
+      where: Add ▸ Image ▸ Reference, placed in the scene
+    - name: Folder of images
+      where: Genuinely sufficient if you prefer
+    - name: Colour palette
+      where: Pull key colours out of your reference before lighting
+    practice: >-
+      Build a board of at least thirty images before touching Blender for your capstone. Group
+      them by what they answer — form, material, light, mood.
+    understood: >-
+      You gather reference before starting and return to it when stuck, rather than treating
+      it as optional preparation.
+    pitfall: >-
+      Gathering only images of the finished thing you want to make. Reference for materials,
+      light and mood is more useful than more pictures of the same subject.
+  - label: Shot list
+    note: Framing, focal length and camera move noted per shot.
+    what: >-
+      A written list of every shot with its framing, focal length and any camera move. It
+      takes twenty minutes and it converts a vague intention into a finite, countable amount
+      of work. It also exposes problems early — if the list has fourteen shots and you have
+      three weeks, that is a fact worth knowing before modelling starts rather than after.
+    tools:
+    - name: Text file or spreadsheet
+      where: One line per shot; nothing more is needed
+    - name: Shot type vocabulary
+      where: From 07.4 — wide, medium, close, insert
+    - name: Focal length
+      where: Decide it here, from 07.1
+    - name: Blender Text editor
+      where: Keep the list inside the .blend if you prefer
+    practice: >-
+      Write a shot list for your capstone before modelling. Count the shots and estimate hours
+      per shot. Adjust the scope now, while adjusting is free.
+    understood: You write a shot list before building and use it to scope the project honestly.
+    pitfall: >-
+      Writing a list that grows during production. The list is a scope commitment — adding
+      to it mid-project is how capstones fail to finish.
+  - label: Storyboard
+    note: Stick figures genuinely suffice — the value is in having decided.
+    what: >-
+      Rough drawings of each shot, in order. Stick figures genuinely suffice — the artefact
+      has no value in itself and the entire point is that you have made the decisions. Assembling
+      boards into an animatic with real timing exposes pacing problems for the cost of an
+      afternoon, which is the cheapest they will ever be.
+    tools:
+    - name: Grease Pencil
+      where: Draw in Blender, in 2D or in 3D space
+    - name: Paper and phone camera
+      where: Completely legitimate
+    - name: Video Sequence Editor
+      where: Assemble boards into a timed animatic
+    - name: Frame rate
+      where: Time the animatic at your real frame rate
+    practice: >-
+      Board your capstone as stick figures and cut them into an animatic with rough timing.
+      Watch it. The problems it reveals are the cheap ones.
+    understood: You board before building and are comfortable that bad drawings are fine.
+    pitfall: >-
+      Skipping it because you can picture the sequence. A mental picture has no duration,
+      and pacing is where most sequences fail.
+  checkpoint: A reference board and a numbered shot list, complete, before any geometry exists.
+- num: '11.2'
+  id: capstone.blocking
+  title: Blocking
+  hours: 15
+  summary: Build the whole thing badly on purpose.
+  why: 'Problems with pacing, staging and shot flow are obvious while everything is grey and
+    cheap to change, and nearly invisible once everything is detailed.
+
+    '
+  lessons:
+  - label: Grey stand-in models
+    note: Proportion and placement only — no detail, no materials.
+    what: >-
+      Building the whole scene in untextured grey primitives at correct proportion and placement.
+      No detail, no materials, no lighting beyond a default. This is the 3D equivalent of
+      a rough sketch, and its purpose is to let you judge composition, scale relationships
+      and staging while everything is still free to move.
+    tools:
+    - name: Primitives
+      shortcut: Shift+A ▸ Mesh
+    - name: Clay material
+      where: One grey Principled material applied to everything
+    - name: Collections
+      where: Organise stand-ins so they can be swapped out later
+    - name: Empty as placeholder
+      where: For things whose shape does not matter yet
+    practice: >-
+      Block your entire capstone in grey primitives in one session. Render a frame from each
+      shot. If the composition works here it will work later.
+    understood: >-
+      You block whole scenes before detailing any part of them, and grey renders are something
+      you judge seriously.
+    pitfall: >-
+      Detailing the first object before the scene is blocked. It anchors every later decision
+      around something that may not survive.
+  - label: Rough camera and stepped timing
+    note: See the complete piece end to end while it is still cheap to change.
+    what: >-
+      Placing cameras and blocking timing on the grey scene, so the complete piece can be
+      watched end to end while it is still cheap to change. Stepped keys and grey models look
+      crude and that is exactly the point — you are judging structure, pacing and whether
+      the sequence holds together, none of which require polish to evaluate.
+    tools:
+    - name: Multiple cameras + marker binding
+      where: From 09.6 — one continuous playback of the whole piece
+    - name: Constant interpolation
+      shortcut: T ▸ Constant
+    - name: Viewport Render Animation
+      where: View menu — a fast playblast of the whole thing
+    - name: Video Sequence Editor
+      where: Assemble playblasts into the full cut
+    practice: >-
+      Produce a grey, stepped playblast of your entire capstone before detailing anything.
+      Watch it several times. Fix what is wrong structurally now.
+    understood: >-
+      You can watch your whole piece end to end early, and you use that to make structural
+      decisions.
+    pitfall: >-
+      Skipping ahead because grey playblasts are unsatisfying to look at. They are supposed
+      to be — the discomfort is what tempts people into expensive mistakes.
+  - label: Judging the whole
+    note: If the piece does not work grey, detail will not rescue it.
+    what: >-
+      Evaluating the piece as a piece rather than as a set of assets. The rule is blunt: if
+      it does not work grey, detail will not rescue it. A composition that is confusing, a
+      pace that drags, a sequence that does not read — these are structural problems, and
+      every hour spent on texture and lighting before they are fixed is an hour spent making
+      a broken thing prettier.
+    tools:
+    - name: Playblast
+      where: Watch at speed, repeatedly
+    - name: Show it to someone
+      where: Fresh eyes find structural problems in seconds
+    - name: Silhouette pass
+      where: The same test from 03.2 applied to whole compositions
+    - name: Animatic comparison
+      where: Check the blocking against your original boards
+    practice: >-
+      Show your grey blocking to someone who has not seen it and ask them to describe what
+      happens. Where their description diverges from your intent is where the structure is
+      failing.
+    understood: >-
+      You are willing to make large structural changes at the grey stage and you seek outside
+      eyes before detailing.
+    pitfall: >-
+      Asking for feedback only when it looks finished. By then the structural problems are
+      expensive and the feedback is discouraging rather than useful.
+  checkpoint: The full scene blocked out — grey models, cameras placed, timing stepped.
+- num: '11.3'
+  id: capstone.production
+  title: Production
+  hours: 35
+  summary: The bulk — real modeling, texturing, rigging, animation.
+  why: 'Work in order of screen prominence. The object the camera lingers on deserves the
+    detail; the one visible for four frames in the background does not.
+
+    '
+  lessons:
+  - label: Replacing stand-ins progressively
+    note: Keep the piece watchable end to end at every stage.
+    what: >-
+      Swapping grey placeholders for finished assets one at a time, keeping the piece watchable
+      end to end at every stage. This means you always know where the project stands and can
+      always show it. The alternative — finishing assets in isolation and assembling at the
+      end — hides integration problems until the point where fixing them is most expensive.
+    tools:
+    - name: Linked collections
+      where: Build assets in their own files and link them in
+    - name: Collection Instances
+      where: Swap an instance's source without touching placement
+    - name: Library Override
+      where: Pose a linked rig locally — from 01.4
+    - name: Regular playblasts
+      where: Confirm the whole still works after each swap
+    practice: >-
+      Replace one stand-in per session and playblast the whole piece after each. The habit
+      keeps the project always deliverable, which matters enormously near a deadline.
+    understood: Your project is watchable end to end at every point in production, not only
+      at the end.
+    pitfall: >-
+      Finishing assets in isolation to a high standard before placing them. Things that look
+      great alone routinely fail in context — scale, colour and detail level all only make
+      sense in the scene.
+  - label: Screen-prominence ordering
+    note: Detail follows the camera, not your interest.
+    what: >-
+      Deciding what to detail based on how much screen time and screen area something gets,
+      rather than on what you find interesting. The object filling half the frame for eight
+      seconds needs more attention than the one glimpsed for six frames in the background
+      — an obvious principle that is routinely violated, because interest and importance are
+      not the same thing.
+    tools:
+    - name: Shot list
+      where: Note screen prominence per asset
+    - name: Render Region
+      shortcut: Ctrl+B — check how much detail actually resolves
+    - name: Simplify
+      where: Cap detail on background assets deliberately
+    - name: Test renders
+      where: At final resolution — detail decisions need real pixels
+    practice: >-
+      List every asset with the total seconds and approximate screen area it occupies. Order
+      your remaining work by that list rather than by preference.
+    understood: >-
+      You allocate detail by screen prominence and can resist over-detailing something you
+      enjoy working on.
+    pitfall: >-
+      Detailing a background prop because it is fun. Every hour there is an hour not spent
+      on the hero asset the audience is actually looking at.
+  - label: Knowing when a shot is done
+    note: Done is "reads correctly at playback speed", not "perfect when paused".
+    what: >-
+      Done means it reads correctly at playback speed, not that it survives scrutiny paused.
+      Animation is seen at speed, and details invisible at speed are details nobody will ever
+      see. Adopting the playback-speed standard is what makes finishing possible — the paused
+      standard has no natural end, which is how projects fail to ship.
+    tools:
+    - name: Playblast at real speed
+      where: View ▸ Viewport Render Animation
+    - name: Watch on a different device
+      where: A phone screen is a harsh and honest test
+    - name: Shot list checklist
+      where: Mark shots done and stop revisiting them
+    - name: Time-box
+      where: Set a limit per shot in advance
+    practice: >-
+      Judge every shot only at playback speed for a week. Note how many things you were about
+      to fix turn out to be invisible.
+    understood: You judge at speed by default and can call a shot finished and move on.
+    pitfall: >-
+      Polishing paused frames. It has no natural stopping point, and the work is invisible
+      in the delivered piece.
+  checkpoint: Every blocking stand-in replaced, with the piece still playing end to end.
+- num: '11.4'
+  id: capstone.post
+  title: Post
+  hours: 15
+  summary: Lighting, rendering, compositing, grading, and the final edit.
+  why: 'Budget genuinely for this rather than treating it as a quick final step — it is where
+    a technically-complete project becomes a finished-looking one, and it is the phase most
+    often crushed by an overrunning production stage.
+
+    '
+  lessons:
+  - label: Final lighting and render
+    note: The decisions from Domains 05 and 06, applied for real under a deadline.
+    what: >-
+      Applying Domains 05 and 06 for real, under a deadline, at scale. This is where render-time
+      decisions become concrete: sample counts, engine choice per shot, texture resolution
+      discipline and the image-sequence workflow all stop being advice and start being the
+      difference between finishing and not. Budget render time explicitly — it is usually
+      underestimated by a large factor.
+    tools:
+    - name: Image sequence output
+      where: From 06.3 — never render straight to video
+    - name: Persistent Data
+      where: For heavy scenes rendered in sequence
+    - name: Test frames
+      where: Render frames from across the range, not just the first
+    - name: Render farm or overnight
+      where: Plan when the machine is free
+    practice: >-
+      Render a test frame from the beginning, middle and end of every shot at final settings
+      and multiply the times by frame counts. That number is your render budget — check it
+      against your deadline before committing.
+    understood: >-
+      You estimate total render time before starting and plan around it rather than discovering
+      it.
+    pitfall: >-
+      Testing only frame one. Complexity varies across a sequence, and the heaviest shot is
+      rarely the first.
+  - label: Compositing and grade
+    note: Passes, glare, colour balance, vignette, grain.
+    what: >-
+      Applying Domain 10's compositor work across the whole piece — passes, glare, colour
+      balance, vignette, grain. The critical discipline at this stage is consistency: a grade
+      that differs between shots reads as a mistake, so build the node setup once and apply
+      it across everything rather than grading each shot to taste independently.
+    tools:
+    - name: Compositor node group
+      where: Build the grade once as a group and reuse it
+    - name: Scene strips in the VSE
+      where: Apply a compositor result across shots
+    - name: Cryptomatte
+      where: Per-object fixes without re-rendering
+    - name: Viewer + backdrop
+      where: Compare shots side by side while grading
+    practice: >-
+      Build one grade node group and apply it to every shot. Then adjust only where a shot
+      genuinely needs to differ, and note why.
+    understood: >-
+      You grade for consistency across the piece rather than per shot, and deviations are
+      deliberate.
+    pitfall: >-
+      Grading each shot independently to look its best. Individually good shots that do not
+      match each other read worse as a sequence than uniformly average ones.
+  - label: Edit, sound, export
+    note: Cut it together, lay in audio, encode something that plays anywhere.
+    what: >-
+      The last mile. Cut the graded shots together, lay in audio, and encode something that
+      plays anywhere. Sound is the most underrated element available — ambient tone, a few
+      effects and any music transform a piece far more than an equivalent amount of extra
+      render quality, and it is the step most often skipped for lack of time.
+    tools:
+    - name: Video Sequence Editor
+      where: From 10.4
+    - name: Sound strips
+      where: Add ▸ Sound, with waveform display for syncing
+    - name: Freesound / free music libraries
+      where: Check licences, as with textures
+    - name: H.264 MP4
+      where: The deliverable format — test playback before sharing
+    practice: >-
+      Finish the edit, then add ambient sound and one or two effects. Watch it with and without
+      audio. The difference is larger than most people expect.
+    understood: >-
+      You budget time for sound rather than treating it as optional, and you test the final
+      file on a device that is not your own.
+    pitfall: >-
+      Leaving sound until there is no time. A silent piece reads as unfinished regardless
+      of how good the images are.
+  checkpoint: A finished, rendered, composited, exported piece.
 tasks:
-  - level: easy
-    label: Reference board and shot list complete
-    proves: Pre-production discipline
-  - level: medium
-    label: Full scene blocked out — grey models, camera, timing
-    proves: Scene assembly and planning
-  - level: hard
-    label: Finished, rendered, composited, exported piece
-    proves: Everything
-diagnostic: >
-  Stalling in production is almost always a pre-production failure — if you do not know
-  what the shot is, you will keep remodelling. Go back to the shot list.
+- level: easy
+  label: Reference board and shot list complete
+  proves: Pre-production discipline
+- level: medium
+  label: Full scene blocked out — grey models, camera, timing
+  proves: Scene assembly and planning
+- level: hard
+  label: Finished, rendered, composited, exported piece
+  proves: Everything
+diagnostic: 'Stalling in production is almost always a pre-production failure — if you do
+  not know what the shot is, you will keep remodelling. Go back to the shot list.
+
+  '
 resources:
-  - title: PureRef (reference board tool)
-    url: ""
-    kind: tool
-    cost: free
-    verify: true
-  - title: Blender open movies — production files
-    url: ""
-    kind: asset
-    cost: free
-    verify: true
-    note: CC-BY — attribution required if used
+- title: PureRef (reference board tool)
+  url: ''
+  kind: tool
+  cost: free
+  verify: true
+- title: Blender open movies — production files
+  url: ''
+  kind: asset
+  cost: free
+  verify: true
+  note: CC-BY — attribution required if used
 gallery:
-  - slot: capstone-reference-board
-    caption: The reference board the whole piece was built from.
-  - slot: capstone-final-frame
-    caption: The final frame. This is the one that goes at the top of the page.
+- slot: capstone-reference-board
+  caption: The reference board the whole piece was built from.
+- slot: capstone-final-frame
+  caption: The final frame. This is the one that goes at the top of the page.

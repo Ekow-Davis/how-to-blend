@@ -133,6 +133,9 @@ const showcase = MAP_DOMAINS.flatMap((d) => (d.gallery ?? []).slice(0, 1)).slice
 }
 .hero__text {
   min-width: 0;
+  /* The wordmark defaults to a vw-based size, which overflows this column and
+     collides with the viewport window beside it. Size it from the column. */
+  --wm-size: clamp(38px, 5.8vw, 96px);
 }
 .hero__object {
   min-width: 0;
@@ -311,7 +314,11 @@ const showcase = MAP_DOMAINS.flatMap((d) => (d.gallery ?? []).slice(0, 1)).slice
 @media (max-width: 1080px) {
   .hero__inner {
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 52px;
+  }
+  /* Single column — the wordmark has the full width again. */
+  .hero__text {
+    --wm-size: clamp(46px, 10.5vw, 150px);
   }
 }
 @media (max-width: 940px) {
