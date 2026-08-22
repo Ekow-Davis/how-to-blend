@@ -1,0 +1,135 @@
+id: "10"
+slug: effects
+title: Effects, Compositing & Delivery
+tier: domain
+tag: recommended
+hours: 42
+icon: Hammer
+demo: shatter
+demo_label: SWING THE HAMMER, THEN COMPOSITE IT
+summary: >
+  The polish layer that makes work look finished rather than "a render".
+why: >
+  Simulation gives you events you could not keyframe; compositing is where a raw
+  render becomes a delivered shot — and it is the cheapest quality win in the entire
+  roadmap. Recommended rather than essential: you can finish work without it, with a
+  narrower range.
+unlocks:
+  - Frames that read as finished rather than technically complete
+  - An actual file other people can watch
+prereqs:
+  - id: "06"
+    label: 06 Rendering
+    type: hard
+  - id: "09"
+    label: 09 Animation
+    type: soft
+topics:
+  - num: "10.1"
+    id: effects.particles
+    title: Particles & Instancing
+    hours: 10
+    summary: Emitters, hair, and scattering with painted density.
+    why: >
+      Particles do not have to be tiny dots — any object can be the particle, so a hair
+      system with a rock as its instanced object becomes a field of scattered rocks.
+    lessons:
+      - label: Emitter versus hair particles
+        note: Born-move-die for rain and sparks; static strands for fur, grass and fibres.
+      - label: Scattering with weight-painted density
+        note: Grass thick in the field and sparse on the worn path, painted onto the ground mesh.
+      - label: Geometry Nodes, via scattering
+        note: Node thinking from Domain 04 transfers directly; the full subject is out of scope here.
+    checkpoint: Dust motes visible in a light beam.
+  - num: "10.2"
+    id: effects.simulation
+    title: Simulation
+    hours: 12
+    tag: recommended
+    summary: Cloth, rigid bodies, smoke — and why baking is not optional.
+    why: >
+      Simulations are calculated frame by frame in sequence, each depending on the
+      previous. Scrubbing backward or rendering out of order produces wrong results.
+      Anything intended for a final render must be baked.
+    hardware_note: >
+      Smoke and fire are volumetric and by far the most resource-intensive thing in
+      this domain. Under 4 GB VRAM this is likely to be genuinely painful — simulate at
+      low resolution to establish behaviour and raise it only if the hardware allows.
+    lessons:
+      - label: Cloth simulation
+        note: Most "my cloth is broken" problems are collision-margin problems, not cloth settings.
+      - label: Rigid body simulation
+        note: Cheaper than cloth, and right whenever the outcome is tedious to animate but easy to describe.
+      - label: Smoke and fire
+        note: Cost scales sharply with domain resolution — establish behaviour low, raise it last.
+      - label: Baking and caching
+        note: A sim you cannot scrub is a sim you cannot art-direct.
+    checkpoint: A flag in wind that does not pass through its own pole.
+  - num: "10.3"
+    id: effects.compositing
+    title: Compositing
+    hours: 12
+    summary: The highest value-per-hour in the domain — the right half of the demo above.
+    why: >
+      With passes separated you can adjust one component without re-rendering. Doing
+      bloom in post rather than baking it in means changing a number instead of
+      re-rendering for an hour.
+    lessons:
+      - label: Render passes
+        note: Diffuse, shadow, AO, reflection, mist, cryptomatte — this is why 06.4 wanted EXR.
+      - label: Glare and bloom in post
+        note: A real optical phenomenon, made adjustable afterward at no render cost.
+      - label: Colour grading
+        note: Curves and colour balance — cool shadows, warm highlights. Do not crush the blacks.
+      - label: Denoise, vignette, grain
+        note: Perfectly clean digital images look artificial, and grain also masks banding.
+    checkpoint: One render before and after grading, side by side.
+  - num: "10.4"
+    id: effects.delivery
+    title: Video Editing & Delivery
+    hours: 8
+    summary: The VSE, codecs, and shipping something watchable.
+    why: >
+      Sound matters more than beginners expect — simple ambient audio and a few effects
+      increase how finished a piece feels, often more than equivalent visual polish.
+    lessons:
+      - label: The Video Sequence Editor
+        note: A complete short can be assembled without ever leaving Blender.
+      - label: Cuts, transitions, sound sync
+        note: A hard cut is correct the overwhelming majority of the time. Restraint is the discipline.
+      - label: Codecs and containers
+        note: MP4 is the wrapper, H.264 the compression — the safe default that plays everywhere.
+      - label: Image sequence to video
+        note: Closes the loop from 06.3 — the frames you rendered safely, assembled and encoded.
+    checkpoint: A finished 15-second edit exported and playing on a phone.
+tasks:
+  - level: easy
+    label: Add a particle system — falling leaves or dust in a light beam
+    proves: Particle setup
+  - level: medium
+    label: Simulate cloth or a small smoke puff, baked
+    proves: Simulation setup and baking
+  - level: hard
+    label: A simulated effect shot, composited, cut and delivered with sound
+    proves: The whole finishing pipeline
+diagnostic: >
+  If graded images look muddy, you are crushing blacks — pull the curve back. If sims
+  explode or pass through objects, it is collision margins and substeps, not the sim
+  itself. If sims look wrong at rest, it is almost always scale: Blender's physics
+  cares about real-world units.
+resources:
+  - title: Blender Manual — Physics & Compositing
+    url: ""
+    kind: docs
+    cost: free
+    verify: true
+  - title: Geometry Nodes fundamentals series
+    url: ""
+    kind: playlist
+    cost: free
+    verify: true
+gallery:
+  - slot: effects-raw-vs-composited
+    caption: The same frame raw and composited — the whole argument of this domain.
+  - slot: effects-simulation
+    caption: Your baked simulation, settled.

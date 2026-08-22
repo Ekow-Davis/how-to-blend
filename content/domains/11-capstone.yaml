@@ -1,0 +1,116 @@
+id: "11"
+slug: capstone
+title: Capstone
+tier: capstone
+tag: essential
+hours: 80
+icon: Trophy
+summary: >
+  Every domain, used together, under real constraints.
+why: >
+  This is where learning becomes capability. Choose a recreation — a 5–15 second scene
+  from something you love, rebuilt — or an original 15–30 second story beat of your own.
+unlocks:
+  - A finished piece rather than a folder of exercises
+  - Proof that the sequencing worked
+prereqs:
+  - id: "02"
+    label: All essential domains
+    type: hard
+topics:
+  - num: "11.1"
+    id: capstone.pre-production
+    title: Pre-production
+    hours: 15
+    summary: Reference board, shot list, rough storyboard — before any modeling.
+    why: >
+      This phase feels like a delay and is the one most likely to be skipped. Skipping
+      it is also the single most common reason capstone projects stall. A few hours
+      here prevents weeks of aimless remodelling.
+    lessons:
+      - label: Reference board
+        note: Gather in PureRef before modelling, not during.
+      - label: Shot list
+        note: Framing, focal length and camera move noted per shot.
+      - label: Storyboard
+        note: Stick figures genuinely suffice — the value is in having decided.
+    checkpoint: A reference board and a numbered shot list, complete, before any geometry exists.
+  - num: "11.2"
+    id: capstone.blocking
+    title: Blocking
+    hours: 15
+    summary: Build the whole thing badly on purpose.
+    why: >
+      Problems with pacing, staging and shot flow are obvious while everything is grey
+      and cheap to change, and nearly invisible once everything is detailed.
+    lessons:
+      - label: Grey stand-in models
+        note: Proportion and placement only — no detail, no materials.
+      - label: Rough camera and stepped timing
+        note: See the complete piece end to end while it is still cheap to change.
+      - label: Judging the whole
+        note: If the piece does not work grey, detail will not rescue it.
+    checkpoint: The full scene blocked out — grey models, cameras placed, timing stepped.
+  - num: "11.3"
+    id: capstone.production
+    title: Production
+    hours: 35
+    summary: The bulk — real modeling, texturing, rigging, animation.
+    why: >
+      Work in order of screen prominence. The object the camera lingers on deserves the
+      detail; the one visible for four frames in the background does not.
+    lessons:
+      - label: Replacing stand-ins progressively
+        note: Keep the piece watchable end to end at every stage.
+      - label: Screen-prominence ordering
+        note: Detail follows the camera, not your interest.
+      - label: Knowing when a shot is done
+        note: Done is "reads correctly at playback speed", not "perfect when paused".
+    checkpoint: Every blocking stand-in replaced, with the piece still playing end to end.
+  - num: "11.4"
+    id: capstone.post
+    title: Post
+    hours: 15
+    summary: Lighting, rendering, compositing, grading, and the final edit.
+    why: >
+      Budget genuinely for this rather than treating it as a quick final step — it is
+      where a technically-complete project becomes a finished-looking one, and it is
+      the phase most often crushed by an overrunning production stage.
+    lessons:
+      - label: Final lighting and render
+        note: The decisions from Domains 05 and 06, applied for real under a deadline.
+      - label: Compositing and grade
+        note: Passes, glare, colour balance, vignette, grain.
+      - label: Edit, sound, export
+        note: Cut it together, lay in audio, encode something that plays anywhere.
+    checkpoint: A finished, rendered, composited, exported piece.
+tasks:
+  - level: easy
+    label: Reference board and shot list complete
+    proves: Pre-production discipline
+  - level: medium
+    label: Full scene blocked out — grey models, camera, timing
+    proves: Scene assembly and planning
+  - level: hard
+    label: Finished, rendered, composited, exported piece
+    proves: Everything
+diagnostic: >
+  Stalling in production is almost always a pre-production failure — if you do not know
+  what the shot is, you will keep remodelling. Go back to the shot list.
+resources:
+  - title: PureRef (reference board tool)
+    url: ""
+    kind: tool
+    cost: free
+    verify: true
+  - title: Blender open movies — production files
+    url: ""
+    kind: asset
+    cost: free
+    verify: true
+    note: CC-BY — attribution required if used
+gallery:
+  - slot: capstone-reference-board
+    caption: The reference board the whole piece was built from.
+  - slot: capstone-final-frame
+    caption: The final frame. This is the one that goes at the top of the page.

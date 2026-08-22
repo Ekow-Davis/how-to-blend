@@ -1,0 +1,132 @@
+id: "07"
+slug: camera
+title: Camera & Cinematography
+tier: domain
+tag: essential
+hours: 32
+icon: Camera
+demo: camera
+demo_label: THE CAMERA MOVES, NOT THE SUBJECT
+summary: >
+  The difference between a 3D model and a shot.
+why: >
+  Nearly free-floating in the graph — it needs only a scene, so it can be learned
+  early and revisited constantly. Leaving every shot at the default is the most
+  common reason CG work feels visually monotonous even when individually well made.
+unlocks:
+  - Shots that carry intent rather than just showing the model
+  - A sequence that feels edited rather than recorded
+prereqs:
+  - id: "01"
+    label: 01 Orientation
+    type: hard
+  - id: "05"
+    label: Everything else
+    type: soft
+topics:
+  - num: "07.1"
+    id: camera.fundamentals
+    title: Camera Fundamentals
+    hours: 8
+    summary: Focal length, sensor size, depth of field.
+    why: >
+      Changing focal length while keeping framing constant changes how depth is
+      rendered, not how big the subject is. Wide feels confrontational; long feels
+      observational. That effect is used deliberately in film.
+    lessons:
+      - label: Focal length
+        note: 24mm exaggerates depth, 85mm compresses it, 50mm approximates human vision.
+      - label: Sensor size and crop factor
+        note: Matters for matching a real camera, and for reading advice written for another format.
+      - label: Depth of field
+        note: F-stop, focus distance, and a focus object that keeps focus locked as things move.
+      - label: Camera to view
+        note: Navigate until it looks right, then snap the camera — or lock them together.
+    checkpoint: Same subject, three focal lengths, framed identically — describe what changed.
+  - num: "07.2"
+    id: camera.composition
+    title: Composition
+    hours: 8
+    summary: Thirds, headroom, lead room, staging.
+    why: >
+      Staging is the principle the rest serve: if a viewer has to hunt the frame to
+      find what they are meant to look at, the shot has failed regardless of how good
+      the models are.
+    lessons:
+      - label: The rule of thirds
+        note: A reliable default — and breaking it deliberately then actually means something.
+      - label: Headroom and lead room
+        note: Space above the head, and space in front of the gaze or the movement.
+      - label: Staging
+        note: Making the subject and the action unmistakably readable at a glance.
+      - label: Guides and safe areas
+        note: Passepartout and Blender's overlays — check composition while framing, not after.
+    checkpoint: Reframe a badly-composed supplied shot; write one line on each change.
+  - num: "07.3"
+    id: camera.movement
+    title: Camera Movement
+    hours: 8
+    summary: Dolly, pan, tilt, truck, crane — and what each communicates.
+    why: >
+      The crucial distinction is between moves that reposition the camera (parallax,
+      spatial) and moves that only rotate it (observational). Beginners frequently pan
+      when they mean to truck, and the shot feels flat as a result.
+    lessons:
+      - label: The five moves
+        note: Dolly, pan, tilt, truck, crane — each is a storytelling decision, not a technical one.
+      - label: Empties and Track To
+        note: Separate "where the camera is" from "what it is looking at" — both easier to control.
+      - label: Rigs and path parenting
+        note: Parent to a curve for a smooth predefined route.
+      - label: Camera Shakify
+        note: Perfectly smooth motion is a persistent tell of CG. A little shake beats added geometry.
+    checkpoint: A dolly-in with a focus pull that does not feel mechanical.
+  - num: "07.4"
+    id: camera.shot-language
+    title: Shot Language
+    hours: 8
+    summary: Coverage, cutting, and the 180-degree rule.
+    why: >
+      Thinking in coverage rather than in one continuous shot is what makes even a
+      short animation feel edited. The planning artefacts require no drawing ability —
+      stick figures genuinely suffice.
+    lessons:
+      - label: Shot types
+        note: Wide establishes, medium carries dialogue, close-up forces attention, insert directs it.
+      - label: Coverage
+        note: Shooting a scene several ways so it can be assembled with cuts.
+      - label: The 180-degree rule
+        note: Cross the line and left-right flips — disorienting even when viewers cannot say why.
+      - label: Shot lists and storyboards
+        note: The value is in having decided before you are deep in a scene wondering why nothing works.
+    checkpoint: A 5-shot list for a 15-second scene, with focal length noted per shot.
+tasks:
+  - level: easy
+    label: Frame one object well — thirds, shallow DOF, deliberate background
+    proves: Composition fundamentals
+  - level: medium
+    label: Animate one camera move with a focus pull
+    proves: Movement and focus control
+  - level: hard
+    label: A 3-shot sequence (wide → medium → close) telling a one-beat story
+    proves: Shot language and continuity
+diagnostic: >
+  If shots feel amateur despite good models, it is usually focal length (everything at
+  the default 50mm) or a camera at eye level in every shot. Vary both. If moves feel
+  robotic, add ease and a touch of shake.
+resources:
+  - title: Blender Manual — Cameras
+    url: ""
+    kind: docs
+    cost: free
+    verify: true
+  - title: Camera Shakify (free add-on)
+    url: ""
+    kind: tool
+    cost: free
+    verify: true
+gallery:
+  - slot: camera-focal-lengths
+    caption: One subject at 24, 50 and 85mm, framed identically.
+  - slot: camera-sequence
+    caption: The three-shot sequence — wide, medium, close.

@@ -1,0 +1,162 @@
+id: "09"
+slug: animation
+title: Animation
+tier: domain
+tag: essential
+hours: 60
+icon: Film
+demo: fps
+demo_label: 12 / 24 / 60 FPS · LINEAR VS EASED
+summary: >
+  The payoff domain — and reachable far earlier than most curricula imply.
+why: >
+  Split deliberately: object animation needs only Modeling and is reachable in week
+  three; character animation is gated behind Rigging. Rendering does not block
+  learning any of it — viewport playback is enough for all twelve principles.
+unlocks:
+  - Motion that reads as weighted rather than floaty
+  - A performance an audience actually parses
+prereqs:
+  - id: "02"
+    label: 02 Modeling (09.1–09.3)
+    type: hard
+  - id: "08"
+    label: 08 Rigging (09.4–09.6)
+    type: hard
+topics:
+  - num: "09.1"
+    id: animation.keyframes
+    title: Keyframe Fundamentals
+    hours: 8
+    summary: The early entry point — reachable in week three.
+    why: >
+      You specify important moments and the software generates the transitions. That
+      is the entire foundation, and it requires nothing but a mesh.
+    lessons:
+      - label: Keyframes and the timeline
+        note: Two keys with different values and Blender fills in every frame between.
+      - label: The Dope Sheet
+        note: Strips away values and shows only when — which makes it the right tool for timing.
+      - label: Interpolation modes
+        note: Constant steps, linear is robotic, bezier eases — and bezier is the default for a reason.
+    checkpoint: A cube that moves, rotates and scales on cue.
+  - num: "09.2"
+    id: animation.graph-editor
+    title: Graph Editor & Timing
+    hours: 10
+    summary: F-curves — the actual shape of motion.
+    why: >
+      Easing is the single most effective fix for animation that feels wrong. Nothing
+      in the physical world starts or stops instantaneously, because things have mass.
+    lessons:
+      - label: F-curves
+        note: Steep is fast, flat is slow, curvature is acceleration. Learn to read them.
+      - label: Easing
+        note: Applying it well is usually a bigger improvement than adding more keyframes.
+      - label: Spacing versus timing
+        note: Timing is when and how long; spacing is the distribution within it — and spacing is weight.
+      - label: Arcs
+        note: Almost nothing in nature moves in a straight line between poses.
+    checkpoint: Take a linear animation and make it feel alive using curves only.
+  - num: "09.3"
+    id: animation.principles
+    title: The 12 Principles, Applied
+    hours: 12
+    summary: Not stylistic preferences — how motion has to behave to read as physical.
+    why: >
+      The bouncing ball is the standard first exercise because it exercises timing,
+      spacing, arcs, squash and slow in/out simultaneously, in an object with no rig to
+      hide behind.
+    lessons:
+      - label: Squash and stretch
+        note: Volume should appear preserved — squash flatter and spread wider, or it reads as shrinking.
+      - label: Anticipation
+        note: The small opposite movement first — it tells the audience what is about to happen.
+      - label: Follow-through and overlapping action
+        note: Hips lead, torso follows, head arrives last. This is what makes a body read as a body.
+      - label: Secondary action, exaggeration, appeal
+        note: Supporting movement that stays subordinate; poses pushed past literal reality.
+      - label: The bouncing ball
+        note: Genuinely diagnostic — get it right and most fundamentals are demonstrably there.
+    checkpoint: A ball bounce with correct weight, timing, squash and arc.
+  - num: "09.4"
+    id: animation.body-mechanics
+    title: Body Mechanics
+    hours: 12
+    summary: Needs rigging — blocking, splining, and walk cycles.
+    why: >
+      Animating smoothly from the start is the common beginner approach, and it means
+      every timing change destroys detailed work you already did. Block first, spline
+      second.
+    lessons:
+      - label: Blocking versus splining
+        note: Stepped keys look crude by design — that is what makes revision cheap.
+      - label: Walk cycles
+        note: Contact, down, passing, up. The rise and fall is what carries weight.
+      - label: Weight shift and centre of gravity
+        note: Every step is a controlled fall the swinging leg arrives just in time to catch.
+    checkpoint: A walk cycle that reads as carrying weight, not floating.
+  - num: "09.5"
+    id: animation.acting
+    title: Acting & Performance
+    hours: 12
+    summary: Needs rigging — and reference is the whole habit.
+    why: >
+      Human memory for movement is poor and systematically wrong. Filming yourself and
+      matching it frame by frame replaces guesswork with observation — standard
+      professional practice, not a beginner's crutch.
+    lessons:
+      - label: Filming your own reference
+        note: The highest-leverage habit available, and the one beginners most consistently skip.
+      - label: Posing for clarity and silhouette
+        note: The same silhouette test from sculpting, applied to a pose on screen for half a second.
+      - label: Lip sync and facial timing
+        note: Mouth shapes are phonemes, not letters — few shapes timed well beat many timed badly.
+    checkpoint: A 2–4s shot reading a clear emotion, with your reference footage beside it.
+  - num: "09.6"
+    id: animation.scene-assembly
+    title: Scene Assembly
+    hours: 6
+    summary: Actions, the NLA editor, and several shots in one file.
+    why: >
+      A single walk cycle action can be looped for any distance rather than
+      re-animated, and a wave layered on top without redoing either.
+    lessons:
+      - label: Actions and the NLA
+        note: Self-contained animation blocks, treated as strips to repeat, blend and layer.
+      - label: Markers and camera binding
+        note: Bind which camera is live over which frame range — render the whole cut at once.
+      - label: Library motion
+        note: Mixamo for background characters and as reference for how a body performs an action.
+    checkpoint: Three shots in one file, each with its own camera, playing in sequence.
+tasks:
+  - level: easy
+    label: Bouncing ball with squash, stretch and correct timing
+    proves: Timing, spacing, arcs
+  - level: medium
+    label: A walk cycle on a rigged character
+    proves: Body mechanics and weight
+  - level: hard
+    label: A 2–4s acting shot with clear emotion, filmed reference first
+    proves: Performance and staging
+diagnostic: >
+  If motion feels floaty it is spacing (09.2) — things accelerate and decelerate, they
+  do not drift. If poses feel stiff it is reference: you are animating from memory
+  instead of filming yourself. If a walk looks like sliding, check the foot contacts.
+resources:
+  - title: Blender Manual — Animation & Rigging
+    url: ""
+    kind: docs
+    cost: free
+    verify: true
+  - title: The Animator's Survival Kit
+    url: ""
+    kind: docs
+    cost: paid
+    verify: true
+    note: Reference text, not a tutorial
+gallery:
+  - slot: animation-ball
+    caption: Your bouncing ball, with the arc traced.
+  - slot: animation-acting
+    caption: The acting shot beside the reference footage you filmed for it.

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+  <!-- Studio sweep — a lit backdrop with a soft key from upper left and a floor
+       falloff, the shape a three-point setup makes. Non-tiling; stretched to fill.
+       Swap target: a Poly Haven HDRI still (CC0). -->
+  <defs>
+    <radialGradient id="key" cx="26%" cy="18%" r="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="46%" stop-color="#f3f2f2" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#d7d3d3" stop-opacity="0.55" />
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0.55" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d7d3d3" stop-opacity="0" />
+      <stop offset="100%" stop-color="#9b9797" stop-opacity="0.5" />
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="26" /></filter>
+  </defs>
+  <rect width="1200" height="520" fill="#eae9e9" />
+  <rect width="1200" height="520" fill="url(#key)" />
+  <!-- the sweep's curve: where the backdrop meets the floor -->
+  <path d="M0 372 C 260 336, 940 336, 1200 372 L1200 520 L0 520 Z" fill="#d7d3d3" opacity="0.6" filter="url(#soft)" />
+  <rect width="1200" height="520" fill="url(#floor)" />
+</svg>

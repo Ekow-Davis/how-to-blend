@@ -1,0 +1,134 @@
+id: "03"
+slug: sculpting
+title: Sculpting & Retopology
+tier: domain
+tag: recommended
+branch: true
+hours: 45
+icon: Brush
+demo: sculpt
+demo_label: PUSH / PULL, THEN RETOPOLOGISE
+summary: >
+  The organic-form branch — and the retopology half that makes a sculpt usable.
+why: >
+  A branch, not a gate. Skip it entirely if you only want environments, hard-surface
+  or motion graphics and you lose nothing on the main path. It is explicitly not a
+  prerequisite for rigging; its retopology half is what makes a sculpt usable
+  downstream.
+unlocks:
+  - Characters and creatures that box modelling reaches only slowly
+  - A high-detail sculpt turned into a mesh that can actually be rigged
+prereqs:
+  - id: "01"
+    label: 01 Orientation
+    type: hard
+  - id: "02"
+    label: 02 Modeling
+    type: soft
+topics:
+  - num: "03.1"
+    id: sculpting.basics
+    title: Sculpt Mode Basics
+    hours: 10
+    summary: Brushes, and the three answers to "where does the geometry come from".
+    why: >
+      Most sculpts are built from a small handful of brushes used well, not from
+      exotic ones. What separates them is how you supply geometry to push around.
+    lessons:
+      - label: The brush families
+        note: Draw, Clay Strips, Grab, Smooth, Crease, Inflate — each has a distinct job.
+      - label: Dyntopo, Remesh, Multires
+        note: On-the-fly detail, uniform rebuild, or stepped levels — Multires plays best with retopology.
+      - label: Symmetry and falloff
+        note: Turn symmetry on before starting, not after. Falloff decides soft swell or hard ridge.
+    checkpoint: Sculpt a recognisable rock with believable planar breakup.
+  - num: "03.2"
+    id: sculpting.form
+    title: Form & Silhouette
+    hours: 12
+    summary: Primary, secondary, tertiary — in that order, without exception.
+    why: >
+      The commonest beginner failure is inverting this order: detailing a face before
+      its proportions are right, producing a sculpt that is simultaneously very
+      detailed and clearly wrong. Detail cannot rescue bad proportion.
+    lessons:
+      - label: Primary forms
+        note: The big masses — overall gesture and proportion. Block large first.
+      - label: Secondary forms
+        note: Muscle groups, major folds, the planes of a face.
+      - label: Tertiary detail
+        note: Pores, scratches, fine wrinkles — last, and be willing to throw them away.
+      - label: Reading silhouette
+        note: Flat black against light. If it is not recognisable, no detail will save it.
+    checkpoint: Your sculpt is recognisable as a pure black silhouette.
+  - num: "03.3"
+    id: sculpting.detailing
+    title: Detailing
+    hours: 10
+    summary: Creases, cloth, masking, face sets, alphas.
+    why: >
+      Masking and face sets are how you protect parts of a sculpt from your own
+      brushes — which is what makes a complex sculpt manageable rather than a
+      constant fight.
+    lessons:
+      - label: Crease and Pinch
+        note: Hard folds, lip lines, and the seams where forms meet.
+      - label: The cloth brush
+        note: Folds that hang and bunch plausibly rather than being carved by hand.
+      - label: Masking and face sets
+        note: A temporary shield, and named regions you can isolate or hide.
+      - label: Alphas and stencils
+        note: Image-based detail stamped rather than hand-sculpted — tertiary work, last.
+    checkpoint: Add fabric folds that follow an implied body underneath.
+  - num: "03.4"
+    id: sculpting.retopology
+    title: Retopology
+    hours: 13
+    tag: conditional
+    tag_condition: essential if you sculpted a character you intend to rig
+    summary: The half that makes a sculpt usable downstream.
+    why: >
+      A finished sculpt might carry several million triangles in whatever uneven
+      pattern dyntopo produced. That is fine for a static sculpt and useless for
+      anything else — it cannot be rigged, animated at a workable speed, or
+      UV-unwrapped cleanly.
+    lessons:
+      - label: Why retopologise
+        note: A four-million-triangle sculpt cannot be rigged or UV'd. Shape kept, structure replaced.
+      - label: Poly Build and shrinkwrap
+        note: Building faces onto the surface, or snapping a rough mesh onto the form.
+      - label: Retopologising for deformation
+        note: Concentric loops at every joint that will bend — otherwise the exercise is wasted.
+      - label: Baking detail down
+        note: Normal maps carry the sculpt's detail onto the low-poly mesh.
+    checkpoint: A sculpt retopologised under 20k tris with clean joint loops.
+tasks:
+  - level: easy
+    label: Sculpt a stylised rock, mushroom, or cartoon cloud
+    proves: Brush control and form blocking
+  - level: medium
+    label: Sculpt a stylised creature or character head from a base mesh
+    proves: Proportion and anatomy under symmetry
+  - level: hard
+    label: Sculpt a full bust with clothing folds and asymmetry, then retopologise it
+    proves: Detail hierarchy plus production-ready output
+diagnostic: >
+  If your sculpts look busy but unclear, you are detailing before the silhouette is
+  solved — go back to 03.2. If the silhouette is good but the surface is lumpy, that
+  is brush control: more time in 03.1 with Smooth and Clay Strips.
+resources:
+  - title: Blender Manual — Sculpting
+    url: ""
+    kind: docs
+    cost: free
+    verify: true
+  - title: YanSculpts — beginner sculpting
+    url: ""
+    kind: video
+    cost: free
+    verify: true
+gallery:
+  - slot: sculpting-silhouette
+    caption: Your sculpt as a flat black silhouette — the 03.2 checkpoint.
+  - slot: sculpting-retopo
+    caption: High-poly sculpt beside its retopologised cage.

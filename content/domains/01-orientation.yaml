@@ -1,0 +1,474 @@
+id: "01"
+slug: orientation
+title: Orientation
+tier: domain
+tag: essential
+hours: 12
+icon: Move3d
+demo: orient
+demo_label: ORBIT · ORTHO VIEWS · 3D CURSOR
+summary: >
+  Getting comfortable in the viewport before anything else is attempted.
+why: >
+  Every other domain assumes you can move around the viewport without thinking.
+  Twelve hours here is repaid ten times over — not learning the interface is why
+  most people quit in week one, fighting the software instead of the craft.
+unlocks:
+  - Moving around a scene without reaching for a menu
+  - Knowing that a missing panel is a version mismatch, not your incompetence
+prereqs: []
+topics:
+  - num: "01.1"
+    id: orientation.install-setup
+    title: Install & Setup
+    hours: 3
+    summary: Version choice, the preferences worth changing, and the add-ons to switch on.
+    why: >
+      Blender's interface shifts between major versions, so a tutorial recorded two
+      years ago may reference panels that have since moved. Knowing which version
+      you're on saves an enormous amount of early frustration.
+    lessons:
+      - label: Choosing a version
+        note: Releases versus LTS builds, and why tutorial compatibility is the practical consequence.
+        what: >
+          Blender ships on two tracks. Regular releases come every few months with new
+          features and occasional interface changes. LTS (Long Term Support) releases
+          are frozen feature-wise and get only bug fixes for about two years. The
+          version you install decides which tutorials will match what is on your
+          screen — a menu that moved between versions is the single most common reason
+          a beginner concludes they are following the tutorial wrong.
+        tools:
+          - name: Blender download page
+            where: blender.org/download — the LTS link sits below the main button
+          - name: Splash screen
+            where: Opens on launch; the version number is printed on it
+          - name: About Blender
+            where: The Blender icon menu, top-left of the window
+        practice: >
+          Install the current LTS. Open the splash screen, write the exact version
+          number on a sticky note, and keep it next to your monitor. Then find one
+          tutorial recorded on a different major version and spot one thing that has
+          moved.
+        understood: >
+          You can say which version you are running without looking, and when a
+          tutorial's panel is not where the video shows it, your first thought is
+          "version difference" rather than "I did something wrong".
+        pitfall: >
+          Installing the newest release because it is the biggest button on the page,
+          then following a two-year-old tutorial series and losing hours to panels
+          that have been renamed or moved. Pick one version and stay on it for the
+          whole roadmap.
+      - label: Preferences that matter on day one
+        note: Turn autosave up, not down. Raise undo steps — sculpting eats them.
+        what: >
+          Blender's defaults are tuned for a machine with plenty of memory and a user
+          who saves often. Two of them will cost you real work if left alone: autosave
+          runs on a timer into a temporary folder, and the undo history is capped at a
+          fixed number of steps that sculpting and heavy edit-mode work chew through
+          in minutes.
+        tools:
+          - name: Auto Save
+            where: Edit ▸ Preferences ▸ Save & Load ▸ Blend Files
+          - name: Undo Steps
+            where: Edit ▸ Preferences ▸ System ▸ Memory & Limits
+          - name: Recover Auto Save
+            where: File ▸ Recover ▸ Auto Save
+        practice: >
+          Set the autosave timer to two minutes and raise undo steps. Then force-quit
+          Blender on purpose with unsaved work open, reopen, and recover it from
+          File ▸ Recover ▸ Auto Save. Do it once now so you are not learning the
+          recovery path during an actual crash.
+        understood: >
+          You have recovered a file from autosave at least once deliberately, and you
+          know where the recovery menu is without searching for it.
+        pitfall: >
+          Raising undo steps far too high on a 16 GB machine. Undo history lives in
+          RAM, and a very deep history during sculpting can push Blender into swapping
+          — which feels exactly like the program freezing.
+      - label: Built-in add-ons
+        note: Node Wrangler and LoopTools ship with Blender, disabled. Camera Shakify is third-party.
+        what: >
+          Blender bundles a set of add-ons that are installed but switched off by
+          default. Node Wrangler adds shortcuts to the shader editor that turn
+          multi-step node wiring into one keystroke. LoopTools adds mesh cleanup
+          operations — circularising a ragged hole, relaxing uneven geometry, bridging
+          two edge loops. Both cost nothing and are assumed by a large fraction of
+          tutorials, which is why a tutorial's shortcut sometimes "does nothing" on a
+          fresh install.
+        tools:
+          - name: Node Wrangler
+            shortcut: Ctrl+Shift+T (texture setup), Ctrl+Shift+LMB (viewer node)
+            where: Edit ▸ Preferences ▸ Add-ons — search "Node Wrangler"
+          - name: LoopTools
+            where: Enable in Preferences, then Edit Mode ▸ right-click ▸ LoopTools
+          - name: Camera Shakify
+            where: Not bundled — a free third-party add-on, installed from a .zip
+        practice: >
+          Enable Node Wrangler and LoopTools now. In the shader editor, select any
+          Principled BSDF and press Ctrl+Shift+T to see what the texture-setup
+          shortcut does, even though materials are not until Domain 04.
+        understood: >
+          When a tutorial presses a shortcut that does nothing on your machine, you
+          check the add-ons list before assuming you mistyped it.
+        pitfall: >
+          Enabling a long list of add-ons early because a "best add-ons" video
+          recommended them. Every enabled add-on adds interface you have not learned
+          yet, and the clutter makes it harder to find the tools you actually need.
+      - label: Hardware settings
+        note: Find the GPU/CPU compute setting now; Domain 06 explains it properly.
+        what: >
+          Cycles, Blender's physically-based renderer, can render on the CPU or on the
+          GPU, and the setting is not in the render panel where you would expect — it
+          is in Preferences, because it describes your machine rather than your scene.
+          On a laptop with limited video memory this is the setting that decides
+          whether a render completes or fails partway with an out-of-memory error.
+        tools:
+          - name: Cycles Render Devices
+            where: Edit ▸ Preferences ▸ System — CUDA, OptiX, HIP, oneAPI or Metal
+          - name: Device toggle
+            where: Render Properties ▸ Device — set per scene to CPU or GPU Compute
+          - name: System Info
+            where: Help ▸ Save System Info — writes a text file naming your GPU
+        practice: >
+          Open Preferences ▸ System, note which backend your card offers, and tick your
+          GPU. Then run Help ▸ Save System Info and read the graphics section to find
+          out exactly what card and how much video memory you have.
+        understood: >
+          You know the name of your GPU, roughly how much video memory it has, and
+          where both the preference and the per-scene device toggle live.
+        pitfall: >
+          Assuming GPU is always faster. On a card with only a gigabyte or two of
+          video memory, a scene that does not fit will either fall back to slow
+          out-of-core rendering or fail outright, where CPU rendering would have
+          finished. Domain 06 covers what to do about it.
+    checkpoint: Blender opens, Node Wrangler is enabled, autosave is on.
+  - num: "01.2"
+    id: orientation.navigating-3d-space
+    title: Navigating 3D Space
+    hours: 4
+    summary: Orbit, pan, zoom, the ortho views, and the 3D cursor demystified.
+    why: >
+      These three motions need to become unconscious before anything else is
+      learned. Every subsequent domain assumes you can get the camera where you
+      want it without thinking about it.
+    lessons:
+      - label: Orbit, pan, zoom
+        note: Middle mouse and its modifiers — the concrete reason a three-button mouse is near-mandatory.
+        what: >
+          The three motions that move your view of the scene without moving anything
+          in it. Orbit swings the viewpoint around a focal point, pan slides it
+          sideways, zoom moves it closer or further. All three hang off the middle
+          mouse button, which is why a three-button mouse matters far more in Blender
+          than in most software — on a trackpad you are emulating a button that
+          everything is built around.
+        tools:
+          - name: Orbit
+            shortcut: MMB drag
+          - name: Pan
+            shortcut: Shift+MMB drag
+          - name: Zoom
+            shortcut: Scroll wheel, or Ctrl+MMB drag for fine control
+          - name: Frame Selected
+            shortcut: "Numpad . — recentres the orbit point on your selection"
+          - name: Emulate 3 Button Mouse
+            where: Preferences ▸ Input — maps orbit to Alt+LMB for trackpad users
+        practice: >
+          Add a cube and a sphere far apart. Spend twenty unbroken minutes getting
+          from a close-up of one to a close-up of the other and back, using only these
+          shortcuts. It feels pointless and it is the highest-value twenty minutes in
+          this domain.
+        understood: >
+          You can put the view where you want it while thinking about something else,
+          and when the orbit starts swinging around the wrong point you reach for
+          Frame Selected automatically.
+        pitfall: >
+          Zooming until the view refuses to go any closer. Zoom slows as it approaches
+          the orbit point, so if that point is across the room you appear to hit an
+          invisible wall. Frame Selected moves the orbit point onto your object and
+          the wall disappears.
+      - label: Numpad views, perspective vs orthographic
+        note: Convergence is accurate; parallel is correct for judging alignment.
+        what: >
+          The numpad snaps the view to exact axis-aligned angles — front, side, top —
+          and toggles between two ways of projecting 3D onto your screen. Perspective
+          converges, like an eye or a camera, and is how the final render will look.
+          Orthographic keeps parallel lines parallel, which removes the convergence
+          that makes it impossible to judge whether two things actually line up.
+        tools:
+          - name: Front / Right / Top
+            shortcut: Numpad 1 / 3 / 7 — add Ctrl for the opposite side
+          - name: Toggle perspective/orthographic
+            shortcut: Numpad 5
+          - name: Camera view
+            shortcut: Numpad 0
+          - name: Emulate Numpad
+            where: Preferences ▸ Input — maps the views onto the number row
+        practice: >
+          Place three cubes roughly in a line by eye in perspective. Switch to top
+          orthographic and look at how far off they actually are. Fix them there, then
+          go back to perspective.
+        understood: >
+          You switch to an orthographic axis view automatically whenever the question
+          is "are these aligned?", and back to perspective whenever the question is
+          "does this look right?".
+        pitfall: >
+          Modelling entirely in perspective and wondering why nothing lines up, or the
+          reverse — judging the look of a shot in orthographic, where it will read as
+          flat and wrong in a way the final render never will.
+      - label: The 3D cursor
+        note: A placement marker, nothing more. New objects appear wherever it sits.
+        what: >
+          A movable point in space, drawn as a red-and-white target, that acts as a
+          placement marker. New objects are created at it, it can be used as a pivot
+          for rotation and scaling, and things can be snapped to it. It is not a tool
+          and it does nothing on its own — but because it silently decides where new
+          objects appear, it confuses almost everyone until it is explained once.
+        tools:
+          - name: Place cursor
+            shortcut: Shift+RMB
+          - name: Snap pie menu
+            shortcut: Shift+S — cursor to selection, selection to cursor, and so on
+          - name: Reset cursor to world origin
+            shortcut: Shift+C
+          - name: Pivot point
+            shortcut: . (period) — pie menu, includes 3D Cursor as a pivot
+        practice: >
+          Move the cursor somewhere arbitrary, add a cube, and watch it appear there
+          rather than at the centre. Then use Shift+S to snap the cursor to a selected
+          vertex, add a sphere, and see it land exactly on that vertex.
+        understood: >
+          When a new object appears somewhere unexpected, you know immediately that
+          the cursor is sitting there, and you can reset it with one keystroke.
+        pitfall: >
+          Nudging the cursor accidentally with a stray Shift+RMB, then spending the
+          next hour confused about why every new object is offset. Shift+C puts it
+          back at the world origin.
+    checkpoint: Navigate to any face of a cube without thinking about it.
+  - num: "01.3"
+    id: orientation.objects-transforms
+    title: Objects & Transforms
+    hours: 3
+    summary: Grab, rotate, scale — plus pivots, orientations, and snapping.
+    why: >
+      G, R and S move everything in Blender and work identically in every mode.
+      Axis constraints and typed values are what turn approximate dragging into
+      exact placement.
+    lessons:
+      - label: G / R / S and axis constraints
+        note: X/Y/Z locks to an axis; Shift+axis locks the other two. Type a number for exact.
+        what: >
+          The three transform operations — grab (move), rotate and scale. They are
+          modal: you press the key, the transform follows your mouse, and you confirm
+          with a click or cancel with Escape. Pressing an axis letter mid-transform
+          constrains it to that axis, and typing a number instead of moving the mouse
+          makes it exact. This combination — key, axis, number — is how precise work
+          gets done in Blender, and it works identically in object mode, edit mode
+          and the graph editor.
+        tools:
+          - name: Grab / Rotate / Scale
+            shortcut: G / R / S
+          - name: Constrain to axis
+            shortcut: X, Y or Z during a transform
+          - name: Exclude an axis
+            shortcut: Shift+X, Shift+Y or Shift+Z — moves in the other two
+          - name: Confirm / cancel
+            shortcut: LMB or Enter to confirm; Escape or RMB to cancel
+        practice: >
+          Move a cube exactly two units along X by typing it: G, X, 2, Enter. Then
+          rotate it exactly 45 degrees on Z, and scale it to exactly half. Never touch
+          the sidebar fields for this exercise.
+        understood: >
+          You can place an object at an exact position without opening the N-panel,
+          and cancelling a transform mid-way is reflex rather than something you think
+          about.
+        pitfall: >
+          Confirming a transform with left-click out of habit when you meant to
+          cancel. Escape and right-click both cancel; left-click commits. Getting this
+          backwards during a delicate edit is how stray geometry appears.
+      - label: Pivot points and transform orientations
+        note: When something rotates "wrongly", the pivot was not where you assumed.
+        what: >
+          Two separate settings that together decide what a rotation or scale actually
+          does. The pivot point is *what it turns around* — the median of your
+          selection by default, but optionally the 3D cursor, each object's own
+          origin, or the active object. The transform orientation is *which way the
+          axes point* — aligned to the world by default, but optionally to the
+          object's own rotation, to a face's normal, or to your view. Almost every
+          "it rotated the wrong way" moment is one of these two being set to something
+          you did not intend.
+        tools:
+          - name: Pivot point pie menu
+            shortcut: ". (period)"
+          - name: Transform orientation pie menu
+            shortcut: ", (comma)"
+          - name: Set Origin
+            where: Object ▸ Set Origin — moves an object's own origin point
+          - name: Header dropdowns
+            where: Top of the 3D viewport, next to the snapping magnet
+        practice: >
+          Put two cubes side by side, select both, and rotate on Z with the pivot set
+          to Median Point. Undo, switch the pivot to 3D Cursor, and rotate again. The
+          difference between the two results is the whole lesson.
+        understood: >
+          When something rotates unexpectedly, you check the pivot and orientation
+          settings before touching the object, and you can explain out loud which one
+          was wrong.
+        pitfall: >
+          Leaving the pivot on 3D Cursor after using it deliberately, then wondering
+          for the rest of the session why every rotation swings objects across the
+          scene.
+      - label: Snapping
+        note: Vertices, midpoints, faces, increments — exact placement without typing numbers.
+        what: >
+          A mode that makes transforms jump to meaningful targets instead of moving
+          freely — to a vertex, an edge midpoint, a face, or to fixed increments of
+          the grid. It is the difference between two parts that look joined and two
+          parts that are joined, which matters as soon as anything gets rendered up
+          close or exported.
+        tools:
+          - name: Toggle snapping
+            shortcut: Shift+Tab, or the magnet icon in the viewport header
+          - name: Temporary snap
+            shortcut: Hold Ctrl during any transform
+          - name: Snap target
+            where: The dropdown beside the magnet — Vertex, Edge, Face, Increment, Volume
+          - name: Snap With
+            where: Same dropdown — Closest, Center, Median or Active
+        practice: >
+          Model a rough table top and four legs as separate objects, then snap each leg
+          so its top vertex sits exactly on the underside of the top. Orbit underneath
+          and confirm there is no gap and no overlap.
+        understood: >
+          You reach for Ctrl mid-transform rather than nudging with arrow keys and
+          hoping, and you can explain the difference between Snap To and Snap With.
+        pitfall: >
+          Leaving snapping on with Increment as the target, then being unable to place
+          anything at a fine offset and assuming the transform is broken.
+    checkpoint: Place three objects in an exact row without eyeballing.
+  - num: "01.4"
+    id: orientation.scene-management
+    title: Scene Management
+    hours: 2
+    summary: The Outliner, collections, packing, and the append/link distinction.
+    why: >
+      On a five-object scene this feels like bureaucracy. On a capstone scene with
+      hundreds of objects, hiding "background props" in one click is the difference
+      between a workable file and an unusable one.
+    lessons:
+      - label: The Outliner and collections
+        note: Named, toggleable sets — visibility, selectability and render inclusion per collection.
+        what: >
+          The Outliner is the tree view of everything in your file. Collections are
+          named groups you sort objects into — the rough equivalent of layers in 2D
+          software, except an object can belong to more than one. Each collection
+          carries independent toggles for whether it shows in the viewport, whether it
+          can be selected, and whether it appears in the final render, which is what
+          makes them worth setting up before a scene gets large.
+        tools:
+          - name: Move to Collection
+            shortcut: M in the 3D viewport
+          - name: Hide / unhide
+            shortcut: H, Alt+H, Shift+H (hide everything except the selection)
+          - name: Visibility toggles
+            where: Outliner rows — eye (viewport), monitor (disable entirely), camera (render)
+          - name: Filter
+            where: The funnel icon in the Outliner header, to show the render toggle
+        practice: >
+          Build a scene of ten primitives, sort them into three named collections, and
+          then produce a viewport showing only one of them using collection toggles —
+          not by hiding objects individually.
+        understood: >
+          You name collections as you create objects rather than at the end, and you
+          know why the eye icon and the camera icon can disagree.
+        pitfall: >
+          Hiding something with the eye icon and expecting it gone from the render. The
+          eye only affects the viewport — an object hidden that way still renders. The
+          camera icon is the one that controls the render.
+      - label: Saving and packing
+        note: Blender references textures by path; packing embeds them so the file travels.
+        what: >
+          A .blend file does not contain its textures by default — it stores the file
+          paths where they were found. Move the file to another machine, or move the
+          texture folder, and the material goes pink. Packing copies the image data
+          into the .blend itself, making it self-contained at the cost of a much larger
+          file.
+        tools:
+          - name: Pack Resources
+            where: File ▸ External Data ▸ Pack Resources
+          - name: Automatically Pack Resources
+            where: File ▸ External Data — keeps everything packed on every save
+          - name: Unpack Resources
+            where: File ▸ External Data ▸ Unpack Resources
+          - name: Report Missing Files
+            where: File ▸ External Data — lists every broken path
+        practice: >
+          Apply an image texture to a cube, save, then rename the texture's folder and
+          reopen the file. Watch it break. Then pack it, repeat the experiment, and
+          watch it survive.
+        understood: >
+          You can explain why a material turned pink on another machine, and you pack
+          before sending a file anywhere without being reminded.
+        pitfall: >
+          Leaving Automatically Pack Resources on for an entire project with large
+          textures, then wondering why the .blend has grown to several gigabytes and
+          saves take forever.
+      - label: Append versus link
+        note: Append copies and breaks the connection; link keeps one source of truth.
+        what: >
+          Two ways to pull something out of another .blend file. Append copies it in —
+          you now own an independent duplicate, and changes to the original never reach
+          you. Link creates a live reference — the object stays owned by the source
+          file, and editing the source updates every file that links it. Link is how
+          one character model stays consistent across a dozen shot files; append is how
+          you grab an asset and modify it freely.
+        tools:
+          - name: Append
+            where: File ▸ Append — then drill into the .blend as if it were a folder
+          - name: Link
+            where: File ▸ Link
+          - name: Library Override
+            where: Object ▸ Library Override ▸ Make — lets you pose a linked rig locally
+          - name: Blender File view
+            where: Outliner display mode — shows which libraries a file depends on
+        practice: >
+          Save a cube with a distinctive material into its own file. Link it into a new
+          file, then go back and change the material in the source. Reopen the second
+          file and watch the change arrive. Repeat with append and watch it not.
+        understood: >
+          You can say which one you want before you open the menu, based on whether you
+          intend to edit the thing or just place it.
+        pitfall: >
+          Linking a rig and then being unable to pose it, because a linked datablock is
+          read-only. That is what Library Override exists for — it is not a sign that
+          linking was the wrong choice.
+    checkpoint: Save a file with a packed texture that opens correctly elsewhere.
+tasks:
+  - level: easy
+    label: Rebuild a supplied primitive arrangement from a reference image
+    proves: Navigation and transforms
+  - level: medium
+    label: Set up your own workspace layout and save it as the startup file
+    proves: Interface fluency
+  - level: hard
+    label: Reproduce a small scene using keyboard shortcuts only, no menus
+    proves: Real muscle memory
+diagnostic: >
+  If everything feels slow, it is navigation, not talent — you are still reaching
+  for menus. If objects behave strangely when scaled or rotated, it is origins and
+  un-applied transforms (01.3).
+resources:
+  - title: Blender Manual — Interface
+    url: ""
+    kind: docs
+    cost: free
+    verify: true
+  - title: Blender keymap reference card
+    url: ""
+    kind: docs
+    cost: free
+    verify: true
+gallery:
+  - slot: orientation-viewport
+    caption: Your first workspace layout — swap in a screenshot of your own startup file.
+  - slot: orientation-primitives
+    caption: The five-primitive arrangement from the easy task.

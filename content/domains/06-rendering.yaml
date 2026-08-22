@@ -1,0 +1,129 @@
+id: "06"
+slug: rendering
+title: Rendering
+tier: domain
+tag: essential
+hours: 32
+icon: Aperture
+demo: render
+demo_label: SAMPLES vs TIME · DENOISE · EEVEE vs CYCLES
+summary: >
+  How the image actually gets made — and how to make it on the hardware you have.
+why: >
+  How the work gets delivered, and deliberately not a prerequisite for animation,
+  which is judged in the viewport. Contains the optimisation topic that low-spec
+  hardware depends on — treat 06.3 as essential, not optional.
+unlocks:
+  - Frames that finish in a time you can actually afford
+  - A scene that would not render at all, rendering
+prereqs:
+  - id: "05"
+    label: 05 Lighting
+    type: hard
+  - id: "04"
+    label: 04 Materials
+    type: soft
+topics:
+  - num: "06.1"
+    id: rendering.engines
+    title: Engines
+    hours: 8
+    summary: Eevee versus Cycles — speed against physical truth.
+    why: >
+      The real skill is not memorising which engine is "better" — it is reading a
+      scene and predicting which engine's approximations will show. Choose per shot,
+      not out of habit.
+    lessons:
+      - label: How each engine works
+        note: Rasterised approximation versus traced light — the same category as a game engine.
+      - label: What Eevee fakes
+        note: Reflections, refraction and indirect light, each with a situation where it breaks.
+      - label: Choosing per project
+        note: Eevee is your default on low-VRAM hardware; a glass-on-a-windowsill shot needs Cycles.
+    checkpoint: Render the same scene in both, and articulate three visible differences.
+  - num: "06.2"
+    id: rendering.settings
+    title: Samples, Noise & Denoising
+    hours: 8
+    summary: The cost curve you can drag in the demo above.
+    why: >
+      Noise is a symptom of insufficient information, not a bug. The actual skill is
+      finding where the line sits: enough samples that the denoiser has real data,
+      not so many that you spend render time on cleanliness it would have handled free.
+    lessons:
+      - label: Samples and noise
+        note: Noise halves for roughly four times the samples; render time scales with sample count.
+      - label: Denoising
+        note: A denoiser is guessing — at very low samples it blurs detail into a waxy flatness.
+      - label: Resolution percentage
+        note: Test-render at 25–50% while decisions are still being made. It costs nothing.
+    checkpoint: Find the lowest sample count that still looks clean after denoising.
+  - num: "06.3"
+    id: rendering.optimisation
+    title: Optimisation
+    hours: 10
+    summary: Essential on low-spec hardware — not an optional extra.
+    why: >
+      On a low-VRAM laptop this is the difference between concluding "Blender doesn't
+      work for me" and correctly diagnosing "this specific scene needs CPU today".
+    hardware_note: >
+      GPU rendering does not degrade gracefully when a scene exceeds VRAM — it fails
+      outright. CPU rendering falls back to system RAM and will often still complete.
+    lessons:
+      - label: GPU versus CPU compute
+        note: GPU fails outright past VRAM; CPU leans on system RAM and finishes, slowly.
+      - label: The Simplify panel
+        note: Cap viewport subdivision separately from render — it costs final quality nothing.
+      - label: Instancing
+        note: A thousand linked duplicates cost roughly one mesh. Alt+D, not Shift+D.
+      - label: Texture resolution discipline
+        note: 4K on a background prop is VRAM spent on pixels nobody will resolve.
+      - label: Persistent data and image sequences
+        note: A crash on frame 340 should cost frame 340, not the two hours before it.
+    checkpoint: Take a scene that will not render and make it render, documenting what you changed.
+  - num: "06.4"
+    id: rendering.output-colour
+    title: Output & Colour
+    hours: 6
+    summary: Formats, passes, and why raw renders look washed out.
+    why: >
+      Colour management is responsible for more "why does my render look wrong"
+      moments than any actual lighting mistake. Switching view transform is often the
+      single biggest visual upgrade available, ahead of any light you could add.
+    lessons:
+      - label: PNG versus OpenEXR
+        note: EXR holds far more per pixel and can carry multiple passes in one file.
+      - label: Standard, Filmic, AgX
+        note: Standard clips to flat white; the others roll off like film and the human eye.
+      - label: Render passes
+        note: Introduced here, used properly in Domain 10's compositor.
+    checkpoint: Output an EXR with separate passes and reassemble it.
+tasks:
+  - level: easy
+    label: Render one clean still with correct colour management
+    proves: Output settings and sampling
+  - level: medium
+    label: Render the same scene in Eevee and Cycles; justify which suits it
+    proves: Engine judgement
+  - level: hard
+    label: Optimise a heavy scene to render on constrained hardware without visible quality loss
+    proves: Real production problem-solving
+diagnostic: >
+  If renders look washed out, it is colour management (06.4), not lighting. If they
+  are noisy, it is samples. If Blender crashes, it is VRAM — go to 06.3.
+resources:
+  - title: Blender Manual — Rendering
+    url: ""
+    kind: docs
+    cost: free
+    verify: true
+  - title: Blender colour management guide
+    url: ""
+    kind: docs
+    cost: free
+    verify: true
+gallery:
+  - slot: rendering-samples
+    caption: The same frame at your lowest acceptable sample count, and at four times it.
+  - slot: rendering-optimised
+    caption: The scene that would not render, rendering.

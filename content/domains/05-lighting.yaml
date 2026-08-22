@@ -1,0 +1,125 @@
+id: "05"
+slug: lighting
+title: Lighting
+tier: domain
+tag: essential
+hours: 35
+icon: Lightbulb
+demo: lights
+demo_label: ""
+signature_effect: lights-out
+summary: >
+  The single largest lever on how good a render looks.
+why: >
+  Lighting does more for a render's quality than any other single factor. A well-lit
+  simple model beats a badly-lit detailed one every time.
+unlocks:
+  - Renders that read as photographed rather than computed
+  - Control over where the viewer's eye lands
+prereqs:
+  - id: "01"
+    label: 01 Orientation
+    type: hard
+  - id: "04"
+    label: 04 Materials
+    type: soft
+topics:
+  - num: "05.1"
+    id: lighting.fundamentals
+    title: Light Fundamentals
+    hours: 8
+    summary: Types, power, size — and the inverse square law.
+    why: >
+      Size is what controls shadow softness, and this is the single most useful fact
+      in lighting. If shadows look harsh, the answer is almost never "add more
+      lights" — it is "make the existing light bigger".
+    lessons:
+      - label: Point, Sun, Spot, Area
+        note: A bare bulb, parallel rays where only angle matters, a cone, a window.
+      - label: Power versus size
+        note: Power is brightness. Size is shadow softness. Conflating them is a common early error.
+      - label: The inverse square law
+        note: Double the distance, quarter the light — dramatic near the source, invisible far from it.
+    checkpoint: Produce hard and soft shadows on the same object using only light size.
+  - num: "05.2"
+    id: lighting.setups
+    title: Lighting Setups
+    hours: 10
+    summary: Three-point, key-to-fill ratio, motivated light.
+    why: >
+      Key-to-fill ratio is more powerful than any single light — adjusting one number
+      changes the emotional register of a shot entirely. "My render looks flat" is
+      usually a ratio problem, not a missing-light problem.
+    lessons:
+      - label: Three-point lighting
+        note: Key makes the shadows, fill lifts them, rim separates subject from background.
+      - label: Key-to-fill ratio
+        note: High ratio is noir; low ratio is comedy and product shots. One dial, whole mood.
+      - label: Motivated lighting
+        note: Every light needs an in-world reason. It makes decisions easier, not harder.
+    checkpoint: Light one object three ways — flat, dramatic, moody — changing nothing but lights.
+  - num: "05.3"
+    id: lighting.world-hdri
+    title: World & HDRI
+    hours: 8
+    summary: Environment lighting without blowing out the scene.
+    why: >
+      An HDRI stores brightness values far beyond a normal image, which is what lets
+      it illuminate realistically rather than just serve as a backdrop — the fastest
+      route to a plausible render.
+    lessons:
+      - label: Environment textures
+        note: A photographic panorama used as the light source, with correct colour and direction.
+      - label: Sky texture and sun position
+        note: Time of day as a parameter — more controllable, less photographically rich.
+      - label: Strength and rotation
+        note: Rotating an HDRI keys the subject from any direction; it need not be the visible background.
+    checkpoint: Light a scene convincingly with an HDRI alone, then improve it with one added light.
+  - num: "05.4"
+    id: lighting.mood-colour
+    title: Mood & Colour
+    hours: 9
+    summary: Temperature, contrast, and the real cost of volumetrics.
+    why: >
+      Audiences read colour temperature automatically and emotionally. Setting a
+      temperature per light rather than leaving everything pure white is one of the
+      cheapest upgrades available to a render.
+    lessons:
+      - label: Colour temperature
+        note: Warm reads as safety and daytime; cool reads as night, isolation, unease.
+      - label: Contrast and where the eye lands
+        note: If the eye goes to the wrong place, darken the competitor rather than brighten the subject.
+      - label: Volumetrics
+        note: Shafts, fog and atmosphere — enormous depth, significant render cost. Use deliberately.
+    checkpoint: Two renders of one scene reading as "morning" and "late night", via lighting only.
+tasks:
+  - level: easy
+    label: Light one object three-point style and render a clean still
+    proves: Basic setup and light placement
+  - level: medium
+    label: Light a small interior with a warm lamp and a cool window
+    proves: Motivated lighting and colour contrast
+  - level: hard
+    label: One art-directed cinematic still — dominant key, practicals, volumetrics
+    proves: Full lighting authorship
+diagnostic: >
+  If renders look flat, the key-to-fill ratio is too even — kill the fill and see what
+  happens. If they look muddy, it is usually too many lights, not too few. Three good
+  lights beat eight fighting ones.
+resources:
+  - title: Blender Manual — Lighting
+    url: ""
+    kind: docs
+    cost: free
+    verify: true
+  - title: Poly Haven HDRI library
+    url: ""
+    kind: asset
+    cost: free
+    verify: true
+    note: CC0 — no attribution required
+gallery:
+  - slot: lighting-three-ways
+    caption: One object, three lighting treatments — flat, dramatic, moody.
+  - slot: lighting-cinematic
+    caption: The art-directed cinematic still from the hard task.

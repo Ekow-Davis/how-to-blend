@@ -1,0 +1,122 @@
+/* ── The Daily Blend — token sheet ──────────────────────────────────────────
+   Retune here, never in a component.
+
+   This replaced the vendored "Modernist" sheet in August. That system's own
+   non-negotiables — zero radius everywhere, 2px machine rules, no tinted
+   imagery, one accent — produced a page that read as a specification document.
+   Correct for a spec; wrong for a site about learning to make pictures.
+
+   The direction now is a studio wall: paper with tooth, marks made by hand,
+   reference pinned up slightly crooked. The underlying grid discipline is kept
+   — this is a studio wall, not a scrapbook — but every surface the eye lands on
+   is a physical one.
+
+   Every legacy variable name is retained so components keep resolving; the
+   values behind them moved. */
+
+:root {
+  /* ── Ground ──────────────────────────────────────────────────────────────
+     Warm grey studio paper, not cream. Cream + serif + terracotta is the house
+     style of every AI-generated "crafted" page; this is duller, greyer and
+     closer to the actual paper a reference sheet gets printed on. */
+  --paper: #e9e5dc;
+  --paper-deep: #ded9ce;
+  --paper-light: #f4f1ea;
+  --ink: #1a1817;
+  --pencil: #6b6560;
+
+  /* Homage to Blender's own two marks — his stated palette. Orange leads;
+     blue is the second voice and never competes. */
+  --orange: #e87d0d;
+  --orange-deep: #c2620a;
+  --blue: #2a5da8;
+  --blue-deep: #1e4278;
+  --alarm: #c3402a;
+
+  /* ── Legacy names, repointed ─────────────────────────────────────────── */
+  --color-bg: var(--paper);
+  --color-surface: var(--paper-deep);
+  --color-text: var(--ink);
+  --color-accent: var(--orange);
+  --color-accent-2: var(--blue);
+  --color-divider: color-mix(in srgb, var(--ink) 34%, transparent);
+
+  --color-neutral-100: #f7f4ee;
+  --color-neutral-200: #ebe7de;
+  --color-neutral-300: #d8d3c7;
+  --color-neutral-400: #bcb6a9;
+  --color-neutral-500: #9d968a;
+  --color-neutral-600: #7e786d;
+  --color-neutral-700: #625d55;
+  --color-neutral-800: #46423c;
+  --color-neutral-900: #2b2825;
+
+  /* Accent ramp now runs through Blender orange rather than the old red. */
+  --color-accent-100: #fdf1e0;
+  --color-accent-200: #fadfb9;
+  --color-accent-300: #f6c688;
+  --color-accent-400: #f0a445;
+  --color-accent-500: #e87d0d;
+  --color-accent-600: #c2620a;
+  --color-accent-700: #9a4d08;
+  --color-accent-800: #713907;
+  --color-accent-900: #4a2606;
+
+  /* ── Type ────────────────────────────────────────────────────────────────
+     Bricolage Grotesque for display: a variable grotesque with deliberately
+     uneven widths, so headings carry a drawn quality rather than a set one.
+     Archivo stays for body — it is quiet and highly legible at 15px, which is
+     what long explanations need. Caveat is the margin-note hand and appears
+     nowhere else; it is the one voice that must stay rare to keep working. */
+  --font-display: "Bricolage Grotesque", "Archivo", system-ui, sans-serif;
+  --font-heading: var(--font-display);
+  --font-body: "Archivo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+  --font-heading-weight: 700;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Corners are now barely-there rather than absent — the difference between a
+     drawn box and a machined one. Cards get --radius-card, which is uneven on
+     purpose. */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 6px;
+  --radius-card: 10px 4px 9px 3px;
+
+  /* Rules. --rule stays for the components that still ask for a hard line;
+     --rule-hand is the drawn stroke used for anything decorative. */
+  --rule: 2px;
+  --rule-hand: 2.5px;
+
+  /* Tape and pin — the fixings that hold reference to a wall. */
+  --tape: color-mix(in srgb, #d9cfa8 78%, transparent);
+  --tape-edge: color-mix(in srgb, #b8ac80 55%, transparent);
+
+  /* Deterministic tilts. Applied by nth-child so the crookedness is stable
+     between renders — reference that moves when you scroll is a gimmick. */
+  --tilt-a: -0.55deg;
+  --tilt-b: 0.4deg;
+  --tilt-c: -0.25deg;
+  --tilt-d: 0.7deg;
+
+  /* Shadows are soft and short — paper lying on paper, not cards floating. */
+  --lift-1: 1px 2px 0 color-mix(in srgb, var(--ink) 9%, transparent);
+  --lift-2: 2px 4px 10px color-mix(in srgb, var(--ink) 13%, transparent);
+
+  /* ── Plates ──────────────────────────────────────────────────────────────
+     --bg-tooth is the paper grain applied to the whole body. The four legacy
+     plates are kept so the pages still referencing them resolve. */
+  --bg-tooth: url("/assets/bg/paper-tooth.svg");
+  --bg-marker: url("/assets/bg/marker-swipe.svg");
+  --bg-grid: url("/assets/bg/grid-viewport.svg");
+  --bg-grain: url("/assets/bg/concrete-grain.svg");
+  --bg-sweep: url("/assets/bg/studio-sweep.svg");
+  --bg-wire: url("/assets/bg/topology-wire.svg");
+}

@@ -1,0 +1,94 @@
+# Asset manifest — see SPEC §14. No third-party image, model or HDRI goes on this
+# site without an entry here. The build fails if a referenced image is missing one.
+#
+# source_kind: cc0 | cc-by | permission | own
+#
+# The background textures below are authored for this project (procedural SVG, no
+# photographic source), so they carry no third-party licence at all. They are sized
+# and named to be swapped for CC0 Poly Haven / ambientCG plates later — replace the
+# file at the same path and change source_kind/creator/source_url here. Nothing in
+# the components needs to change.
+
+- file: /assets/bg/grid-viewport.svg
+  used_on: [landing, map]
+  source_kind: own
+  creator: The Daily Blend
+  attribution_text: ""
+  notes: >
+    Procedural viewport-grid plate. Stands in for a Blender viewport backdrop.
+
+- file: /assets/bg/concrete-grain.svg
+  used_on: [why, about]
+  source_kind: own
+  creator: The Daily Blend
+  attribution_text: ""
+  notes: >
+    Procedural grain/speckle plate. Swap target: Poly Haven "concrete_wall" (CC0).
+
+- file: /assets/bg/studio-sweep.svg
+  used_on: [domain-header]
+  source_kind: own
+  creator: The Daily Blend
+  attribution_text: ""
+  notes: >
+    Procedural studio-sweep gradient. Swap target: a Poly Haven HDRI still (CC0).
+
+- file: /assets/bg/topology-wire.svg
+  used_on: [capstone-banner, gallery-placeholder]
+  source_kind: own
+  creator: The Daily Blend
+  attribution_text: ""
+  notes: >
+    Procedural quad-wireframe plate, used behind empty gallery slots.
+
+- file: /assets/bg/paper-tooth.svg
+  used_on: [all-pages]
+  source_kind: own
+  creator: The Daily Blend
+  attribution_text: ""
+  notes: >
+    Procedural paper-tooth plate, applied to the body so nothing sits on a flat
+    digital field. Fractal noise plus a few long fibres.
+
+- file: /assets/bg/marker-swipe.svg
+  used_on: [landing, headings]
+  source_kind: own
+  creator: The Daily Blend
+  attribution_text: ""
+  notes: >
+    Highlighter swipe behind marked headings. Ragged ends on purpose.
+
+- file: /assets/hero/viewport-poster.svg
+  used_on: [landing]
+  source_kind: own
+  creator: The Daily Blend
+  attribution_text: ""
+  notes: >
+    Small-screen hero fallback, shown below 720px, under Save-Data, or without
+    WebGL. Swap target: a CC-BY still from blender.org's demo files — replace the
+    file, keep the path, and add the artist credit to attribution_text.
+
+# ── Brand mark — NOT in the repo ──────────────────────────────────────────────
+# ViewportHero extrudes this if present and uses a built-in primitive form if not.
+# Download from blender.org/about/logo/ and save as the flat single-colour SVG.
+# See web/public/assets/brand/README.md. Uncomment when you add it:
+#
+# - file: /assets/brand/blender-logo.svg
+#   used_on: [landing]
+#   source_kind: permission
+#   creator: Blender Foundation
+#   attribution_text: "Blender and the Blender logo are trademarks of the Blender Foundation."
+#   notes: "Used to refer to Blender. Check blender.org/about/logo/ terms."
+
+# ── Slots awaiting the owner's own renders ────────────────────────────────────
+# Every `gallery` entry in content/domains/*.yaml renders an empty, labelled slot
+# until an `image:` path is added to it. Add the file here at the same time.
+#
+# Example of a completed slot:
+#
+# - file: /assets/work/lighting-cinematic.jpg
+#   used_on: [05-lighting]
+#   source_kind: own
+#   creator: Baron
+#   attribution_text: ""
+#   notes: "Own render — capstone-adjacent lighting study"

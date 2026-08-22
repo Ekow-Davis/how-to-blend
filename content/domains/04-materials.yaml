@@ -1,0 +1,147 @@
+id: "04"
+slug: materials
+title: Materials & Texturing
+tier: domain
+tag: essential
+hours: 50
+icon: Palette
+demo: materials
+demo_label: SMOOTH → SPIKED, FRESH → WEATHERED
+summary: >
+  Surfaces that respond to light — and your first real exposure to nodes.
+why: >
+  Geometry with no surface reads as grey clay. This domain is also your first real
+  exposure to nodes, which recur in compositing and geometry nodes — node thinking
+  learned here pays off three times.
+unlocks:
+  - Materials that read as a real substance rather than CG plastic
+  - Node fluency that transfers straight to the compositor
+prereqs:
+  - id: "02"
+    label: 02 Modeling
+    type: hard
+topics:
+  - num: "04.1"
+    id: materials.shader-fundamentals
+    title: Shader Fundamentals
+    hours: 10
+    summary: The Principled BSDF covers the overwhelming majority of real materials.
+    why: >
+      Learning one node thoroughly is far more valuable than collecting exotic node
+      setups. Getting roughness right does more for believability than colour
+      accuracy ever will.
+    lessons:
+      - label: The Principled BSDF
+        note: One node, almost every real-world surface — set values rather than wire components.
+      - label: Roughness
+        note: Real surfaces have varying roughness; one flat value is why materials read as plastic.
+      - label: Metallic is binary
+        note: 0 or 1 in reality. Rust is a masking problem, not a half-metallic one.
+      - label: IOR and transmission
+        note: Glass, water, gemstones — real IOR values are documented constants, so look them up.
+      - label: Node Wrangler shortcuts
+        note: Previewing any single node's output turns debugging from guesswork into inspection.
+    checkpoint: Match three supplied reference photos using only Principled values.
+  - num: "04.2"
+    id: materials.uv-unwrapping
+    title: UV Unwrapping
+    hours: 12
+    summary: The 3D-to-2D mapping, explained without maths.
+    why: >
+      No maths is required to unwrap well; what's required is spatial intuition about
+      how a 3D shape can be cut and laid flat without distortion.
+    lessons:
+      - label: What a UV actually is
+        note: Flatten the cardboard box, print on the flat card, fold it back up.
+      - label: Seams
+        note: Hide them along a natural edge, in a crevice, or where the camera will not look.
+      - label: Unwrap, Smart UV Project, packing
+        note: Manual is best and slowest; wasted space is wasted texture resolution.
+      - label: The checker-texture test
+        note: The only way to actually see stretching — the flat UV layout will not show it.
+    checkpoint: Unwrap a modelled prop with no visible stretching on a checker map.
+  - num: "04.3"
+    id: materials.procedural
+    title: Procedural Texturing
+    hours: 10
+    summary: Noise, Voronoi, Colour Ramp — no image files at all.
+    why: >
+      Infinite resolution, no unwrapping required in many cases, and full parametric
+      control — change the pattern at any point rather than repainting an image.
+    lessons:
+      - label: Noise, Voronoi, Wave, Gradient
+        note: Cloudy randomness, cellular patterns, bands and rings, and blend factors.
+      - label: The Colour Ramp
+        note: The workhorse — most setups are a generator feeding a ramp feeding something else.
+      - label: Mapping and texture coordinates
+        note: UV, Object or Generated space — the difference between behaving and swimming.
+    checkpoint: Build a wood or marble material with zero image textures.
+  - num: "04.4"
+    id: materials.pbr
+    title: Image Textures & PBR
+    hours: 10
+    summary: Base colour, roughness, normal, AO — used correctly.
+    why: >
+      Feeding each map into its corresponding Principled input is what produces
+      surfaces that respond correctly to any lighting, rather than looking painted-on.
+    lessons:
+      - label: PBR texture sets
+        note: Base colour, roughness, normal, ambient occlusion — what each map is for.
+      - label: Normal vs bump vs displacement
+        note: Only displacement changes the silhouette, and only it needs dense geometry.
+      - label: Node Wrangler's one-shot setup
+        note: Ctrl+Shift+T wires a whole folder of maps, colour spaces included.
+      - label: Non-Color colour space
+        note: Roughness and normal maps store measurements, not colours — gamma silently ruins them.
+      - label: Free CC0 sources
+        note: Poly Haven, ambientCG, and BlenderKit's free tier.
+    checkpoint: Apply a downloaded PBR set correctly, with the normal map in Non-Color space.
+  - num: "04.5"
+    id: materials.advanced-nodes
+    title: Advanced Node Work
+    hours: 8
+    tag: recommended
+    summary: Node groups, masking, and automatic edge wear.
+    why: >
+      Rather than making one uniformly dirty material, you build two clean ones and
+      mask between them. Where the wear appears is what tells the viewer how the
+      object has been handled.
+    lessons:
+      - label: Node groups
+        note: Material logic made portable — the equivalent of writing a function.
+      - label: Masking and mixing
+        note: Two clean materials plus a black-and-white mask beats one dirty material.
+      - label: Geometry and Pointiness
+        note: Chipping on exposed corners, dirt in recesses, painted by the mesh itself.
+    checkpoint: A reusable node group with exposed controls, working on two different objects.
+tasks:
+  - level: easy
+    label: Make one convincing procedural material — brushed metal or wood
+    proves: Principled values plus basic procedurals
+  - level: medium
+    label: UV-unwrap a prop and texture it with image plus procedural detail
+    proves: The full unwrap-to-texture pipeline
+  - level: hard
+    label: Build a layered "used" material from scratch with node groups and masks
+    proves: Node composition and material storytelling
+diagnostic: >
+  If materials look flat and plastic it is almost always roughness — real surfaces
+  have varying roughness, never one flat value. If textures look smeared, it is UVs
+  (04.2), not shading.
+resources:
+  - title: Blender Manual — Materials & Shading
+    url: ""
+    kind: docs
+    cost: free
+    verify: true
+  - title: Poly Haven texture library
+    url: ""
+    kind: asset
+    cost: free
+    verify: true
+    note: CC0 — no attribution required
+gallery:
+  - slot: materials-checker
+    caption: The checker test on your unwrap — distortion visible or not.
+  - slot: materials-layered
+    caption: The layered "used" material from the hard task.

@@ -1,0 +1,462 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  /* Paper first, tooth on top. Fixed attachment so the grain belongs to the
+     sheet rather than scrolling as a separate layer over it. */
+  background-color: var(--color-bg);
+  background-image: var(--bg-tooth);
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  /* Bricolage is variable on width and optical size; widening the display sizes
+     slightly is what gives headings their drawn, slightly-too-eager quality. */
+  font-variation-settings: "wdth" 104, "opsz" 20;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-accent-700);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--color-accent);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  accent-color: var(--color-accent);
+}
+
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+/* ── shared primitives ──────────────────────────────────────────────────── */
+
+.mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pad {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* A drawn rule, not a machined one: the ink thins toward both ends and the line
+   is not perfectly level. Uses a mask so it inherits currentColor rather than
+   needing a separate asset per colour. */
+.rule {
+  border: 0;
+  height: 3px;
+  margin: 0;
+  background: var(--color-text);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='3' preserveAspectRatio='none'%3E%3Cpath d='M1 1.9C70 1.1 132 2.4 200 1.5C268 0.7 330 2.1 399 1.2' stroke='%23000' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='3' preserveAspectRatio='none'%3E%3Cpath d='M1 1.9C70 1.1 132 2.4 200 1.5C268 0.7 330 2.1 399 1.2' stroke='%23000' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask-size: 400px 3px;
+  mask-size: 400px 3px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  opacity: 0.72;
+}
+
+/* Straight rule, for the places that genuinely need a hard edge — table heads,
+   sticky nav borders — where a wobble would read as a rendering fault. */
+.rule--true {
+  height: var(--rule);
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 1;
+}
+
+/* ── studio surface ─────────────────────────────────────────────────────────
+   A .sheet is a piece of reference lying on the wall. Tilts are assigned by
+   nth-child so a given card is always crooked by the same amount — reference
+   that shifts between renders is a gimmick rather than a texture. */
+
+.sheet-card {
+  position: relative;
+  background: var(--paper-light);
+  border: var(--rule-hand) solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--lift-1);
+  transition: transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 180ms ease-out;
+}
+.sheet-card:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: var(--lift-2);
+}
+.tilt > *:nth-child(4n + 1) {
+  transform: rotate(var(--tilt-a));
+}
+.tilt > *:nth-child(4n + 2) {
+  transform: rotate(var(--tilt-b));
+}
+.tilt > *:nth-child(4n + 3) {
+  transform: rotate(var(--tilt-c));
+}
+.tilt > *:nth-child(4n + 4) {
+  transform: rotate(var(--tilt-d));
+}
+
+/* Masking tape, for things pinned rather than printed. */
+.taped::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-2.2deg);
+  background: var(--tape);
+  border-left: 1px dashed var(--tape-edge);
+  border-right: 1px dashed var(--tape-edge);
+  pointer-events: none;
+}
+
+/* Highlighter swipe behind a heading. Sits under the text, ragged at both ends. */
+.marked {
+  position: relative;
+  display: inline;
+  background-image: var(--bg-marker);
+  background-repeat: no-repeat;
+  background-size: 100% 0.62em;
+  background-position: 0 88%;
+  padding: 0 0.12em;
+}
+
+/* Margin annotation — the handwritten voice. Deliberately rare: it appears on
+   the hero, on empty states, and nowhere else. Kept large because Caveat is
+   small on the body and unreadable at 15px. */
+.annot {
+  font-family: var(--font-hand);
+  font-size: 21px;
+  line-height: 1.25;
+  color: var(--pencil);
+  transform: rotate(-1.4deg);
+}
+.annot--accent {
+  color: var(--orange-deep);
+}
+
+.grayscale {
+  filter: grayscale(1) contrast(1.08);
+}
+
+/* Background plates. Applied as a very low-contrast ground behind sections so the
+   page reads as printed on a surface rather than on nothing. Never tinted. */
+.plate-grid {
+  background-image: var(--bg-grid);
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+.plate-grain {
+  background-image: var(--bg-grain);
+  background-repeat: repeat;
+  background-size: 240px 240px;
+}
+.plate-sweep {
+  background-image: var(--bg-sweep);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.plate-wire {
+  background-image: var(--bg-wire);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+.plate-tooth {
+  background-image: var(--bg-tooth);
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Crookedness is texture, not motion — it stays under reduced motion. The
+   movement on hover does not. */
+@media (prefers-reduced-motion: reduce) {
+  .sheet-card {
+    transition: none;
+  }
+  .sheet-card:hover {
+    transform: none;
+  }
+}
+
+/* ── motion inventory (handoff §Motion) ─────────────────────────────────── */
+
+@keyframes dropIn {
+  0% {
+    transform: translateY(-120%) scaleY(1.25);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(0) scaleY(0.82);
+  }
+  78% {
+    transform: translateY(-14%) scaleY(1.06);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* The walking letter: hops right-to-left across the tops of its neighbours, then
+   drops into the empty slot held open for it in "…LEND". */
+@keyframes walkIn {
+  0% {
+    transform: translate(420px, -190px) rotate(14deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  18% {
+    transform: translate(300px, -118px) rotate(-6deg) scale(1.02, 0.94);
+  }
+  26% {
+    transform: translate(250px, -186px) rotate(8deg);
+  }
+  34% {
+    transform: translate(206px, -118px) rotate(-6deg) scale(1.03, 0.92);
+  }
+  42% {
+    transform: translate(166px, -190px) rotate(7deg);
+  }
+  50% {
+    transform: translate(128px, -118px) rotate(-5deg) scale(1.03, 0.92);
+  }
+  58% {
+    transform: translate(92px, -192px) rotate(6deg);
+  }
+  66% {
+    transform: translate(56px, -118px) rotate(-4deg) scale(1.03, 0.92);
+  }
+  74% {
+    transform: translate(20px, -176px) rotate(4deg);
+  }
+  84% {
+    transform: translate(0, -96px) rotate(0deg);
+  }
+  92% {
+    transform: translate(0, 0) scale(1.09, 0.86);
+  }
+  100% {
+    transform: translate(0, 0) scale(1, 1);
+    opacity: 1;
+  }
+}
+
+@keyframes squish {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  40% {
+    transform: translateY(10px) scaleY(0.86);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+@keyframes riseIn {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes drawX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes drawY {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes pulseDot {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.55);
+  }
+}
+@keyframes bulbFlicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0.15;
+  }
+  47% {
+    opacity: 0.9;
+  }
+  49% {
+    opacity: 0.2;
+  }
+  52% {
+    opacity: 1;
+  }
+}
+@keyframes ballBounce {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(13px, -22px);
+  }
+  100% {
+    transform: translate(26px, 0) scale(1.16, 0.84);
+  }
+}
+@keyframes gizmoSpin {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes grainSettle {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.05;
+  }
+}
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-13deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+}
+@keyframes sheetIn {
+  from {
+    transform: translateX(46px) scale(0.985);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes stamp {
+  0% {
+    transform: scale(1.9) rotate(-14deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.88) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── responsive: one breakpoint at 940, a small one at 620 ──────────────── */
+
+@media (max-width: 940px) {
+  .pad {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* SPEC §15: reduce means skip entirely — the static state, not a reduced one. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

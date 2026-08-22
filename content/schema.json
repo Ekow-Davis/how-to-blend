@@ -1,0 +1,330 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The Daily Blend \u2014 domain node",
+  "type": "object",
+  "required": [
+    "id",
+    "slug",
+    "title",
+    "tier",
+    "tag",
+    "hours",
+    "why",
+    "topics",
+    "tasks",
+    "diagnostic"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{2}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tier": {
+      "enum": [
+        "domain",
+        "capstone"
+      ]
+    },
+    "tag": {
+      "enum": [
+        "essential",
+        "recommended",
+        "conditional"
+      ]
+    },
+    "tag_condition": {
+      "type": "string"
+    },
+    "branch": {
+      "type": "boolean"
+    },
+    "hours": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "icon": {
+      "type": "string"
+    },
+    "demo": {
+      "type": "string"
+    },
+    "demo_label": {
+      "type": "string"
+    },
+    "signature_effect": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "why": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unlocks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prereqs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "hard",
+              "soft"
+            ]
+          }
+        }
+      }
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "num",
+          "id",
+          "title",
+          "hours",
+          "summary",
+          "why",
+          "lessons",
+          "checkpoint"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "num": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hours": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "tag": {
+            "enum": [
+              "essential",
+              "recommended",
+              "conditional"
+            ]
+          },
+          "tag_condition": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hardware_note": {
+            "type": "string"
+          },
+          "lessons": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "what": {
+                  "type": "string",
+                  "minLength": 80
+                },
+                "tools": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "shortcut": {
+                        "type": "string"
+                      },
+                      "where": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "practice": {
+                  "type": "string",
+                  "minLength": 40
+                },
+                "understood": {
+                  "type": "string",
+                  "minLength": 40
+                },
+                "pitfall": {
+                  "type": "string",
+                  "minLength": 40
+                }
+              }
+            }
+          },
+          "checkpoint": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "level",
+          "label",
+          "proves"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "enum": [
+              "easy",
+              "medium",
+              "hard"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proves": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "kind",
+          "cost"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "video",
+              "docs",
+              "playlist",
+              "tool",
+              "asset"
+            ]
+          },
+          "cost": {
+            "enum": [
+              "free",
+              "paid",
+              "freemium"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "verify": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "gallery": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slot",
+          "caption"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "slot": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "caption": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

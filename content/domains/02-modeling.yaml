@@ -1,0 +1,670 @@
+id: '02'
+slug: modeling
+title: Modeling
+tier: domain
+tag: essential
+hours: 55
+icon: Box
+demo: modeling
+demo_label: CUBE → SUBDIVIDED FORM
+summary: 'Building geometry, and arranging it so everything downstream still works.
+
+  '
+why: 'Everything downstream needs geometry. Materials need UVs on a mesh; rigging needs edge
+  loops at the joints. This is the foundational domain, and topology (02.4) is the part beginners
+  skip and later regret.
+
+  '
+unlocks:
+- Meshes that subdivide cleanly instead of pinching
+- Joint loops that make a character riggable at all
+prereqs:
+- id: '01'
+  label: 01 Orientation
+  type: hard
+topics:
+- num: '02.1'
+  id: modeling.mesh-anatomy
+  title: Mesh Anatomy
+  hours: 6
+  summary: Vertices, edges, faces — and why faces go black.
+  why: 'The same tool behaves differently depending on whether you have a vertex, an edge
+    or a face selected. Fluency here means reaching for the right selection mode automatically
+    rather than fighting a tool that "won''t work".
+
+    '
+  lessons:
+  - label: Vertices, edges, faces
+    note: The three selection modes, and when each is the fast one.
+    what: >-
+      A mesh is made of three kinds of thing: vertices (points in space), edges (lines joining
+      two vertices), and faces (surfaces bounded by three or more edges). Blender has a separate
+      selection mode for each, and the same tool behaves differently depending on which mode
+      you are in. Extruding a vertex gives you an edge; extruding an edge gives you a face;
+      extruding a face gives you volume. Fluency here is what stops tools from seeming to
+      randomly not work.
+    tools:
+    - name: Vertex / Edge / Face select
+      shortcut: 1 / 2 / 3 in Edit Mode
+    - name: Toggle Edit Mode
+      shortcut: Tab
+    - name: Select Linked
+      shortcut: L under the cursor, or Ctrl+L from a selection
+    - name: Statistics overlay
+      where: Viewport Overlays dropdown — live vertex/face counts
+    practice: >-
+      Take the default cube into Edit Mode and extrude in each of the three modes in turn
+      — one vertex, one edge, one face. Look at what each produces before undoing. Then turn
+      on the statistics overlay and watch the counts change as you work.
+    understood: >-
+      You switch selection mode before reaching for a tool rather than after it misbehaves,
+      and you can predict what extruding will produce in each mode without trying it.
+    pitfall: >-
+      Staying in vertex mode for everything because it was the default. Vertex mode can do
+      most jobs badly; face mode does face jobs well, and edge mode is the only sane way to
+      work with loops.
+  - label: Edit mode versus object mode
+    note: Object-mode transforms are stored separately — the cause of "apply your transforms".
+    what: >-
+      Two different things you can be editing. Object mode moves the whole object around the
+      world and stores that movement as the object's transform — a position, rotation and
+      scale kept separately from the mesh. Edit mode changes the actual geometry. The gap
+      between them is the cause of Blender's most-repeated advice, "apply your transforms":
+      an object scaled to half size in object mode still has full-size geometry underneath,
+      and modifiers, physics and exporters all read the geometry.
+    tools:
+    - name: Toggle Edit Mode
+      shortcut: Tab
+    - name: Apply Transform
+      shortcut: Ctrl+A — Location, Rotation, Scale, or All
+    - name: Item panel
+      shortcut: N — shows the object's current transform values
+    - name: Set Origin
+      where: Object ▸ Set Origin ▸ Origin to Geometry
+    practice: >-
+      Scale a cube to a third of its size in object mode, then add a Bevel modifier and watch
+      the bevel come out three times too large. Apply the scale with Ctrl+A and watch it correct
+      itself.
+    understood: >-
+      When a modifier produces a wildly wrong size, applying scale is your first instinct
+      rather than something you look up, and you can read the N-panel to confirm a transform
+      is clean.
+    pitfall: >-
+      Applying scale on an object that is already linked, duplicated, or parented to something
+      else, and being surprised when the change propagates. Check what shares the mesh data
+      first.
+  - label: Normals
+    note: Why faces render black, Shift+N, and the face-orientation overlay.
+    what: >-
+      A normal is the direction a face is considered to be pointing. Blender uses it to decide
+      which side of a surface is the outside — for shading, for rendering, and for anything
+      that needs to know inside from outside. When a normal is flipped, the face is lit as
+      though it faces away from the light, which usually reads as an unexplained black patch.
+      Booleans, mirrored geometry and imported meshes are the common sources.
+    tools:
+    - name: Recalculate Outside
+      shortcut: Shift+N
+    - name: Flip Normals
+      where: Mesh ▸ Normals ▸ Flip
+    - name: Face Orientation overlay
+      where: Viewport Overlays — blue is outward, red is inward
+    - name: Auto Smooth / Shade Smooth by Angle
+      where: Object ▸ Shade Auto Smooth
+    practice: >-
+      Turn on the Face Orientation overlay and leave it on for a whole modelling session.
+      Deliberately flip a few faces, see the red, and fix them with Shift+N. The overlay is
+      the fastest diagnostic in the whole domain.
+    understood: >-
+      You see a black face and immediately reach for the face-orientation overlay rather than
+      assuming the material or the lighting is wrong.
+    pitfall: >-
+      Using Shift+N on a mesh that is not closed. Recalculate Outside has to guess what "outside"
+      means, and on open or self-intersecting geometry it can guess wrong — fix the geometry
+      first.
+  checkpoint: Identify and fix a flipped normal on a supplied broken mesh.
+- num: '02.2'
+  id: modeling.core-edit-tools
+  title: Core Edit Tools
+  hours: 12
+  summary: Extrude, inset, bevel, loop cut, knife, merge.
+  why: 'These are the operations you will use for the rest of your time in Blender. Bevel
+    in particular is not decoration — perfectly sharp edges do not exist in the physical world,
+    and a tiny bevel is what stops hard-surface models reading as untextured CG.
+
+    '
+  lessons:
+  - label: Extrude
+    note: Region, individual, and along normals — picking wrong tangles geometry.
+    what: >-
+      Pulling new geometry out of an existing selection, leaving the original connected to
+      the new. It is the single most-used modelling operation. The three variants matter:
+      Region extrudes a selection as one connected piece, Individual extrudes each face separately
+      along its own normal, and Along Normals pushes a whole region outward following the
+      surface curvature. Picking the wrong one on a curved surface produces overlapping, tangled
+      geometry that is easier to undo than to repair.
+    tools:
+    - name: Extrude Region
+      shortcut: E
+    - name: Extrude Individual Faces
+      where: Mesh ▸ Extrude ▸ Individual Faces, or Alt+E for the menu
+    - name: Extrude Along Normals
+      where: Alt+E ▸ Extrude Faces Along Normals
+    - name: Extrude to Cursor
+      shortcut: Ctrl+RMB
+    practice: >-
+      Extrude the same ring of faces on a cylinder three times, once with each variant, undoing
+      between. Then open Alt+E and read the full list so you know what is there.
+    understood: >-
+      You choose the extrude variant before pressing the key, based on whether the faces should
+      move together or separately.
+    pitfall: >-
+      Pressing E and then Escape. Escape cancels the movement but the new geometry has already
+      been created, leaving a duplicate face stacked exactly on the original — invisible until
+      it causes shading artifacts later. Use Ctrl+Z, not Escape.
+  - label: Inset and bevel
+    note: Segments and clamp overlap; every real edge catches a thin highlight.
+    what: >-
+      Two ways of adding an edge near an existing one. Inset creates a smaller copy of a face
+      inside itself, which is how panels, insets and recesses start. Bevel replaces a sharp
+      edge with two or more edges, rounding it. Bevel is not decoration — perfectly sharp
+      edges do not exist in the physical world, and it is the thin highlight running along
+      a bevelled edge that makes a hard-surface model read as a manufactured object rather
+      than untextured CG.
+    tools:
+    - name: Inset Faces
+      shortcut: I — press I twice for individual insets
+    - name: Bevel
+      shortcut: Ctrl+B — scroll wheel to add segments
+    - name: Bevel Vertices
+      shortcut: Ctrl+Shift+B
+    - name: Clamp Overlap
+      where: The operator panel, bottom-left after bevelling
+    practice: >-
+      Bevel every edge of a cube with a very small width and two segments, then render it
+      next to an unbevelled cube under the same light. The difference in how real they look
+      is the argument for this lesson.
+    understood: >-
+      You bevel by habit on hard-surface work, and when a bevel produces overlapping mess
+      you know to check the width against the smallest gap in the geometry.
+    pitfall: >-
+      Bevelling before applying scale. A non-uniform object scale makes bevel widths inconsistent
+      across axes, and the result looks arbitrarily broken rather than obviously caused.
+  - label: Loop cut
+    note: Placement matters more than quantity — the control loops subdivision depends on.
+    what: >-
+      Adding a ring of edges that runs all the way around a mesh, following the existing quad
+      flow. Loop cuts are how you add the geometry that gives a shape control — where a subdivision
+      surface should stay tight, where a limb should bend, where a panel line should sit.
+      The skill is placement, not quantity: two loops in the right places beat twenty spread
+      evenly.
+    tools:
+    - name: Loop Cut and Slide
+      shortcut: Ctrl+R — scroll to add cuts, click then move, right-click to leave centred
+    - name: Select Edge Loop
+      shortcut: Alt+click on an edge
+    - name: Select Edge Ring
+      shortcut: Ctrl+Alt+click
+    - name: Edge Slide
+      shortcut: G G — slides a loop along the surface
+    practice: >-
+      Take a cube with a Subdivision Surface modifier — it will look like a ball. Add loop
+      cuts near each corner until it reads as a rounded cube. Notice you are controlling the
+      shape entirely with loop placement.
+    understood: >-
+      You can put a loop cut exactly where you want it and explain why it is there, rather
+      than adding cuts until the shape roughly behaves.
+    pitfall: >-
+      Loop cuts stopping partway across the mesh. A loop follows quads and dies at a triangle,
+      an n-gon or a pole — so an interrupted loop cut is telling you about a topology problem,
+      not a tool problem.
+  - label: Knife, bisect, merge
+    note: Arbitrary cuts, plane slices, and collapsing vertices to clean up after.
+    what: >-
+      The cleanup and freeform trio. Knife cuts an arbitrary line across faces wherever you
+      click. Bisect slices the entire mesh along a plane and can fill or delete either side.
+      Merge collapses multiple vertices into one — at their centre, at the last selected,
+      or at the cursor. Together they handle the cases where loop cuts and extrudes cannot
+      give you the cut you need.
+    tools:
+    - name: Knife
+      shortcut: K — Z to cut through, C to constrain angle, Enter to confirm
+    - name: Bisect
+      where: Mesh ▸ Bisect — then drag a line; options in the operator panel
+    - name: Merge
+      shortcut: M — At Center, At Cursor, By Distance, Collapse
+    - name: Merge by Distance
+      where: M ▸ By Distance — the standard doubled-vertex cleanup
+    practice: >-
+      Import or build a mesh with deliberately doubled vertices, select all, and run Merge
+      by Distance. Read the count it reports in the status bar. Then use Knife to cut a diagonal
+      panel line across a flat face.
+    understood: >-
+      You use Merge by Distance as routine hygiene after messy operations, and you can cut
+      a specific line across a face without disturbing the surrounding geometry.
+    pitfall: >-
+      Confirming a knife cut with Escape, which cancels it, or forgetting to press Z when
+      you meant to cut through both sides of the mesh and getting a cut on the near face only.
+  checkpoint: Build a recognisable chair from a single cube using only these tools.
+- num: '02.3'
+  id: modeling.modifiers
+  title: Modifiers
+  hours: 12
+  summary: Mirror, subdivision, array, boolean — and why stack order is not a detail.
+  why: 'Non-destructiveness is the entire point: you can change your mind about a bevel''s
+    width at any stage instead of having baked it in permanently.
+
+    '
+  lessons:
+  - label: Mirror and clipping
+    note: Model half a symmetrical object; clipping stops a seam gap at the centreline.
+    what: >-
+      A modifier that reflects your geometry across an axis, so you model one half and get
+      the other for free. Because it is a modifier rather than a duplicate, both halves stay
+      in sync while you work. Clipping is the option that stops vertices from being dragged
+      across the mirror line, which is what prevents a visible seam or gap running down the
+      centre of a symmetrical model.
+    tools:
+    - name: Mirror modifier
+      where: Modifier Properties ▸ Add Modifier ▸ Generate ▸ Mirror
+    - name: Clipping
+      where: The Mirror modifier panel — on by default in recent versions
+    - name: Bisect and Flip
+      where: Mirror modifier ▸ Bisect — cuts stray geometry at the mirror plane
+    - name: Symmetrize
+      where: Mesh ▸ Symmetrize — a one-off destructive alternative
+    practice: >-
+      Model half a simple character head with Mirror on and clipping enabled. Try to drag
+      a centreline vertex across the mirror plane and watch clipping refuse. Then turn clipping
+      off and see the seam appear.
+    understood: >-
+      You set up Mirror before starting a symmetrical model rather than duplicating and flipping
+      at the end, and you know why the centre seam opens up when clipping is off.
+    pitfall: >-
+      The mirror reflecting around the wrong point. Mirror works from the object's origin,
+      not from the mesh's centre — if the origin has drifted, the two halves separate or overlap.
+      Fix the origin, not the modifier.
+  - label: Subdivision Surface
+    note: Smooths everything — keeping an edge sharp means deliberately supporting it.
+    what: >-
+      A modifier that smooths a mesh by repeatedly subdividing it and pulling the result toward
+      an averaged surface. It is how a blocky low-polygon cage becomes a smooth organic form.
+      The critical consequence is that it smooths *everything* — so keeping an edge sharp
+      is something you do deliberately, by putting supporting loops close to it, not something
+      that happens by default.
+    tools:
+    - name: Subdivision Surface
+      shortcut: Ctrl+1 through Ctrl+5 to add at that level
+    - name: Levels Viewport / Render
+      where: The modifier panel — keep viewport low, render higher
+    - name: Shade Smooth
+      where: Object ▸ Shade Smooth — subdivision alone does not smooth shading
+    - name: Optimal Display
+      where: The modifier panel — hides the subdivided wireframe
+    practice: >-
+      Take a cube, add Subdivision Surface, and try to make it into a rounded cube using only
+      supporting loops. Then try the same shape with Bevel instead. Both work; understanding
+      why is the lesson.
+    understood: >-
+      You can control how sharp any edge is under subdivision by loop placement alone, and
+      you keep viewport levels low on a limited machine without thinking about it.
+    pitfall: >-
+      Leaving viewport levels at 3 or higher on a laptop. Each level roughly quadruples the
+      face count, and two levels too many is the difference between a responsive viewport
+      and an unusable one.
+  - label: Array and Curve
+    note: Chains, fences, staircases and treads without losing the ability to change the count.
+    what: >-
+      Array repeats geometry a set number of times with a fixed offset — chains, fences, staircases,
+      railings. Curve deforms geometry along a curve object. Used together they produce repeating
+      structures that follow an arbitrary path, and because both are modifiers you can change
+      the count, the spacing or the path at any point without rebuilding anything.
+    tools:
+    - name: Array modifier
+      where: Add Modifier ▸ Generate ▸ Array
+    - name: Relative / Constant Offset
+      where: The Array panel — relative scales with the object, constant does not
+    - name: Object Offset
+      where: Array ▸ Object Offset — an empty driving rotation for spirals
+    - name: Curve modifier
+      where: Add Modifier ▸ Deform ▸ Curve — needs a curve object and a deform axis
+    practice: >-
+      Model one step and use Array to build a straight staircase. Then add a Curve modifier
+      and a bezier curve, and turn it into a spiral staircase without touching the original
+      step.
+    understood: >-
+      You reach for Array whenever something repeats, and when a curve deform comes out twisted
+      you check the deform axis and the object's applied rotation rather than starting over.
+    pitfall: >-
+      Array with relative offset on an object whose scale is unapplied — the spacing comes
+      out in unexpected units and adjusting the offset feels unpredictable.
+  - label: Boolean, Solidify, Weighted Normal
+    note: Powerful and notoriously messy; booleans leave n-gons that need cleanup.
+    what: >-
+      Boolean cuts one mesh out of another, unions them, or keeps the intersection — the fastest
+      way to punch a hole or carve a shape. Solidify gives a flat surface thickness. Weighted
+      Normal cleans up the shading on hard-surface models where faces of very different sizes
+      meet. Boolean in particular is powerful and notoriously messy: it leaves n-gons and
+      stray edges wherever it cuts.
+    tools:
+    - name: Boolean modifier
+      where: Add Modifier ▸ Generate ▸ Boolean — Difference, Union, Intersect
+    - name: Solidify
+      where: Add Modifier ▸ Generate ▸ Solidify
+    - name: Weighted Normal
+      where: Add Modifier ▸ Normals ▸ Weighted Normal — needs smooth shading
+    - name: Bool Tool
+      where: A bundled add-on — enable in Preferences for faster boolean workflow
+    practice: >-
+      Punch a cylindrical hole through a cube with Boolean, apply it, and then look at the
+      resulting topology in wireframe. Count the n-gons. Then clean the cut up by hand into
+      quads.
+    understood: >-
+      You use booleans knowing they create cleanup work, and you can decide whether a given
+      cut is worth the repair or whether a loop cut would have been cleaner.
+    pitfall: >-
+      Stacking several booleans and applying them all at once. Each one cuts into the mess
+      left by the last, and the result can be geometry that is genuinely faster to remodel
+      than to fix.
+  - label: Stack order matters
+    note: Bevel-then-Subdivide is a different mesh from Subdivide-then-Bevel.
+    what: >-
+      Modifiers evaluate top to bottom, each one working on the output of the one above. That
+      makes the order part of the result, not a cosmetic detail. Bevel-then-Subdivide gives
+      you a sharp edge held by the bevel; Subdivide-then-Bevel bevels an already-smooth surface
+      and gives you something quite different. The same is true of Mirror and Boolean, where
+      the wrong order cuts one half only.
+    tools:
+    - name: Modifier reordering
+      where: The dropdown on each modifier ▸ Move Up / Move Down, or drag by the dots
+    - name: Move to First / Last
+      shortcut: Ctrl+Home / Ctrl+End with the modifier hovered
+    - name: Toggle viewport display
+      where: The monitor icon on each modifier — isolate what one is doing
+    - name: Apply
+      shortcut: Ctrl+A with the modifier hovered — destructive, do it last
+    practice: >-
+      Put Bevel and Subdivision Surface on the same cube and swap their order back and forth,
+      watching the result. Then put Mirror below a Boolean and see the cut appear on one side
+      only.
+    understood: >-
+      When a modifier stack produces something unexpected, reordering is one of the first
+      things you try, and you can predict what a swap will do before making it.
+    pitfall: >-
+      Applying modifiers early to "see them properly". Applying is destructive and throws
+      away the non-destructiveness that is the entire point — use the viewport toggle to inspect
+      instead.
+  checkpoint: Model a wheel rim using Array + Mirror, no manual duplication.
+- num: '02.4'
+  id: modeling.topology
+  title: Topology
+  hours: 15
+  summary: The domain's real skill — and rigging's hard prerequisite.
+  why: 'Anywhere a character will bend needs concentric loops so the surface has geometry
+    available to fold. Without them the mesh collapses when posed, and it cannot be corrected
+    later without remodelling. This is the single most consequential reason to learn topology
+    before rigging rather than after.
+
+    '
+  lessons:
+  - label: Quads, triangles, n-gons
+    note: N-gons on a curved surface cause shading artifacts — Blender guesses the triangulation.
+    what: >-
+      The three kinds of face, counted by their number of sides. Quads have four and are the
+      goal: they subdivide predictably, deform cleanly and let edge loops travel through them.
+      Triangles have three and are unavoidable in places, mostly harmless on flat areas, and
+      a problem on curved surfaces. N-gons have five or more; Blender has to invisibly triangulate
+      them to render, and on a curved surface its guess produces shading artifacts you did
+      not author.
+    tools:
+    - name: Select Faces by Sides
+      where: Select ▸ Select All by Trait ▸ Faces by Sides
+    - name: Statistics overlay
+      where: Viewport Overlays ▸ Statistics — live tri and face counts
+    - name: Triangulate Faces
+      shortcut: Ctrl+T
+    - name: Tris to Quads
+      shortcut: Alt+J
+    practice: >-
+      Use Select All by Trait to find every n-gon in a model you have already built. Convert
+      the ones on curved surfaces to quads and leave the ones on flat faces. Notice the shading
+      change on the curved ones.
+    understood: >-
+      You can find every non-quad face in a mesh in one operation, and you can say why an
+      n-gon on a flat panel is fine while the same n-gon on a curved shoulder is not.
+    pitfall: >-
+      Chasing every last triangle out of a mesh as a matter of principle. Triangles on flat,
+      hidden or non-deforming areas cost nothing — the effort belongs on curved and deforming
+      surfaces.
+  - label: Edge flow
+    note: Loops that follow the form — along a limb, around a mouth, never across.
+    what: >-
+      The direction the loops of a mesh travel across a form. Good edge flow follows the shape
+      — running along a limb, circling a mouth, wrapping a joint — rather than cutting across
+      it. It is what makes a surface deform believably and shade smoothly, and it is the difference
+      between a mesh that a rigger can work with and one they cannot.
+    tools:
+    - name: Select Edge Loop
+      shortcut: Alt+click
+    - name: Edge Slide
+      shortcut: G G
+    - name: Set Flow
+      where: LoopTools add-on ▸ Space / Relax — evens out uneven loops
+    - name: Wireframe overlay
+      shortcut: Shift+Z — read the flow without the surface in the way
+    practice: >-
+      Find a reference image of a well-topologised character head and copy its loop directions
+      onto a simple head shape of your own. You are studying the flow, not the shape.
+    understood: >-
+      You can look at a wireframe and say where the flow is fighting the form, and you plan
+      loops around features before modelling them rather than repairing afterwards.
+    pitfall: >-
+      Treating even, grid-like topology as the goal. Evenly spread loops that ignore the form
+      are worse than uneven loops that follow it — density belongs where the shape changes.
+  - label: Edge loops at deformation points
+    note: Elbows, knees, shoulders, hips, jaw. Missing loops cannot be fixed by rigging.
+    what: >-
+      Anywhere a mesh will bend needs concentric loops running around the bend, so there is
+      geometry available to fold. An elbow with one loop through it collapses when posed;
+      the same elbow with three or four loops folds like a surface with material in it. This
+      is the single most consequential reason to learn topology before rigging: no amount
+      of weight painting can add geometry that is not there, so the fix is always remodelling.
+    tools:
+    - name: Loop Cut and Slide
+      shortcut: Ctrl+R
+    - name: Select Edge Loop
+      shortcut: Alt+click
+    - name: Pose Mode preview
+      where: Rig it roughly and bend the joint to test before detailing
+    - name: Checker Deselect
+      where: Select ▸ Checker Deselect — thin out over-dense loop bands
+    practice: >-
+      Model a simple cylindrical arm with a single loop at the elbow, rig it with two bones,
+      and bend it. Watch it collapse. Add three loops around the elbow and bend it again.
+    understood: >-
+      You add loops at every joint before the model leaves the modelling stage, and you can
+      point at a bare joint on someone else's mesh and predict how it will fail.
+    pitfall: >-
+      Adding loops at the joint but spacing them evenly. The loops need to be concentrated
+      at the crease and spread out away from it, or the fold still reads as a kink rather
+      than a bend.
+  - label: Poles
+    note: The skill is placing 3- and 5-poles in flat hidden areas, not eliminating them.
+    what: >-
+      A vertex where a number of edges other than four meet. Three-edge poles (E-poles) and
+      five-edge poles (N-poles) are how topology changes density or direction — you cannot
+      redirect edge flow without them. They are not defects and cannot be eliminated on any
+      closed form. The actual skill is placing them where they will not be seen: on flat areas,
+      in hidden regions, away from anything that deforms or catches a highlight.
+    tools:
+    - name: Select All by Trait ▸ Faces by Sides
+      where: Indirect way to spot pole neighbourhoods
+    - name: Dissolve Edges
+      shortcut: X ▸ Dissolve Edges — redirect flow without leaving holes
+    - name: Merge
+      shortcut: M — collapse vertices to relocate a pole
+    - name: Matcap shading
+      where: Viewport shading ▸ Matcap — makes pole pinching obvious
+    practice: >-
+      Take a subdivided sphere and find its poles. Put a matcap on and look at how the surface
+      behaves around each one. Then deliberately move a pole from a curved area onto a flat
+      one and compare.
+    understood: >-
+      You can find the poles in your own mesh and judge whether each one is somewhere harmless,
+      rather than trying to remove them.
+    pitfall: >-
+      Trying to build pole-free topology. It is mathematically impossible on most closed forms,
+      and the attempt produces far worse meshes than accepting poles and placing them well.
+  - label: Reading shading artifacts
+    note: Pinching, faceting, dark patches — symptom back to cause.
+    what: >-
+      Learning to work backwards from a visual symptom to its cause in the mesh. Pinching
+      usually means a pole or a very tight loop on a curved surface. Faceting means smooth
+      shading without enough geometry, or a normals problem. Dark patches mean flipped normals
+      or overlapping faces. This diagnostic skill is what turns "it looks wrong and I don't
+      know why" into a specific thing to fix.
+    tools:
+    - name: Matcap shading
+      where: Viewport shading dropdown ▸ Matcap — pick a reflective one
+    - name: Face Orientation overlay
+      where: Viewport Overlays — red means flipped
+    - name: Merge by Distance
+      shortcut: M ▸ By Distance — finds overlapping vertices
+    - name: Recalculate Normals
+      shortcut: Shift+N
+    practice: >-
+      Deliberately introduce each of the three artifacts into a test sphere — a tight pole,
+      a flipped normal, a doubled face — and learn what each looks like under a reflective
+      matcap. You are building a lookup table in your head.
+    understood: >-
+      You can look at a bad-looking surface and name the likely cause before touching anything,
+      and you check with a matcap rather than a render.
+    pitfall: >-
+      Assuming a shading problem is a material or lighting problem. Almost all of them are
+      geometry, and looking at a matcap in solid shading answers the question in a second.
+  checkpoint: Take a supplied n-gon-heavy mesh and re-flow it to all quads.
+- num: '02.5'
+  id: modeling.hard-surface
+  title: Hard Surface & Precision
+  hours: 10
+  tag: recommended
+  summary: Exact measurement and mechanical detailing.
+  why: 'Most of the perceived complexity of a good hard-surface model comes from panel lines
+    and detailing rather than from the underlying shape.
+
+    '
+  lessons:
+  - label: Units and exact measurement
+    note: Typing values rather than dragging is what makes parts actually align.
+    what: >-
+      Setting the scene to real-world units and then typing dimensions rather than dragging
+      to them. It sounds fussy and it is what makes separate parts actually fit together —
+      a lid that is 0.1mm too wide is visibly wrong in a close-up render, and impossible to
+      fix by eye. It also keeps physics, lighting falloff and any export sane, all of which
+      assume your scene is roughly at real-world scale.
+    tools:
+    - name: Unit System
+      where: Scene Properties ▸ Units — Metric or Imperial, and Unit Scale
+    - name: Item panel dimensions
+      shortcut: N — type exact values into Dimensions
+    - name: Typed transforms
+      shortcut: G X 0.05 Enter — units are honoured
+    - name: Measure tool
+      where: The toolbar in Edit Mode — drag to measure an existing distance
+    practice: >-
+      Model a box with a lid where the lid must overhang by exactly 2mm on every side. Type
+      every value. Then render a close-up and check the seam is even all the way round.
+    understood: >-
+      You set units before starting a precision model, and you type dimensions rather than
+      dragging when the number matters.
+    pitfall: >-
+      Modelling at an arbitrary scale where a "chair" is forty metres tall. Everything looks
+      fine in isolation until depth of field, lighting falloff or a physics sim behaves bizarrely
+      because the scene is enormous.
+  - label: Bevel weights and creases
+    note: Adjustable after the fact — but less predictable on complex intersections.
+    what: >-
+      Two ways to control edge sharpness per-edge rather than globally. A bevel weight tells
+      the Bevel modifier how much to bevel a specific edge, so one modifier can handle edges
+      of several different widths. A crease tells Subdivision Surface to keep a specific edge
+      sharp without supporting loops. Both are adjustable after the fact, which makes them
+      far more flexible than baked-in geometry — and both are less predictable where several
+      weighted edges intersect.
+    tools:
+    - name: Edge Bevel Weight
+      shortcut: Ctrl+Shift+E
+    - name: Edge Crease
+      shortcut: Shift+E
+    - name: Bevel modifier ▸ Limit Method ▸ Weight
+      where: Makes the modifier read the weights
+    - name: Edge Data overlay
+      where: Viewport Overlays ▸ Creases / Bevel — shows which edges carry values
+    practice: >-
+      Model a simple bracket and control every edge's sharpness with weights on a single Bevel
+      modifier. Then rebuild the same sharpness with supporting loops instead, and compare
+      how easy each is to change.
+    understood: >-
+      You can choose between weights, creases and supporting loops based on how much you expect
+      to change the shape later, rather than always using the same one.
+    pitfall: >-
+      Relying on creases on a mesh that will be exported. Creases are a Blender concept —
+      most exchange formats drop them, and the model arrives smooth and wrong at the other
+      end.
+  - label: Panel lines and mechanical detail
+    note: Separations and seams that suggest a manufactured object, not one lump.
+    what: >-
+      The seams, separations and inset details that tell the eye an object was manufactured
+      out of parts rather than grown as one lump. Most of the perceived complexity of good
+      hard-surface work comes from this layer rather than from the underlying shape, which
+      is why a simple form with well-placed panel lines reads as more sophisticated than a
+      complicated form without them.
+    tools:
+    - name: Inset Faces
+      shortcut: I
+    - name: Bevel
+      shortcut: Ctrl+B — a tiny bevel either side of a panel line catches light
+    - name: Knife
+      shortcut: K — for freeform seams that do not follow loops
+    - name: Boolean
+      where: For cutting recesses, accepting the cleanup cost
+    practice: >-
+      Take a plain box and spend an hour adding only panel lines and small recesses — no shape
+      changes. Render before and after under the same light and compare how manufactured each
+      reads.
+    understood: >-
+      You look at real machinery and see where its parts divide, and you can add that layer
+      to a simple form without changing its silhouette.
+    pitfall: >-
+      Covering every surface in detail evenly. Real objects have dense detail in some places
+      and large plain areas in others, and uniform detail reads as noise rather than complexity.
+  checkpoint: Model a part to exact stated dimensions.
+tasks:
+- level: easy
+  label: Model a mug, a die, or a crate with clean quad topology
+  proves: Core tools and basic topology hygiene
+- level: medium
+  label: Model a flashlight or hinged toolbox — parts that fit together
+  proves: Modifier-stack thinking and precision
+- level: hard
+  label: Model a detailed prop that subdivides cleanly with no shading artifacts
+  proves: Full topology control under subdivision
+diagnostic: 'Easy and medium fine but hard shows pinching and dark patches? That is a topology
+  gap, not a tool gap — go back to 02.4, not 02.2. If the shapes come out wrong but the mesh
+  is clean, that is an observation gap: gather reference before modelling, not during.
+
+  '
+resources:
+- title: Blender Manual — Modeling
+  url: ''
+  kind: docs
+  cost: free
+  verify: true
+- title: Beginner modelling series (creator TBC)
+  url: ''
+  kind: playlist
+  cost: free
+  verify: true
+gallery:
+- slot: modeling-wireframe
+  caption: Wireframe of your cleanest quad mesh — the proof this domain asks for.
+- slot: modeling-hard-surface
+  caption: The hard task prop, subdivided, with no shading artifacts.
