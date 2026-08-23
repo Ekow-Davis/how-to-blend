@@ -152,17 +152,43 @@ export const DOMAINS: Domain[] = [
     "diagnostic": "If everything feels slow, it is navigation, not talent — you are still reaching for menus. If objects behave strangely when scaled or rotated, it is origins and un-applied transforms (01.3).\n",
     "resources": [
       {
-        "title": "Blender Manual — Interface",
-        "url": "",
+        "title": "Blender Manual — User Interface",
+        "url": "https://docs.blender.org/manual/en/latest/interface/index.html",
         "kind": "docs",
         "cost": "free",
-        "verify": true
+        "note": "The authoritative reference for every panel and editor. Bookmark it; you will use it more than any tutorial.",
+        "verify": false
       },
       {
-        "title": "Blender keymap reference card",
-        "url": "",
+        "title": "Blender Manual — Navigating the 3D viewport",
+        "url": "https://docs.blender.org/manual/en/latest/editors/3dview/navigate/index.html",
         "kind": "docs",
         "cost": "free",
+        "note": "Orbit, pan, zoom and the numpad views, written out precisely. Worth reading once properly.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Keymap reference",
+        "url": "https://docs.blender.org/manual/en/latest/interface/keymap/introduction.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "The full default keymap. Print the shortcuts you use most and keep them beside the monitor.",
+        "verify": false
+      },
+      {
+        "title": "Blender — download and LTS releases",
+        "url": "https://www.blender.org/download/",
+        "kind": "tool",
+        "cost": "free",
+        "note": "Take the LTS link below the main button. 01.1 explains why the version you pick matters.",
+        "verify": false
+      },
+      {
+        "title": "Blender Guru — Donut tutorial",
+        "url": "https://www.youtube.com/@blenderguru",
+        "kind": "playlist",
+        "cost": "free",
+        "note": "The most-used beginner series there is. Slow, thorough, and it covers Domains 01 to 06 in miniature.",
         "verify": true
       }
     ],
@@ -379,16 +405,42 @@ export const DOMAINS: Domain[] = [
     "resources": [
       {
         "title": "Blender Manual — Modeling",
-        "url": "",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/index.html",
         "kind": "docs",
         "cost": "free",
+        "note": "Meshes, edit-mode tools, modifiers and curves. The modifier pages are the most useful part.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Mesh editing tools",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Every tool from 02.2 in one place, with the options each one exposes.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Modifiers",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "The reference for 02.3. Read the Mirror, Subdivision Surface, Array and Boolean pages properly.",
+        "verify": false
+      },
+      {
+        "title": "Grant Abbitt — Blender for beginners",
+        "url": "https://www.youtube.com/@grabbitt",
+        "kind": "playlist",
+        "cost": "free",
+        "note": "Short, project-based modelling exercises. Good pacing if the Donut series feels too long.",
         "verify": true
       },
       {
-        "title": "Beginner modelling series (creator TBC)",
-        "url": "",
+        "title": "Polygon Runway — stylised modelling",
+        "url": "https://www.youtube.com/@PolygonRunway",
         "kind": "playlist",
         "cost": "free",
+        "note": "Timelapse-style scene builds. Watch for workflow and modifier use rather than step-by-step instruction.",
         "verify": true
       }
     ],
@@ -443,15 +495,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "The brush families",
-            "note": "Draw, Clay Strips, Grab, Smooth, Crease, Inflate — each has a distinct job."
+            "note": "Draw, Clay Strips, Grab, Smooth, Crease, Inflate — each has a distinct job.",
+            "hasDepth": true
           },
           {
             "label": "Dyntopo, Remesh, Multires",
-            "note": "On-the-fly detail, uniform rebuild, or stepped levels — Multires plays best with retopology."
+            "note": "On-the-fly detail, uniform rebuild, or stepped levels — Multires plays best with retopology.",
+            "hasDepth": true
           },
           {
             "label": "Symmetry and falloff",
-            "note": "Turn symmetry on before starting, not after. Falloff decides soft swell or hard ridge."
+            "note": "Turn symmetry on before starting, not after. Falloff decides soft swell or hard ridge.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Sculpt a recognisable rock with believable planar breakup."
@@ -466,19 +521,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Primary forms",
-            "note": "The big masses — overall gesture and proportion. Block large first."
+            "note": "The big masses — overall gesture and proportion. Block large first.",
+            "hasDepth": true
           },
           {
             "label": "Secondary forms",
-            "note": "Muscle groups, major folds, the planes of a face."
+            "note": "Muscle groups, major folds, the planes of a face.",
+            "hasDepth": true
           },
           {
             "label": "Tertiary detail",
-            "note": "Pores, scratches, fine wrinkles — last, and be willing to throw them away."
+            "note": "Pores, scratches, fine wrinkles — last, and be willing to throw them away.",
+            "hasDepth": true
           },
           {
             "label": "Reading silhouette",
-            "note": "Flat black against light. If it is not recognisable, no detail will save it."
+            "note": "Flat black against light. If it is not recognisable, no detail will save it.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Your sculpt is recognisable as a pure black silhouette."
@@ -493,19 +552,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Crease and Pinch",
-            "note": "Hard folds, lip lines, and the seams where forms meet."
+            "note": "Hard folds, lip lines, and the seams where forms meet.",
+            "hasDepth": true
           },
           {
             "label": "The cloth brush",
-            "note": "Folds that hang and bunch plausibly rather than being carved by hand."
+            "note": "Folds that hang and bunch plausibly rather than being carved by hand.",
+            "hasDepth": true
           },
           {
             "label": "Masking and face sets",
-            "note": "A temporary shield, and named regions you can isolate or hide."
+            "note": "A temporary shield, and named regions you can isolate or hide.",
+            "hasDepth": true
           },
           {
             "label": "Alphas and stencils",
-            "note": "Image-based detail stamped rather than hand-sculpted — tertiary work, last."
+            "note": "Image-based detail stamped rather than hand-sculpted — tertiary work, last.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Add fabric folds that follow an implied body underneath."
@@ -522,19 +585,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Why retopologise",
-            "note": "A four-million-triangle sculpt cannot be rigged or UV'd. Shape kept, structure replaced."
+            "note": "A four-million-triangle sculpt cannot be rigged or UV'd. Shape kept, structure replaced.",
+            "hasDepth": true
           },
           {
             "label": "Poly Build and shrinkwrap",
-            "note": "Building faces onto the surface, or snapping a rough mesh onto the form."
+            "note": "Building faces onto the surface, or snapping a rough mesh onto the form.",
+            "hasDepth": true
           },
           {
             "label": "Retopologising for deformation",
-            "note": "Concentric loops at every joint that will bend — otherwise the exercise is wasted."
+            "note": "Concentric loops at every joint that will bend — otherwise the exercise is wasted.",
+            "hasDepth": true
           },
           {
             "label": "Baking detail down",
-            "note": "Normal maps carry the sculpt's detail onto the low-poly mesh."
+            "note": "Normal maps carry the sculpt's detail onto the low-poly mesh.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A sculpt retopologised under 20k tris with clean joint loops."
@@ -561,17 +628,43 @@ export const DOMAINS: Domain[] = [
     "resources": [
       {
         "title": "Blender Manual — Sculpting",
-        "url": "",
+        "url": "https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/index.html",
         "kind": "docs",
         "cost": "free",
+        "note": "Brush-by-brush reference. The introduction pages cover Dyntopo, Remesh and Multires from 03.1.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Sculpt tools",
+        "url": "https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "What every brush actually does, which is faster to check here than to discover by experiment.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Retopology",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Blender's own notes on the snapping and Poly Build workflow from 03.4.",
+        "verify": false
+      },
+      {
+        "title": "YanSculpts — sculpting for beginners",
+        "url": "https://www.youtube.com/@YanSculpts",
+        "kind": "playlist",
+        "cost": "free",
+        "note": "Anatomy-led sculpting. Strong on the primary/secondary/tertiary progression in 03.2.",
         "verify": true
       },
       {
-        "title": "YanSculpts — beginner sculpting",
-        "url": "",
-        "kind": "video",
+        "title": "Poly Haven — alphas and textures",
+        "url": "https://polyhaven.com/textures",
+        "kind": "asset",
         "cost": "free",
-        "verify": true
+        "note": "CC0 greyscale maps usable as sculpting alphas for the stamping work in 03.3.",
+        "verify": false
       }
     ],
     "gallery": [
@@ -619,23 +712,28 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "The Principled BSDF",
-            "note": "One node, almost every real-world surface — set values rather than wire components."
+            "note": "One node, almost every real-world surface — set values rather than wire components.",
+            "hasDepth": true
           },
           {
             "label": "Roughness",
-            "note": "Real surfaces have varying roughness; one flat value is why materials read as plastic."
+            "note": "Real surfaces have varying roughness; one flat value is why materials read as plastic.",
+            "hasDepth": true
           },
           {
             "label": "Metallic is binary",
-            "note": "0 or 1 in reality. Rust is a masking problem, not a half-metallic one."
+            "note": "0 or 1 in reality. Rust is a masking problem, not a half-metallic one.",
+            "hasDepth": true
           },
           {
             "label": "IOR and transmission",
-            "note": "Glass, water, gemstones — real IOR values are documented constants, so look them up."
+            "note": "Glass, water, gemstones — real IOR values are documented constants, so look them up.",
+            "hasDepth": true
           },
           {
             "label": "Node Wrangler shortcuts",
-            "note": "Previewing any single node's output turns debugging from guesswork into inspection."
+            "note": "Previewing any single node's output turns debugging from guesswork into inspection.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Match three supplied reference photos using only Principled values."
@@ -650,19 +748,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "What a UV actually is",
-            "note": "Flatten the cardboard box, print on the flat card, fold it back up."
+            "note": "Flatten the cardboard box, print on the flat card, fold it back up.",
+            "hasDepth": true
           },
           {
             "label": "Seams",
-            "note": "Hide them along a natural edge, in a crevice, or where the camera will not look."
+            "note": "Hide them along a natural edge, in a crevice, or where the camera will not look.",
+            "hasDepth": true
           },
           {
             "label": "Unwrap, Smart UV Project, packing",
-            "note": "Manual is best and slowest; wasted space is wasted texture resolution."
+            "note": "Manual is best and slowest; wasted space is wasted texture resolution.",
+            "hasDepth": true
           },
           {
             "label": "The checker-texture test",
-            "note": "The only way to actually see stretching — the flat UV layout will not show it."
+            "note": "The only way to actually see stretching — the flat UV layout will not show it.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Unwrap a modelled prop with no visible stretching on a checker map."
@@ -677,15 +779,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Noise, Voronoi, Wave, Gradient",
-            "note": "Cloudy randomness, cellular patterns, bands and rings, and blend factors."
+            "note": "Cloudy randomness, cellular patterns, bands and rings, and blend factors.",
+            "hasDepth": true
           },
           {
             "label": "The Colour Ramp",
-            "note": "The workhorse — most setups are a generator feeding a ramp feeding something else."
+            "note": "The workhorse — most setups are a generator feeding a ramp feeding something else.",
+            "hasDepth": true
           },
           {
             "label": "Mapping and texture coordinates",
-            "note": "UV, Object or Generated space — the difference between behaving and swimming."
+            "note": "UV, Object or Generated space — the difference between behaving and swimming.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Build a wood or marble material with zero image textures."
@@ -700,23 +805,28 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "PBR texture sets",
-            "note": "Base colour, roughness, normal, ambient occlusion — what each map is for."
+            "note": "Base colour, roughness, normal, ambient occlusion — what each map is for.",
+            "hasDepth": true
           },
           {
             "label": "Normal vs bump vs displacement",
-            "note": "Only displacement changes the silhouette, and only it needs dense geometry."
+            "note": "Only displacement changes the silhouette, and only it needs dense geometry.",
+            "hasDepth": true
           },
           {
             "label": "Node Wrangler's one-shot setup",
-            "note": "Ctrl+Shift+T wires a whole folder of maps, colour spaces included."
+            "note": "Ctrl+Shift+T wires a whole folder of maps, colour spaces included.",
+            "hasDepth": true
           },
           {
             "label": "Non-Color colour space",
-            "note": "Roughness and normal maps store measurements, not colours — gamma silently ruins them."
+            "note": "Roughness and normal maps store measurements, not colours — gamma silently ruins them.",
+            "hasDepth": true
           },
           {
             "label": "Free CC0 sources",
-            "note": "Poly Haven, ambientCG, and BlenderKit's free tier."
+            "note": "Poly Haven, ambientCG, and BlenderKit's free tier.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Apply a downloaded PBR set correctly, with the normal map in Non-Color space."
@@ -732,15 +842,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Node groups",
-            "note": "Material logic made portable — the equivalent of writing a function."
+            "note": "Material logic made portable — the equivalent of writing a function.",
+            "hasDepth": true
           },
           {
             "label": "Masking and mixing",
-            "note": "Two clean materials plus a black-and-white mask beats one dirty material."
+            "note": "Two clean materials plus a black-and-white mask beats one dirty material.",
+            "hasDepth": true
           },
           {
             "label": "Geometry and Pointiness",
-            "note": "Chipping on exposed corners, dirt in recesses, painted by the mesh itself."
+            "note": "Chipping on exposed corners, dirt in recesses, painted by the mesh itself.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A reusable node group with exposed controls, working on two different objects."
@@ -766,19 +879,52 @@ export const DOMAINS: Domain[] = [
     "diagnostic": "If materials look flat and plastic it is almost always roughness — real surfaces have varying roughness, never one flat value. If textures look smeared, it is UVs (04.2), not shading.\n",
     "resources": [
       {
-        "title": "Blender Manual — Materials & Shading",
-        "url": "",
+        "title": "Blender Manual — Materials",
+        "url": "https://docs.blender.org/manual/en/latest/render/materials/index.html",
         "kind": "docs",
         "cost": "free",
-        "verify": true
+        "note": "Material slots, settings and how they attach to objects.",
+        "verify": false
       },
       {
-        "title": "Poly Haven texture library",
-        "url": "",
+        "title": "Blender Manual — Shader nodes",
+        "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "The reference for every node in 04.1 and 04.5, including the full Principled BSDF socket list.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — UV unwrapping",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Seams, unwrap methods and packing — the reference behind 04.2.",
+        "verify": false
+      },
+      {
+        "title": "Poly Haven — CC0 textures",
+        "url": "https://polyhaven.com/textures",
         "kind": "asset",
         "cost": "free",
-        "verify": true,
-        "note": "CC0 — no attribution required"
+        "note": "Full PBR sets, public domain, no attribution required. The safest default source.",
+        "verify": false
+      },
+      {
+        "title": "ambientCG — CC0 materials",
+        "url": "https://ambientcg.com/",
+        "kind": "asset",
+        "cost": "free",
+        "note": "A second large CC0 library. Useful when Poly Haven does not have the surface you need.",
+        "verify": false
+      },
+      {
+        "title": "Node Wrangler (bundled add-on)",
+        "url": "https://docs.blender.org/manual/en/latest/addons/node/node_wrangler.html",
+        "kind": "tool",
+        "cost": "free",
+        "note": "Ships with Blender, disabled. Ctrl+Shift+T and the viewer node are the two features worth learning first.",
+        "verify": false
       }
     ],
     "gallery": [
@@ -832,15 +978,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Point, Sun, Spot, Area",
-            "note": "A bare bulb, parallel rays where only angle matters, a cone, a window."
+            "note": "A bare bulb, parallel rays where only angle matters, a cone, a window.",
+            "hasDepth": true
           },
           {
             "label": "Power versus size",
-            "note": "Power is brightness. Size is shadow softness. Conflating them is a common early error."
+            "note": "Power is brightness. Size is shadow softness. Conflating them is a common early error.",
+            "hasDepth": true
           },
           {
             "label": "The inverse square law",
-            "note": "Double the distance, quarter the light — dramatic near the source, invisible far from it."
+            "note": "Double the distance, quarter the light — dramatic near the source, invisible far from it.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Produce hard and soft shadows on the same object using only light size."
@@ -855,15 +1004,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Three-point lighting",
-            "note": "Key makes the shadows, fill lifts them, rim separates subject from background."
+            "note": "Key makes the shadows, fill lifts them, rim separates subject from background.",
+            "hasDepth": true
           },
           {
             "label": "Key-to-fill ratio",
-            "note": "High ratio is noir; low ratio is comedy and product shots. One dial, whole mood."
+            "note": "High ratio is noir; low ratio is comedy and product shots. One dial, whole mood.",
+            "hasDepth": true
           },
           {
             "label": "Motivated lighting",
-            "note": "Every light needs an in-world reason. It makes decisions easier, not harder."
+            "note": "Every light needs an in-world reason. It makes decisions easier, not harder.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Light one object three ways — flat, dramatic, moody — changing nothing but lights."
@@ -878,15 +1030,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Environment textures",
-            "note": "A photographic panorama used as the light source, with correct colour and direction."
+            "note": "A photographic panorama used as the light source, with correct colour and direction.",
+            "hasDepth": true
           },
           {
             "label": "Sky texture and sun position",
-            "note": "Time of day as a parameter — more controllable, less photographically rich."
+            "note": "Time of day as a parameter — more controllable, less photographically rich.",
+            "hasDepth": true
           },
           {
             "label": "Strength and rotation",
-            "note": "Rotating an HDRI keys the subject from any direction; it need not be the visible background."
+            "note": "Rotating an HDRI keys the subject from any direction; it need not be the visible background.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Light a scene convincingly with an HDRI alone, then improve it with one added light."
@@ -901,15 +1056,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Colour temperature",
-            "note": "Warm reads as safety and daytime; cool reads as night, isolation, unease."
+            "note": "Warm reads as safety and daytime; cool reads as night, isolation, unease.",
+            "hasDepth": true
           },
           {
             "label": "Contrast and where the eye lands",
-            "note": "If the eye goes to the wrong place, darken the competitor rather than brighten the subject."
+            "note": "If the eye goes to the wrong place, darken the competitor rather than brighten the subject.",
+            "hasDepth": true
           },
           {
             "label": "Volumetrics",
-            "note": "Shafts, fog and atmosphere — enormous depth, significant render cost. Use deliberately."
+            "note": "Shafts, fog and atmosphere — enormous depth, significant render cost. Use deliberately.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Two renders of one scene reading as \"morning\" and \"late night\", via lighting only."
@@ -935,19 +1093,44 @@ export const DOMAINS: Domain[] = [
     "diagnostic": "If renders look flat, the key-to-fill ratio is too even — kill the fill and see what happens. If they look muddy, it is usually too many lights, not too few. Three good lights beat eight fighting ones.\n",
     "resources": [
       {
-        "title": "Blender Manual — Lighting",
-        "url": "",
+        "title": "Blender Manual — Lights",
+        "url": "https://docs.blender.org/manual/en/latest/render/lights/index.html",
         "kind": "docs",
         "cost": "free",
+        "note": "The four light types, their settings, and what size versus power actually control.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — World",
+        "url": "https://docs.blender.org/manual/en/latest/render/lights/world.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Environment textures, sky texture and the strength and rotation controls from 05.3.",
+        "verify": false
+      },
+      {
+        "title": "Poly Haven — CC0 HDRIs",
+        "url": "https://polyhaven.com/hdris",
+        "kind": "asset",
+        "cost": "free",
+        "note": "Hundreds of free HDRIs at every resolution. Take 2K unless the sky is visible in frame.",
+        "verify": false
+      },
+      {
+        "title": "Blender Studio — training and open projects",
+        "url": "https://studio.blender.org/",
+        "kind": "playlist",
+        "cost": "free",
+        "note": "Production-grade lighting and shading breakdowns from the team that makes Blender.",
         "verify": true
       },
       {
-        "title": "Poly Haven HDRI library",
-        "url": "",
-        "kind": "asset",
+        "title": "CG Cookie — lighting fundamentals",
+        "url": "https://www.youtube.com/@cgcookie",
+        "kind": "video",
         "cost": "free",
-        "verify": true,
-        "note": "CC0 — no attribution required"
+        "note": "Photography-led explanations of key, fill and rim that transfer directly to 05.2.",
+        "verify": true
       }
     ],
     "gallery": [
@@ -1000,15 +1183,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "How each engine works",
-            "note": "Rasterised approximation versus traced light — the same category as a game engine."
+            "note": "Rasterised approximation versus traced light — the same category as a game engine.",
+            "hasDepth": true
           },
           {
             "label": "What Eevee fakes",
-            "note": "Reflections, refraction and indirect light, each with a situation where it breaks."
+            "note": "Reflections, refraction and indirect light, each with a situation where it breaks.",
+            "hasDepth": true
           },
           {
             "label": "Choosing per project",
-            "note": "Eevee is your default on low-VRAM hardware; a glass-on-a-windowsill shot needs Cycles."
+            "note": "Eevee is your default on low-VRAM hardware; a glass-on-a-windowsill shot needs Cycles.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Render the same scene in both, and articulate three visible differences."
@@ -1023,15 +1209,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Samples and noise",
-            "note": "Noise halves for roughly four times the samples; render time scales with sample count."
+            "note": "Noise halves for roughly four times the samples; render time scales with sample count.",
+            "hasDepth": true
           },
           {
             "label": "Denoising",
-            "note": "A denoiser is guessing — at very low samples it blurs detail into a waxy flatness."
+            "note": "A denoiser is guessing — at very low samples it blurs detail into a waxy flatness.",
+            "hasDepth": true
           },
           {
             "label": "Resolution percentage",
-            "note": "Test-render at 25–50% while decisions are still being made. It costs nothing."
+            "note": "Test-render at 25–50% while decisions are still being made. It costs nothing.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Find the lowest sample count that still looks clean after denoising."
@@ -1047,23 +1236,28 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "GPU versus CPU compute",
-            "note": "GPU fails outright past VRAM; CPU leans on system RAM and finishes, slowly."
+            "note": "GPU fails outright past VRAM; CPU leans on system RAM and finishes, slowly.",
+            "hasDepth": true
           },
           {
             "label": "The Simplify panel",
-            "note": "Cap viewport subdivision separately from render — it costs final quality nothing."
+            "note": "Cap viewport subdivision separately from render — it costs final quality nothing.",
+            "hasDepth": true
           },
           {
             "label": "Instancing",
-            "note": "A thousand linked duplicates cost roughly one mesh. Alt+D, not Shift+D."
+            "note": "A thousand linked duplicates cost roughly one mesh. Alt+D, not Shift+D.",
+            "hasDepth": true
           },
           {
             "label": "Texture resolution discipline",
-            "note": "4K on a background prop is VRAM spent on pixels nobody will resolve."
+            "note": "4K on a background prop is VRAM spent on pixels nobody will resolve.",
+            "hasDepth": true
           },
           {
             "label": "Persistent data and image sequences",
-            "note": "A crash on frame 340 should cost frame 340, not the two hours before it."
+            "note": "A crash on frame 340 should cost frame 340, not the two hours before it.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Take a scene that will not render and make it render, documenting what you changed."
@@ -1078,15 +1272,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "PNG versus OpenEXR",
-            "note": "EXR holds far more per pixel and can carry multiple passes in one file."
+            "note": "EXR holds far more per pixel and can carry multiple passes in one file.",
+            "hasDepth": true
           },
           {
             "label": "Standard, Filmic, AgX",
-            "note": "Standard clips to flat white; the others roll off like film and the human eye."
+            "note": "Standard clips to flat white; the others roll off like film and the human eye.",
+            "hasDepth": true
           },
           {
             "label": "Render passes",
-            "note": "Introduced here, used properly in Domain 10's compositor."
+            "note": "Introduced here, used properly in Domain 10's compositor.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Output an EXR with separate passes and reassemble it."
@@ -1113,17 +1310,43 @@ export const DOMAINS: Domain[] = [
     "resources": [
       {
         "title": "Blender Manual — Rendering",
-        "url": "",
+        "url": "https://docs.blender.org/manual/en/latest/render/index.html",
         "kind": "docs",
         "cost": "free",
-        "verify": true
+        "note": "Both engines, sampling, performance and output settings in one section.",
+        "verify": false
       },
       {
-        "title": "Blender colour management guide",
-        "url": "",
+        "title": "Blender Manual — Cycles",
+        "url": "https://docs.blender.org/manual/en/latest/render/cycles/index.html",
         "kind": "docs",
         "cost": "free",
-        "verify": true
+        "note": "Sampling, denoising and device settings — the reference for 06.2 and 06.3.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Colour management",
+        "url": "https://docs.blender.org/manual/en/latest/render/color_management.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Standard, Filmic and AgX explained by the people who implemented them. Short and worth reading fully.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Render passes",
+        "url": "https://docs.blender.org/manual/en/latest/render/layers/passes.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Which passes exist and what each contains, ahead of using them in Domain 10.",
+        "verify": false
+      },
+      {
+        "title": "Blender Open Data — hardware benchmarks",
+        "url": "https://opendata.blender.org/",
+        "kind": "tool",
+        "cost": "free",
+        "note": "Real render times per GPU and CPU. Useful for setting expectations against your own machine.",
+        "verify": false
       }
     ],
     "gallery": [
@@ -1176,19 +1399,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Focal length",
-            "note": "24mm exaggerates depth, 85mm compresses it, 50mm approximates human vision."
+            "note": "24mm exaggerates depth, 85mm compresses it, 50mm approximates human vision.",
+            "hasDepth": true
           },
           {
             "label": "Sensor size and crop factor",
-            "note": "Matters for matching a real camera, and for reading advice written for another format."
+            "note": "Matters for matching a real camera, and for reading advice written for another format.",
+            "hasDepth": true
           },
           {
             "label": "Depth of field",
-            "note": "F-stop, focus distance, and a focus object that keeps focus locked as things move."
+            "note": "F-stop, focus distance, and a focus object that keeps focus locked as things move.",
+            "hasDepth": true
           },
           {
             "label": "Camera to view",
-            "note": "Navigate until it looks right, then snap the camera — or lock them together."
+            "note": "Navigate until it looks right, then snap the camera — or lock them together.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Same subject, three focal lengths, framed identically — describe what changed."
@@ -1203,19 +1430,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "The rule of thirds",
-            "note": "A reliable default — and breaking it deliberately then actually means something."
+            "note": "A reliable default — and breaking it deliberately then actually means something.",
+            "hasDepth": true
           },
           {
             "label": "Headroom and lead room",
-            "note": "Space above the head, and space in front of the gaze or the movement."
+            "note": "Space above the head, and space in front of the gaze or the movement.",
+            "hasDepth": true
           },
           {
             "label": "Staging",
-            "note": "Making the subject and the action unmistakably readable at a glance."
+            "note": "Making the subject and the action unmistakably readable at a glance.",
+            "hasDepth": true
           },
           {
             "label": "Guides and safe areas",
-            "note": "Passepartout and Blender's overlays — check composition while framing, not after."
+            "note": "Passepartout and Blender's overlays — check composition while framing, not after.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Reframe a badly-composed supplied shot; write one line on each change."
@@ -1230,19 +1461,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "The five moves",
-            "note": "Dolly, pan, tilt, truck, crane — each is a storytelling decision, not a technical one."
+            "note": "Dolly, pan, tilt, truck, crane — each is a storytelling decision, not a technical one.",
+            "hasDepth": true
           },
           {
             "label": "Empties and Track To",
-            "note": "Separate \"where the camera is\" from \"what it is looking at\" — both easier to control."
+            "note": "Separate \"where the camera is\" from \"what it is looking at\" — both easier to control.",
+            "hasDepth": true
           },
           {
             "label": "Rigs and path parenting",
-            "note": "Parent to a curve for a smooth predefined route."
+            "note": "Parent to a curve for a smooth predefined route.",
+            "hasDepth": true
           },
           {
             "label": "Camera Shakify",
-            "note": "Perfectly smooth motion is a persistent tell of CG. A little shake beats added geometry."
+            "note": "Perfectly smooth motion is a persistent tell of CG. A little shake beats added geometry.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A dolly-in with a focus pull that does not feel mechanical."
@@ -1257,19 +1492,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Shot types",
-            "note": "Wide establishes, medium carries dialogue, close-up forces attention, insert directs it."
+            "note": "Wide establishes, medium carries dialogue, close-up forces attention, insert directs it.",
+            "hasDepth": true
           },
           {
             "label": "Coverage",
-            "note": "Shooting a scene several ways so it can be assembled with cuts."
+            "note": "Shooting a scene several ways so it can be assembled with cuts.",
+            "hasDepth": true
           },
           {
             "label": "The 180-degree rule",
-            "note": "Cross the line and left-right flips — disorienting even when viewers cannot say why."
+            "note": "Cross the line and left-right flips — disorienting even when viewers cannot say why.",
+            "hasDepth": true
           },
           {
             "label": "Shot lists and storyboards",
-            "note": "The value is in having decided before you are deep in a scene wondering why nothing works."
+            "note": "The value is in having decided before you are deep in a scene wondering why nothing works.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A 5-shot list for a 15-second scene, with focal length noted per shot."
@@ -1296,16 +1535,42 @@ export const DOMAINS: Domain[] = [
     "resources": [
       {
         "title": "Blender Manual — Cameras",
-        "url": "",
+        "url": "https://docs.blender.org/manual/en/latest/render/cameras.html",
         "kind": "docs",
         "cost": "free",
-        "verify": true
+        "note": "Focal length, sensor fit, depth of field and the passepartout and guide overlays.",
+        "verify": false
       },
       {
-        "title": "Camera Shakify (free add-on)",
-        "url": "",
+        "title": "Blender Manual — Constraints",
+        "url": "https://docs.blender.org/manual/en/latest/animation/constraints/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Track To and Follow Path, which are the basis of the camera rigs in 07.3.",
+        "verify": false
+      },
+      {
+        "title": "Camera Shakify — official Blender Extension",
+        "url": "https://extensions.blender.org/add-ons/camera-shakify/",
         "kind": "tool",
         "cost": "free",
+        "note": "Free, by Nathan Vegdahl and Ian Hubert, built from tracked real handheld footage. Drag-and-drop install on Blender 4.2 and later.",
+        "verify": false
+      },
+      {
+        "title": "Camera Shakify — source",
+        "url": "https://github.com/EatTheFuture/camera_shakify",
+        "kind": "tool",
+        "cost": "free",
+        "note": "The GitHub repository, if you would rather install from a zip or read the shake data.",
+        "verify": false
+      },
+      {
+        "title": "Blender — official channel",
+        "url": "https://www.youtube.com/@BlenderOfficial",
+        "kind": "video",
+        "cost": "free",
+        "note": "Conference talks on cinematography and shot design from working studios.",
         "verify": true
       }
     ],
@@ -1359,19 +1624,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Bones — head, tail, roll",
-            "note": "Roll defines rotation axis; inconsistent roll makes animation confusing later."
+            "note": "Roll defines rotation axis; inconsistent roll makes animation confusing later.",
+            "hasDepth": true
           },
           {
             "label": "The three armature modes",
-            "note": "Object places it, Edit builds the rest state, Pose deviates from it."
+            "note": "Object places it, Edit builds the rest state, Pose deviates from it.",
+            "hasDepth": true
           },
           {
             "label": "Parenting and hierarchy",
-            "note": "Connected chains versus unconnected parents — this hierarchy is the rig's structure."
+            "note": "Connected chains versus unconnected parents — this hierarchy is the rig's structure.",
+            "hasDepth": true
           },
           {
             "label": "Naming conventions",
-            "note": ".L / .R is functional — mirroring, pose flipping and Rigify all depend on it."
+            "note": ".L / .R is functional — mirroring, pose flipping and Rigify all depend on it.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A symmetrical 6-bone arm chain built with correct naming and mirroring."
@@ -1386,19 +1655,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Automatic weights",
-            "note": "80% of the way, then broken at shoulders, hips, jaw and armpits."
+            "note": "80% of the way, then broken at shoulders, hips, jaw and armpits.",
+            "hasDepth": true
           },
           {
             "label": "Vertex groups",
-            "note": "Each bone has a group; each vertex carries a 0–1 weight. That is all it is."
+            "note": "Each bone has a group; each vertex carries a 0–1 weight. That is all it is.",
+            "hasDepth": true
           },
           {
             "label": "Brush, blur, normalise, levels",
-            "note": "Blur fixes hard creases; unnormalised weights make geometry shrink or explode."
+            "note": "Blur fixes hard creases; unnormalised weights make geometry shrink or explode.",
+            "hasDepth": true
           },
           {
             "label": "Diagnosing deformation failures",
-            "note": "Pinching is blending, candy-wrapper is a single twisting bone, stray influence is a group too wide."
+            "note": "Pinching is blending, candy-wrapper is a single twisting bone, stray influence is a group too wide.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "An arm that bends 90° at the elbow with no volume collapse."
@@ -1413,19 +1686,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "IK versus FK",
-            "note": "FK rotates down the chain; IK positions the extremity and solves backwards."
+            "note": "FK rotates down the chain; IK positions the extremity and solves backwards.",
+            "hasDepth": true
           },
           {
             "label": "Pole targets",
-            "note": "Without one, elbows and knees flip unpredictably mid-animation."
+            "note": "Without one, elbows and knees flip unpredictably mid-animation.",
+            "hasDepth": true
           },
           {
             "label": "Copy and Limit constraints",
-            "note": "Inherited rotation, locked location, and joints that cannot bend impossibly."
+            "note": "Inherited rotation, locked location, and joints that cannot bend impossibly.",
+            "hasDepth": true
           },
           {
             "label": "Drivers",
-            "note": "A rig can contain logic, not just structure."
+            "note": "A rig can contain logic, not just structure.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A leg with working IK and a pole target that never flips."
@@ -1440,23 +1717,28 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Meta-rig placement",
-            "note": "A knee marker slightly wrong produces a rig that bends in the wrong place."
+            "note": "A knee marker slightly wrong produces a rig that bends in the wrong place.",
+            "hasDepth": true
           },
           {
             "label": "The generated rig",
-            "note": "IK/FK switching, pole targets, foot rolls — and which controls not to touch."
+            "note": "IK/FK switching, pole targets, foot rolls — and which controls not to touch.",
+            "hasDepth": true
           },
           {
             "label": "Bone collections and layers",
-            "note": "Show only the face controls, or only the left arm, instead of a thicket."
+            "note": "Show only the face controls, or only the left arm, instead of a thicket.",
+            "hasDepth": true
           },
           {
             "label": "Custom bone shapes",
-            "note": "Not cosmetic — a rig you can grab confidently is measurably faster to animate."
+            "note": "Not cosmetic — a rig you can grab confidently is measurably faster to animate.",
+            "hasDepth": true
           },
           {
             "label": "Fixing generation errors",
-            "note": "Failures are reported explicitly and usually trace back to the meta-rig."
+            "note": "Failures are reported explicitly and usually trace back to the meta-rig.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A generated Rigify rig fully posed into a running pose."
@@ -1472,15 +1754,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Shape keys",
-            "note": "Alternative mesh shapes blended 0–1 — a smile, a blink, a clenched fist."
+            "note": "Alternative mesh shapes blended 0–1 — a smile, a blink, a clenched fist.",
+            "hasDepth": true
           },
           {
             "label": "Drivers linking sliders to shapes",
-            "note": "The animator moves one control and the expression follows."
+            "note": "The animator moves one control and the expression follows.",
+            "hasDepth": true
           },
           {
             "label": "Corrective shape keys",
-            "note": "Sculpt the fix by hand, drive it to appear only at that joint angle."
+            "note": "Sculpt the fix by hand, drive it to appear only at that joint angle.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A blink and a smile driven by two custom sliders."
@@ -1506,17 +1791,43 @@ export const DOMAINS: Domain[] = [
     "diagnostic": "Easy and hard fine but medium stiff? That is a reference gap, not a rigging gap — film your own hand and match it rather than guessing from memory. If joints tear or spike, it is weight painting (08.2). If limbs bend the wrong way, it is pole targets (08.3).\n",
     "resources": [
       {
-        "title": "Blender Manual — Rigging",
-        "url": "",
+        "title": "Blender Manual — Armatures",
+        "url": "https://docs.blender.org/manual/en/latest/animation/armatures/index.html",
         "kind": "docs",
         "cost": "free",
-        "verify": true
+        "note": "Bones, roll, the three modes and the hierarchy rules from 08.1.",
+        "verify": false
       },
       {
-        "title": "CGDive — rigging & weight painting",
-        "url": "",
-        "kind": "video",
+        "title": "Blender Manual — Weight painting",
+        "url": "https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/index.html",
+        "kind": "docs",
         "cost": "free",
+        "note": "Every brush and weight operation from 08.2, including Normalize and Limit Total.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Bone constraints",
+        "url": "https://docs.blender.org/manual/en/latest/animation/constraints/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "IK, pole targets, Copy Rotation and Limit Rotation — the reference for 08.3.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Rigify",
+        "url": "https://docs.blender.org/manual/en/latest/addons/rigging/rigify/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "The bundled add-on's own documentation: meta-rig types, parameters and generation errors.",
+        "verify": false
+      },
+      {
+        "title": "CGDive — rigging and weight painting",
+        "url": "https://www.youtube.com/@CGDive",
+        "kind": "playlist",
+        "cost": "free",
+        "note": "The most thorough free rigging channel for Blender. Strong specifically on Rigify and weight-painting diagnosis.",
         "verify": true
       }
     ],
@@ -1570,15 +1881,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Keyframes and the timeline",
-            "note": "Two keys with different values and Blender fills in every frame between."
+            "note": "Two keys with different values and Blender fills in every frame between.",
+            "hasDepth": true
           },
           {
             "label": "The Dope Sheet",
-            "note": "Strips away values and shows only when — which makes it the right tool for timing."
+            "note": "Strips away values and shows only when — which makes it the right tool for timing.",
+            "hasDepth": true
           },
           {
             "label": "Interpolation modes",
-            "note": "Constant steps, linear is robotic, bezier eases — and bezier is the default for a reason."
+            "note": "Constant steps, linear is robotic, bezier eases — and bezier is the default for a reason.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A cube that moves, rotates and scales on cue."
@@ -1593,19 +1907,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "F-curves",
-            "note": "Steep is fast, flat is slow, curvature is acceleration. Learn to read them."
+            "note": "Steep is fast, flat is slow, curvature is acceleration. Learn to read them.",
+            "hasDepth": true
           },
           {
             "label": "Easing",
-            "note": "Applying it well is usually a bigger improvement than adding more keyframes."
+            "note": "Applying it well is usually a bigger improvement than adding more keyframes.",
+            "hasDepth": true
           },
           {
             "label": "Spacing versus timing",
-            "note": "Timing is when and how long; spacing is the distribution within it — and spacing is weight."
+            "note": "Timing is when and how long; spacing is the distribution within it — and spacing is weight.",
+            "hasDepth": true
           },
           {
             "label": "Arcs",
-            "note": "Almost nothing in nature moves in a straight line between poses."
+            "note": "Almost nothing in nature moves in a straight line between poses.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Take a linear animation and make it feel alive using curves only."
@@ -1620,23 +1938,28 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Squash and stretch",
-            "note": "Volume should appear preserved — squash flatter and spread wider, or it reads as shrinking."
+            "note": "Volume should appear preserved — squash flatter and spread wider, or it reads as shrinking.",
+            "hasDepth": true
           },
           {
             "label": "Anticipation",
-            "note": "The small opposite movement first — it tells the audience what is about to happen."
+            "note": "The small opposite movement first — it tells the audience what is about to happen.",
+            "hasDepth": true
           },
           {
             "label": "Follow-through and overlapping action",
-            "note": "Hips lead, torso follows, head arrives last. This is what makes a body read as a body."
+            "note": "Hips lead, torso follows, head arrives last. This is what makes a body read as a body.",
+            "hasDepth": true
           },
           {
             "label": "Secondary action, exaggeration, appeal",
-            "note": "Supporting movement that stays subordinate; poses pushed past literal reality."
+            "note": "Supporting movement that stays subordinate; poses pushed past literal reality.",
+            "hasDepth": true
           },
           {
             "label": "The bouncing ball",
-            "note": "Genuinely diagnostic — get it right and most fundamentals are demonstrably there."
+            "note": "Genuinely diagnostic — get it right and most fundamentals are demonstrably there.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A ball bounce with correct weight, timing, squash and arc."
@@ -1651,15 +1974,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Blocking versus splining",
-            "note": "Stepped keys look crude by design — that is what makes revision cheap."
+            "note": "Stepped keys look crude by design — that is what makes revision cheap.",
+            "hasDepth": true
           },
           {
             "label": "Walk cycles",
-            "note": "Contact, down, passing, up. The rise and fall is what carries weight."
+            "note": "Contact, down, passing, up. The rise and fall is what carries weight.",
+            "hasDepth": true
           },
           {
             "label": "Weight shift and centre of gravity",
-            "note": "Every step is a controlled fall the swinging leg arrives just in time to catch."
+            "note": "Every step is a controlled fall the swinging leg arrives just in time to catch.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A walk cycle that reads as carrying weight, not floating."
@@ -1674,15 +2000,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Filming your own reference",
-            "note": "The highest-leverage habit available, and the one beginners most consistently skip."
+            "note": "The highest-leverage habit available, and the one beginners most consistently skip.",
+            "hasDepth": true
           },
           {
             "label": "Posing for clarity and silhouette",
-            "note": "The same silhouette test from sculpting, applied to a pose on screen for half a second."
+            "note": "The same silhouette test from sculpting, applied to a pose on screen for half a second.",
+            "hasDepth": true
           },
           {
             "label": "Lip sync and facial timing",
-            "note": "Mouth shapes are phonemes, not letters — few shapes timed well beat many timed badly."
+            "note": "Mouth shapes are phonemes, not letters — few shapes timed well beat many timed badly.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A 2–4s shot reading a clear emotion, with your reference footage beside it."
@@ -1697,15 +2026,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Actions and the NLA",
-            "note": "Self-contained animation blocks, treated as strips to repeat, blend and layer."
+            "note": "Self-contained animation blocks, treated as strips to repeat, blend and layer.",
+            "hasDepth": true
           },
           {
             "label": "Markers and camera binding",
-            "note": "Bind which camera is live over which frame range — render the whole cut at once."
+            "note": "Bind which camera is live over which frame range — render the whole cut at once.",
+            "hasDepth": true
           },
           {
             "label": "Library motion",
-            "note": "Mixamo for background characters and as reference for how a body performs an action."
+            "note": "Mixamo for background characters and as reference for how a body performs an action.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Three shots in one file, each with its own camera, playing in sequence."
@@ -1731,19 +2063,44 @@ export const DOMAINS: Domain[] = [
     "diagnostic": "If motion feels floaty it is spacing (09.2) — things accelerate and decelerate, they do not drift. If poses feel stiff it is reference: you are animating from memory instead of filming yourself. If a walk looks like sliding, check the foot contacts.\n",
     "resources": [
       {
-        "title": "Blender Manual — Animation & Rigging",
-        "url": "",
+        "title": "Blender Manual — Animation",
+        "url": "https://docs.blender.org/manual/en/latest/animation/index.html",
         "kind": "docs",
         "cost": "free",
+        "note": "Keyframes, the Dope Sheet, the Graph Editor, Actions and the NLA.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Graph Editor",
+        "url": "https://docs.blender.org/manual/en/latest/editors/graph_editor/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "F-curves, handles, interpolation and the F-Curve modifiers used for cycles and noise.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Non-Linear Animation",
+        "url": "https://docs.blender.org/manual/en/latest/editors/nla/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Actions as strips, for the scene assembly work in 09.6.",
+        "verify": false
+      },
+      {
+        "title": "Mixamo — free rigged characters and motion",
+        "url": "https://www.mixamo.com/",
+        "kind": "asset",
+        "cost": "free",
+        "note": "Free with an Adobe account. Use it for background characters and as reference, not for hero performance.",
         "verify": true
       },
       {
-        "title": "The Animator's Survival Kit",
-        "url": "",
-        "kind": "docs",
-        "cost": "paid",
-        "verify": true,
-        "note": "Reference text, not a tutorial"
+        "title": "The Animator's Survival Kit — Richard Williams",
+        "url": "https://www.faber.co.uk/product/9780571238347-the-animators-survival-kit/",
+        "kind": "video",
+        "cost": "free",
+        "note": "Not Blender-specific and the standard reference on the principles in 09.3. Worth owning if animation sticks.",
+        "verify": true
       }
     ],
     "gallery": [
@@ -1796,15 +2153,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Emitter versus hair particles",
-            "note": "Born-move-die for rain and sparks; static strands for fur, grass and fibres."
+            "note": "Born-move-die for rain and sparks; static strands for fur, grass and fibres.",
+            "hasDepth": true
           },
           {
             "label": "Scattering with weight-painted density",
-            "note": "Grass thick in the field and sparse on the worn path, painted onto the ground mesh."
+            "note": "Grass thick in the field and sparse on the worn path, painted onto the ground mesh.",
+            "hasDepth": true
           },
           {
             "label": "Geometry Nodes, via scattering",
-            "note": "Node thinking from Domain 04 transfers directly; the full subject is out of scope here."
+            "note": "Node thinking from Domain 04 transfers directly; the full subject is out of scope here.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Dust motes visible in a light beam."
@@ -1821,19 +2181,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Cloth simulation",
-            "note": "Most \"my cloth is broken\" problems are collision-margin problems, not cloth settings."
+            "note": "Most \"my cloth is broken\" problems are collision-margin problems, not cloth settings.",
+            "hasDepth": true
           },
           {
             "label": "Rigid body simulation",
-            "note": "Cheaper than cloth, and right whenever the outcome is tedious to animate but easy to describe."
+            "note": "Cheaper than cloth, and right whenever the outcome is tedious to animate but easy to describe.",
+            "hasDepth": true
           },
           {
             "label": "Smoke and fire",
-            "note": "Cost scales sharply with domain resolution — establish behaviour low, raise it last."
+            "note": "Cost scales sharply with domain resolution — establish behaviour low, raise it last.",
+            "hasDepth": true
           },
           {
             "label": "Baking and caching",
-            "note": "A sim you cannot scrub is a sim you cannot art-direct."
+            "note": "A sim you cannot scrub is a sim you cannot art-direct.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A flag in wind that does not pass through its own pole."
@@ -1848,19 +2212,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Render passes",
-            "note": "Diffuse, shadow, AO, reflection, mist, cryptomatte — this is why 06.4 wanted EXR."
+            "note": "Diffuse, shadow, AO, reflection, mist, cryptomatte — this is why 06.4 wanted EXR.",
+            "hasDepth": true
           },
           {
             "label": "Glare and bloom in post",
-            "note": "A real optical phenomenon, made adjustable afterward at no render cost."
+            "note": "A real optical phenomenon, made adjustable afterward at no render cost.",
+            "hasDepth": true
           },
           {
             "label": "Colour grading",
-            "note": "Curves and colour balance — cool shadows, warm highlights. Do not crush the blacks."
+            "note": "Curves and colour balance — cool shadows, warm highlights. Do not crush the blacks.",
+            "hasDepth": true
           },
           {
             "label": "Denoise, vignette, grain",
-            "note": "Perfectly clean digital images look artificial, and grain also masks banding."
+            "note": "Perfectly clean digital images look artificial, and grain also masks banding.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "One render before and after grading, side by side."
@@ -1875,19 +2243,23 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "The Video Sequence Editor",
-            "note": "A complete short can be assembled without ever leaving Blender."
+            "note": "A complete short can be assembled without ever leaving Blender.",
+            "hasDepth": true
           },
           {
             "label": "Cuts, transitions, sound sync",
-            "note": "A hard cut is correct the overwhelming majority of the time. Restraint is the discipline."
+            "note": "A hard cut is correct the overwhelming majority of the time. Restraint is the discipline.",
+            "hasDepth": true
           },
           {
             "label": "Codecs and containers",
-            "note": "MP4 is the wrapper, H.264 the compression — the safe default that plays everywhere."
+            "note": "MP4 is the wrapper, H.264 the compression — the safe default that plays everywhere.",
+            "hasDepth": true
           },
           {
             "label": "Image sequence to video",
-            "note": "Closes the loop from 06.3 — the frames you rendered safely, assembled and encoded."
+            "note": "Closes the loop from 06.3 — the frames you rendered safely, assembled and encoded.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A finished 15-second edit exported and playing on a phone."
@@ -1913,17 +2285,51 @@ export const DOMAINS: Domain[] = [
     "diagnostic": "If graded images look muddy, you are crushing blacks — pull the curve back. If sims explode or pass through objects, it is collision margins and substeps, not the sim itself. If sims look wrong at rest, it is almost always scale: Blender's physics cares about real-world units.\n",
     "resources": [
       {
-        "title": "Blender Manual — Physics & Compositing",
-        "url": "",
+        "title": "Blender Manual — Physics",
+        "url": "https://docs.blender.org/manual/en/latest/physics/index.html",
         "kind": "docs",
         "cost": "free",
+        "note": "Cloth, rigid body, smoke and the cache and bake settings from 10.2.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Compositing",
+        "url": "https://docs.blender.org/manual/en/latest/compositing/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Every compositor node, including Glare, Denoise, Cryptomatte and the colour nodes.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Particles",
+        "url": "https://docs.blender.org/manual/en/latest/physics/particles/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Emitter versus hair systems and the vertex-group controls from 10.1.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Video Sequencer",
+        "url": "https://docs.blender.org/manual/en/latest/video_editing/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Strips, cuts, transitions and encoding — the reference for 10.4.",
+        "verify": false
+      },
+      {
+        "title": "Erindale — Geometry Nodes",
+        "url": "https://www.youtube.com/@Erindale",
+        "kind": "playlist",
+        "cost": "free",
+        "note": "Where to go if the scattering in 10.1 makes you want the whole system. Deliberately out of scope here.",
         "verify": true
       },
       {
-        "title": "Geometry Nodes fundamentals series",
-        "url": "",
+        "title": "Blender — official channel",
+        "url": "https://www.youtube.com/@BlenderOfficial",
         "kind": "playlist",
         "cost": "free",
+        "note": "Release demos and conference talks covering simulation and compositing workflows.",
         "verify": true
       }
     ],
@@ -1970,15 +2376,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Reference board",
-            "note": "Gather in PureRef before modelling, not during."
+            "note": "Gather in PureRef before modelling, not during.",
+            "hasDepth": true
           },
           {
             "label": "Shot list",
-            "note": "Framing, focal length and camera move noted per shot."
+            "note": "Framing, focal length and camera move noted per shot.",
+            "hasDepth": true
           },
           {
             "label": "Storyboard",
-            "note": "Stick figures genuinely suffice — the value is in having decided."
+            "note": "Stick figures genuinely suffice — the value is in having decided.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A reference board and a numbered shot list, complete, before any geometry exists."
@@ -1993,15 +2402,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Grey stand-in models",
-            "note": "Proportion and placement only — no detail, no materials."
+            "note": "Proportion and placement only — no detail, no materials.",
+            "hasDepth": true
           },
           {
             "label": "Rough camera and stepped timing",
-            "note": "See the complete piece end to end while it is still cheap to change."
+            "note": "See the complete piece end to end while it is still cheap to change.",
+            "hasDepth": true
           },
           {
             "label": "Judging the whole",
-            "note": "If the piece does not work grey, detail will not rescue it."
+            "note": "If the piece does not work grey, detail will not rescue it.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "The full scene blocked out — grey models, cameras placed, timing stepped."
@@ -2016,15 +2428,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Replacing stand-ins progressively",
-            "note": "Keep the piece watchable end to end at every stage."
+            "note": "Keep the piece watchable end to end at every stage.",
+            "hasDepth": true
           },
           {
             "label": "Screen-prominence ordering",
-            "note": "Detail follows the camera, not your interest."
+            "note": "Detail follows the camera, not your interest.",
+            "hasDepth": true
           },
           {
             "label": "Knowing when a shot is done",
-            "note": "Done is \"reads correctly at playback speed\", not \"perfect when paused\"."
+            "note": "Done is \"reads correctly at playback speed\", not \"perfect when paused\".",
+            "hasDepth": true
           }
         ],
         "checkpoint": "Every blocking stand-in replaced, with the piece still playing end to end."
@@ -2039,15 +2454,18 @@ export const DOMAINS: Domain[] = [
         "lessons": [
           {
             "label": "Final lighting and render",
-            "note": "The decisions from Domains 05 and 06, applied for real under a deadline."
+            "note": "The decisions from Domains 05 and 06, applied for real under a deadline.",
+            "hasDepth": true
           },
           {
             "label": "Compositing and grade",
-            "note": "Passes, glare, colour balance, vignette, grain."
+            "note": "Passes, glare, colour balance, vignette, grain.",
+            "hasDepth": true
           },
           {
             "label": "Edit, sound, export",
-            "note": "Cut it together, lay in audio, encode something that plays anywhere."
+            "note": "Cut it together, lay in audio, encode something that plays anywhere.",
+            "hasDepth": true
           }
         ],
         "checkpoint": "A finished, rendered, composited, exported piece."
@@ -2073,19 +2491,44 @@ export const DOMAINS: Domain[] = [
     "diagnostic": "Stalling in production is almost always a pre-production failure — if you do not know what the shot is, you will keep remodelling. Go back to the shot list.\n",
     "resources": [
       {
-        "title": "PureRef (reference board tool)",
-        "url": "",
+        "title": "PureRef — reference board",
+        "url": "https://www.pureref.com/",
         "kind": "tool",
         "cost": "free",
-        "verify": true
+        "note": "Free, pay-what-you-want. Stays on top of other windows, which is the whole point of it.",
+        "verify": false
       },
       {
-        "title": "Blender open movies — production files",
-        "url": "",
+        "title": "Blender Open Movies — production files",
+        "url": "https://studio.blender.org/films/",
         "kind": "asset",
         "cost": "free",
-        "verify": true,
-        "note": "CC-BY — attribution required if used"
+        "note": "Every open movie's actual .blend files. Opening a finished production scene teaches more than any tutorial.",
+        "verify": false
+      },
+      {
+        "title": "Blender Studio — training",
+        "url": "https://studio.blender.org/training/",
+        "kind": "asset",
+        "cost": "paid",
+        "note": "Subscription-funded courses from the Blender team. The production-workflow material is the relevant part here.",
+        "verify": false
+      },
+      {
+        "title": "Blender Manual — Files and linking",
+        "url": "https://docs.blender.org/manual/en/latest/files/index.html",
+        "kind": "docs",
+        "cost": "free",
+        "note": "Linking, appending and library overrides — the reference for assembling a project across files.",
+        "verify": false
+      },
+      {
+        "title": "Blender Studio — open movie breakdowns",
+        "url": "https://www.youtube.com/@BlenderOfficial",
+        "kind": "video",
+        "cost": "free",
+        "note": "Post-mortems on real productions. Watch for how they scoped and cut, not for the tricks.",
+        "verify": true
       }
     ],
     "gallery": [

@@ -26,7 +26,7 @@ const emit = defineEmits<{ toggle: [] }>();
 <style scoped>
 .wrap {
   position: relative;
-  z-index: 70;
+  z-index: var(--z-effect-control);
   display: flex;
   align-items: center;
   gap: 14px;

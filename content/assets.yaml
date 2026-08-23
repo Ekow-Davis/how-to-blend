@@ -68,17 +68,22 @@
     WebGL. Swap target: a CC-BY still from blender.org's demo files — replace the
     file, keep the path, and add the artist credit to attribution_text.
 
-# ── Brand mark — NOT in the repo ──────────────────────────────────────────────
-# ViewportHero extrudes this if present and uses a built-in primitive form if not.
-# Download from blender.org/about/logo/ and save as the flat single-colour SVG.
-# See web/public/assets/brand/README.md. Uncomment when you add it:
-#
-# - file: /assets/brand/blender-logo.svg
-#   used_on: [landing]
-#   source_kind: permission
-#   creator: Blender Foundation
-#   attribution_text: "Blender and the Blender logo are trademarks of the Blender Foundation."
-#   notes: "Used to refer to Blender. Check blender.org/about/logo/ terms."
+- file: /assets/brand/blender-logo.svg
+  used_on: [landing]
+  source_kind: permission
+  creator: Blender Foundation
+  attribution_text: >
+    Blender and the Blender logo are trademarks of the Blender Foundation,
+    registered in the EU and USA. Used here to refer to Blender.
+  notes: >
+    The official application icon, taken from the Blender source tree at
+    release/freedesktop/icons/scalable/apps/blender.svg. Three solid-filled paths
+    (white, Blender blue #265787, Blender orange #e87d0d) on a 128x128 viewBox —
+    no gradients, which is why it extrudes cleanly.
+
+    This is a trademark, not a CC0 asset. Blender's guidelines permit using the
+    mark to refer to Blender, which is what a site teaching Blender is doing.
+    Read them before any commercial use: https://www.blender.org/about/logo/
 
 # ── Slots awaiting the owner's own renders ────────────────────────────────────
 # Every `gallery` entry in content/domains/*.yaml renders an empty, labelled slot

@@ -63,7 +63,7 @@ const { currentStreak, practisedToday } = useStreak();
   position: sticky;
   top: 0;
   background: var(--color-bg);
-  z-index: 40;
+  z-index: var(--z-nav);
   flex-wrap: wrap;
 }
 .nav__streak {

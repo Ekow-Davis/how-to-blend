@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { MAP_DOMAINS, CAPSTONE, HOURS_LABEL } from "@/content/generated";
 import NodeGlyph from "@/components/roadmap/NodeGlyph.vue";
+import { accentScope } from "@/content/domain-color";
 import TagChip from "@/components/ui/TagChip.vue";
 import { useProgress } from "@/composables/useProgress";
 
@@ -64,9 +65,9 @@ const rows = computed(() =>
           <RouterLink
             v-if="r.side === 'left'"
             :to="`/roadmap/${r.domain.slug}`"
-            class="node"
+            class="node accent-scope"
             :class="{ 'node--inv': r.domain.signature_effect, 'node--dashed': r.dashed }"
-            :style="{ animationDelay: r.delay }"
+            :style="{ animationDelay: r.delay, ...accentScope(r.domain.slug) }"
           >
             <NodeGlyph :demo="r.domain.demo" :inverted="!!r.domain.signature_effect" />
             <div class="node__text">
@@ -89,12 +90,12 @@ const rows = computed(() =>
           <span
             class="spine__dot"
             :class="{ 'spine__dot--hollow': r.dashed }"
-            :style="{ animationDelay: r.delay }"
+            :style="{ animationDelay: r.delay, ...accentScope(r.domain.slug) }"
           ></span>
           <span
             class="spine__arm"
             :class="[`spine__arm--${r.side}`, { 'spine__arm--dashed': r.dashed }]"
-            :style="{ animationDelay: r.delay }"
+            :style="{ animationDelay: r.delay, ...accentScope(r.domain.slug) }"
           ></span>
         </div>
 
@@ -103,9 +104,9 @@ const rows = computed(() =>
           <RouterLink
             v-if="r.side === 'right'"
             :to="`/roadmap/${r.domain.slug}`"
-            class="node node--right"
+            class="node node--right accent-scope"
             :class="{ 'node--inv': r.domain.signature_effect, 'node--dashed': r.dashed }"
-            :style="{ animationDelay: r.delay }"
+            :style="{ animationDelay: r.delay, ...accentScope(r.domain.slug) }"
           >
             <NodeGlyph :demo="r.domain.demo" :inverted="!!r.domain.signature_effect" />
             <div class="node__text">

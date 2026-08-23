@@ -651,17 +651,40 @@ diagnostic: 'If motion feels floaty it is spacing (09.2) — things accelerate a
 
   '
 resources:
-- title: Blender Manual — Animation & Rigging
-  url: ''
+- title: Blender Manual — Animation
+  url: https://docs.blender.org/manual/en/latest/animation/index.html
   kind: docs
   cost: free
-  verify: true
-- title: The Animator's Survival Kit
-  url: ''
+  note: Keyframes, the Dope Sheet, the Graph Editor, Actions and the NLA.
+  verify: false
+- title: Blender Manual — Graph Editor
+  url: https://docs.blender.org/manual/en/latest/editors/graph_editor/index.html
   kind: docs
-  cost: paid
+  cost: free
+  note: F-curves, handles, interpolation and the F-Curve modifiers used for cycles and noise.
+  verify: false
+- title: Blender Manual — Non-Linear Animation
+  url: https://docs.blender.org/manual/en/latest/editors/nla/index.html
+  kind: docs
+  cost: free
+  note: Actions as strips, for the scene assembly work in 09.6.
+  verify: false
+- title: Mixamo — free rigged characters and motion
+  url: https://www.mixamo.com/
+  kind: asset
+  cost: free
+  note: >-
+    Free with an Adobe account. Use it for background characters and as reference, not for
+    hero performance.
   verify: true
-  note: Reference text, not a tutorial
+- title: The Animator's Survival Kit — Richard Williams
+  url: https://www.faber.co.uk/product/9780571238347-the-animators-survival-kit/
+  kind: video
+  cost: free
+  note: >-
+    Not Blender-specific and the standard reference on the principles in 09.3. Worth owning
+    if animation sticks.
+  verify: true
 gallery:
 - slot: animation-ball
   caption: Your bouncing ball, with the arc traced.

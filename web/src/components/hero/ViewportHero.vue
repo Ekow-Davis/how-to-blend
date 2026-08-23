@@ -17,7 +17,7 @@
  * Reduced motion keeps the object but stops the idle drift; dragging still
  * works, because that is user-initiated.
  */
-import { ref, onMounted, onBeforeUnmount, computed } from "vue";
+import { ref, onMounted, onBeforeUnmount, computed, nextTick, watch } from "vue";
 import { prefersReducedMotion, prefersSaveData } from "@/composables/useReducedMotion";
 import type { HeroHandle } from "@/demos/hero-scene";
 
@@ -33,6 +33,7 @@ const dragging = ref(false);
 const orbiting = ref(false);
 
 let handle: HeroHandle | null = null;
+let ro: ResizeObserver | null = null;
 let dragFrom: { x: number; y: number; ox: number; oy: number } | null = null;
 let orbitLast: { x: number; y: number } | null = null;
 
@@ -58,12 +59,33 @@ onMounted(async () => {
     handle = await heroScene(canvas.value, { static: prefersReducedMotion() });
     await handle.ready;
     mode.value = "live";
+
+    // The canvas was display:none while mode was "pending", so it measured 0
+    // wide and the drawing buffer was sized 1x1. Now that it is visible, wait
+    // for the DOM to settle and re-measure. Without this the object is either
+    // invisible (reduced motion, no loop to self-correct) or briefly wrong.
+    await nextTick();
+    handle.refresh();
+
+    // Keep it correct through window resizes, expand/collapse, and the window
+    // being dragged into a narrower part of the layout.
+    ro = new ResizeObserver(() => handle?.refresh());
+    if (canvas.value) ro.observe(canvas.value);
   } catch {
     mode.value = "poster";
   }
 });
 
+// Collapsing hides the body, so on re-open the canvas needs re-measuring before
+// it will draw at the right size.
+watch([state, expanded], async () => {
+  await nextTick();
+  handle?.refresh();
+});
+
 onBeforeUnmount(() => {
+  ro?.disconnect();
+  ro = null;
   handle?.dispose();
   handle = null;
 });
@@ -285,7 +307,7 @@ const frameStyle = computed(() => ({
 
 .win {
   position: relative;
-  z-index: 5;
+  z-index: var(--z-hero);
   border: var(--rule-hand) solid var(--ink);
   border-radius: var(--radius-card);
   overflow: hidden;

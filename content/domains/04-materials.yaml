@@ -629,17 +629,46 @@ diagnostic: 'If materials look flat and plastic it is almost always roughness �
 
   '
 resources:
-- title: Blender Manual — Materials & Shading
-  url: ''
+- title: Blender Manual — Materials
+  url: https://docs.blender.org/manual/en/latest/render/materials/index.html
   kind: docs
   cost: free
-  verify: true
-- title: Poly Haven texture library
-  url: ''
+  note: Material slots, settings and how they attach to objects.
+  verify: false
+- title: Blender Manual — Shader nodes
+  url: https://docs.blender.org/manual/en/latest/render/shader_nodes/index.html
+  kind: docs
+  cost: free
+  note: >-
+    The reference for every node in 04.1 and 04.5, including the full Principled BSDF socket
+    list.
+  verify: false
+- title: Blender Manual — UV unwrapping
+  url: https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html
+  kind: docs
+  cost: free
+  note: Seams, unwrap methods and packing — the reference behind 04.2.
+  verify: false
+- title: Poly Haven — CC0 textures
+  url: https://polyhaven.com/textures
   kind: asset
   cost: free
-  verify: true
-  note: CC0 — no attribution required
+  note: Full PBR sets, public domain, no attribution required. The safest default source.
+  verify: false
+- title: ambientCG — CC0 materials
+  url: https://ambientcg.com/
+  kind: asset
+  cost: free
+  note: A second large CC0 library. Useful when Poly Haven does not have the surface you need.
+  verify: false
+- title: Node Wrangler (bundled add-on)
+  url: https://docs.blender.org/manual/en/latest/addons/node/node_wrangler.html
+  kind: tool
+  cost: free
+  note: >-
+    Ships with Blender, disabled. Ctrl+Shift+T and the viewer node are the two features worth
+    learning first.
+  verify: false
 gallery:
 - slot: materials-checker
   caption: The checker test on your unwrap — distortion visible or not.

@@ -654,14 +654,41 @@ diagnostic: 'Easy and medium fine but hard shows pinching and dark patches? That
   '
 resources:
 - title: Blender Manual — Modeling
-  url: ''
+  url: https://docs.blender.org/manual/en/latest/modeling/index.html
   kind: docs
   cost: free
-  verify: true
-- title: Beginner modelling series (creator TBC)
-  url: ''
+  note: >-
+    Meshes, edit-mode tools, modifiers and curves. The modifier pages are the most useful
+    part.
+  verify: false
+- title: Blender Manual — Mesh editing tools
+  url: https://docs.blender.org/manual/en/latest/modeling/meshes/editing/index.html
+  kind: docs
+  cost: free
+  note: Every tool from 02.2 in one place, with the options each one exposes.
+  verify: false
+- title: Blender Manual — Modifiers
+  url: https://docs.blender.org/manual/en/latest/modeling/modifiers/index.html
+  kind: docs
+  cost: free
+  note: >-
+    The reference for 02.3. Read the Mirror, Subdivision Surface, Array and Boolean pages
+    properly.
+  verify: false
+- title: Grant Abbitt — Blender for beginners
+  url: https://www.youtube.com/@grabbitt
   kind: playlist
   cost: free
+  note: Short, project-based modelling exercises. Good pacing if the Donut series feels too
+    long.
+  verify: true
+- title: Polygon Runway — stylised modelling
+  url: https://www.youtube.com/@PolygonRunway
+  kind: playlist
+  cost: free
+  note: >-
+    Timelapse-style scene builds. Watch for workflow and modifier use rather than step-by-step
+    instruction.
   verify: true
 gallery:
 - slot: modeling-wireframe

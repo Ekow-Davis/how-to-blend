@@ -6,6 +6,7 @@ import type { Topic } from "@/content/types";
 import TagChip from "@/components/ui/TagChip.vue";
 import GallerySlotView from "@/components/ui/GallerySlot.vue";
 import ConceptDemo from "@/components/demos/ConceptDemo.vue";
+import { accentScope } from "@/content/domain-color";
 import TopicSheet from "@/components/roadmap/TopicSheet.vue";
 import LightsOut from "@/components/effects/LightsOut.vue";
 import LightSwitch from "@/components/effects/LightSwitch.vue";
@@ -67,7 +68,9 @@ watch(() => route.params.slug, maybeFire);
 </script>
 
 <template>
-  <div v-if="domain">
+  <!-- One variable recolours the entire page: header, glyphs, demo, checkboxes,
+       the topic sheet. See src/content/domain-color.ts. -->
+  <div v-if="domain" class="accent-scope" :style="accentScope(domain.slug)">
     <!-- header -->
     <section class="head plate-sweep">
       <div class="head__main">

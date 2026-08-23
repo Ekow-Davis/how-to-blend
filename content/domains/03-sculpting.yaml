@@ -489,15 +489,38 @@ diagnostic: 'If your sculpts look busy but unclear, you are detailing before the
   '
 resources:
 - title: Blender Manual — Sculpting
-  url: ''
+  url: https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/index.html
   kind: docs
   cost: free
-  verify: true
-- title: YanSculpts — beginner sculpting
-  url: ''
-  kind: video
+  note: >-
+    Brush-by-brush reference. The introduction pages cover Dyntopo, Remesh and Multires from
+    03.1.
+  verify: false
+- title: Blender Manual — Sculpt tools
+  url: https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/index.html
+  kind: docs
   cost: free
+  note: >-
+    What every brush actually does, which is faster to check here than to discover by experiment.
+  verify: false
+- title: Blender Manual — Retopology
+  url: https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html
+  kind: docs
+  cost: free
+  note: Blender's own notes on the snapping and Poly Build workflow from 03.4.
+  verify: false
+- title: YanSculpts — sculpting for beginners
+  url: https://www.youtube.com/@YanSculpts
+  kind: playlist
+  cost: free
+  note: Anatomy-led sculpting. Strong on the primary/secondary/tertiary progression in 03.2.
   verify: true
+- title: Poly Haven — alphas and textures
+  url: https://polyhaven.com/textures
+  kind: asset
+  cost: free
+  note: CC0 greyscale maps usable as sculpting alphas for the stamping work in 03.3.
+  verify: false
 gallery:
 - slot: sculpting-silhouette
   caption: Your sculpt as a flat black silhouette — the 03.2 checkpoint.

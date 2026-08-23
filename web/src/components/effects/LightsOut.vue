@@ -62,7 +62,7 @@ onBeforeUnmount(() => {
 .dark {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: var(--z-effect-veil);
   pointer-events: none;
   overflow: hidden;
 }
@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
   position: fixed;
   right: 20px;
   bottom: 20px;
-  z-index: 90;
+  z-index: var(--z-effect-top);
   font-size: 11px;
   letter-spacing: 0.14em;
   padding: 12px 16px;

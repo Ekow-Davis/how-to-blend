@@ -10,6 +10,7 @@
 import { ref, computed } from "vue";
 import { useProfile } from "@/composables/useProfile";
 import { subscribeReminders, unsubscribeReminders } from "@/lib/api";
+import { zoneOptions, offsetMinutes, formatOffset, detectZone } from "@/lib/timezones";
 
 const { profile } = useProfile();
 
@@ -17,6 +18,23 @@ const busy = ref(false);
 const result = ref<{ ok: boolean; message: string } | null>(null);
 
 const emailLooksValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email.trim()));
+
+/** Options include the stored zone even if it is not one of the listed ones. */
+const zones = computed(() => zoneOptions(profile.timezone));
+
+/** What the reminder time means in plain terms, under the picker. */
+const zoneNote = computed(() => {
+  const off = offsetMinutes(profile.timezone);
+  const detected = detectZone();
+  const same = detected === profile.timezone;
+  return same
+    ? `${formatOffset(off)} — matches this device.`
+    : `${formatOffset(off)} — your device says ${detected.replace(/_/g, " ")}.`;
+});
+
+function useDeviceZone(): void {
+  profile.timezone = detectZone();
+}
 
 const CADENCES: { value: "daily" | "weekdays" | "weekly"; label: string; note: string }[] = [
   { value: "daily", label: "Every day", note: "One nudge a day" },
@@ -80,9 +98,25 @@ async function unsubscribe(): Promise<void> {
       </div>
       <div class="field">
         <label class="mono field__label" for="rem-tz">Timezone</label>
-        <input id="rem-tz" v-model="profile.timezone" type="text" class="input" />
+        <select id="rem-tz" v-model="profile.timezone" class="input">
+          <option v-for="z in zones" :key="z.value" :value="z.value">
+            {{ z.label }}
+          </option>
+        </select>
       </div>
     </div>
+
+    <p class="tznote">
+      {{ zoneNote }}
+      <button
+        v-if="profile.timezone !== detectZone()"
+        type="button"
+        class="tznote__fix"
+        @click="useDeviceZone"
+      >
+        Use this device's timezone
+      </button>
+    </p>
 
     <fieldset class="field">
       <legend class="mono field__label">How often</legend>
@@ -166,6 +200,35 @@ async function unsubscribe(): Promise<void> {
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr);
   gap: 14px;
+}
+
+.tznote {
+  margin-top: -6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-neutral-700);
+}
+.tznote__fix {
+  margin-left: 6px;
+  font-size: 12.5px;
+  color: var(--color-accent-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tznote__fix:hover {
+  color: var(--color-accent);
+}
+
+/* Native select needs the arrow room and the same chrome as the text inputs. */
+select.input {
+  appearance: none;
+  padding-right: 34px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% + 2px), calc(100% - 13px) calc(50% + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
 }
 
 .input {

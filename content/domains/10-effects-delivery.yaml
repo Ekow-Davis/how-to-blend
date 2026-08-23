@@ -483,15 +483,43 @@ diagnostic: 'If graded images look muddy, you are crushing blacks — pull the c
 
   '
 resources:
-- title: Blender Manual — Physics & Compositing
-  url: ''
+- title: Blender Manual — Physics
+  url: https://docs.blender.org/manual/en/latest/physics/index.html
   kind: docs
   cost: free
-  verify: true
-- title: Geometry Nodes fundamentals series
-  url: ''
+  note: Cloth, rigid body, smoke and the cache and bake settings from 10.2.
+  verify: false
+- title: Blender Manual — Compositing
+  url: https://docs.blender.org/manual/en/latest/compositing/index.html
+  kind: docs
+  cost: free
+  note: Every compositor node, including Glare, Denoise, Cryptomatte and the colour nodes.
+  verify: false
+- title: Blender Manual — Particles
+  url: https://docs.blender.org/manual/en/latest/physics/particles/index.html
+  kind: docs
+  cost: free
+  note: Emitter versus hair systems and the vertex-group controls from 10.1.
+  verify: false
+- title: Blender Manual — Video Sequencer
+  url: https://docs.blender.org/manual/en/latest/video_editing/index.html
+  kind: docs
+  cost: free
+  note: Strips, cuts, transitions and encoding — the reference for 10.4.
+  verify: false
+- title: Erindale — Geometry Nodes
+  url: https://www.youtube.com/@Erindale
   kind: playlist
   cost: free
+  note: >-
+    Where to go if the scattering in 10.1 makes you want the whole system. Deliberately out
+    of scope here.
+  verify: true
+- title: Blender — official channel
+  url: https://www.youtube.com/@BlenderOfficial
+  kind: playlist
+  cost: free
+  note: Release demos and conference talks covering simulation and compositing workflows.
   verify: true
 gallery:
 - slot: effects-raw-vs-composited

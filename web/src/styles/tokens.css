@@ -19,9 +19,12 @@
      Warm grey studio paper, not cream. Cream + serif + terracotta is the house
      style of every AI-generated "crafted" page; this is duller, greyer and
      closer to the actual paper a reference sheet gets printed on. */
-  --paper: #e9e5dc;
-  --paper-deep: #ded9ce;
-  --paper-light: #f4f1ea;
+  /* Mostly white, with just enough warmth that the paper tooth reads as paper
+     rather than as screen noise. The previous values were a full shade darker,
+     which made every colour on top of them sit in the same muted register. */
+  --paper: #faf8f4;
+  --paper-deep: #efebe3;
+  --paper-light: #ffffff;
   --ink: #1a1817;
   --pencil: #6b6560;
 
@@ -41,9 +44,9 @@
   --color-accent-2: var(--blue);
   --color-divider: color-mix(in srgb, var(--ink) 34%, transparent);
 
-  --color-neutral-100: #f7f4ee;
-  --color-neutral-200: #ebe7de;
-  --color-neutral-300: #d8d3c7;
+  --color-neutral-100: #fbf9f5;
+  --color-neutral-200: #f0ede6;
+  --color-neutral-300: #ddd8cd;
   --color-neutral-400: #bcb6a9;
   --color-neutral-500: #9d968a;
   --color-neutral-600: #7e786d;
@@ -61,6 +64,28 @@
   --color-accent-700: #9a4d08;
   --color-accent-800: #713907;
   --color-accent-900: #4a2606;
+
+  /* ── Domain hues ─────────────────────────────────────────────────────────
+     Each domain carries its own colour. This is not decoration: the roadmap is
+     eleven distinct bodies of work, and a reader who has been in Rigging for a
+     fortnight should recognise the page before reading a word of it. It also
+     gives the site the range it was missing — orange and blue lead, and red,
+     yellow, green and violet appear because the subject matter divides that way,
+     not because variety was applied on top.
+
+     Blender's own orange sits on Modeling, the domain people spend the most
+     hours in, and its blue on Orientation, the one everyone starts with. */
+  --dom-orientation: #2a5da8;
+  --dom-modeling: #e87d0d;
+  --dom-sculpting: #c0512f;
+  --dom-materials: #7b4fb5;
+  --dom-lighting: #dfa50f;
+  --dom-rendering: #0f8a80;
+  --dom-camera: #4a8f3c;
+  --dom-rigging: #4257b2;
+  --dom-animation: #c43a7a;
+  --dom-effects: #1c86c4;
+  --dom-capstone: #a8681f;
 
   /* ── Type ────────────────────────────────────────────────────────────────
      Bricolage Grotesque for display: a variable grotesque with deliberately
@@ -119,4 +144,44 @@
   --bg-grain: url("/assets/bg/concrete-grain.svg");
   --bg-sweep: url("/assets/bg/studio-sweep.svg");
   --bg-wire: url("/assets/bg/topology-wire.svg");
+}
+
+
+/* ── Local accent scoping ───────────────────────────────────────────────────
+   Set --accent-base on any element and its whole subtree gets a matching accent
+   ramp. Every component already paints with var(--color-accent) and friends, so
+   a domain page can recolour itself entirely by setting one variable — no
+   component needs to know that per-domain colour exists.
+
+   Ramp steps are mixed rather than hand-authored: eleven domains x six steps
+   would be sixty-six hex values to keep in sync, and they would drift. */
+[style*="--accent-base"],
+.accent-scope {
+  --color-accent: var(--accent-base);
+  --color-accent-100: color-mix(in srgb, var(--accent-base) 12%, white);
+  --color-accent-200: color-mix(in srgb, var(--accent-base) 26%, white);
+  --color-accent-300: color-mix(in srgb, var(--accent-base) 45%, white);
+  --color-accent-400: color-mix(in srgb, var(--accent-base) 72%, white);
+  --color-accent-500: var(--accent-base);
+  --color-accent-600: color-mix(in srgb, var(--accent-base) 84%, black);
+  --color-accent-700: color-mix(in srgb, var(--accent-base) 68%, black);
+  --color-accent-800: color-mix(in srgb, var(--accent-base) 52%, black);
+  --color-accent-900: color-mix(in srgb, var(--accent-base) 38%, black);
+  --orange: var(--accent-base);
+  --orange-deep: color-mix(in srgb, var(--accent-base) 78%, black);
+}
+
+/* ── Layer scale ────────────────────────────────────────────────────────────
+   Written down because it was not, and the omission cost a real bug: the
+   lighting page's switch sat at 70 and the topic sheet at 50, so the switch
+   painted on top of the sheet's text. Anything that stacks reads from here. */
+:root {
+  --z-hero: 5;
+  --z-nav: 40;
+  --z-effect-veil: 60;
+  --z-effect-control: 70;
+  --z-effect-top: 90;
+  /* The sheet is modal — it must clear every page effect, including the
+     lights-out veil, or it cannot be read while an effect is running. */
+  --z-modal: 200;
 }

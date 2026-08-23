@@ -465,15 +465,38 @@ diagnostic: 'If renders look washed out, it is colour management (06.4), not lig
   '
 resources:
 - title: Blender Manual — Rendering
-  url: ''
+  url: https://docs.blender.org/manual/en/latest/render/index.html
   kind: docs
   cost: free
-  verify: true
-- title: Blender colour management guide
-  url: ''
+  note: Both engines, sampling, performance and output settings in one section.
+  verify: false
+- title: Blender Manual — Cycles
+  url: https://docs.blender.org/manual/en/latest/render/cycles/index.html
   kind: docs
   cost: free
-  verify: true
+  note: Sampling, denoising and device settings — the reference for 06.2 and 06.3.
+  verify: false
+- title: Blender Manual — Colour management
+  url: https://docs.blender.org/manual/en/latest/render/color_management.html
+  kind: docs
+  cost: free
+  note: >-
+    Standard, Filmic and AgX explained by the people who implemented them. Short and worth
+    reading fully.
+  verify: false
+- title: Blender Manual — Render passes
+  url: https://docs.blender.org/manual/en/latest/render/layers/passes.html
+  kind: docs
+  cost: free
+  note: Which passes exist and what each contains, ahead of using them in Domain 10.
+  verify: false
+- title: Blender Open Data — hardware benchmarks
+  url: https://opendata.blender.org/
+  kind: tool
+  cost: free
+  note: >-
+    Real render times per GPU and CPU. Useful for setting expectations against your own machine.
+  verify: false
 gallery:
 - slot: rendering-samples
   caption: The same frame at your lowest acceptable sample count, and at four times it.

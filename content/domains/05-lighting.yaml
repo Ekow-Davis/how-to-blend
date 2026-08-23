@@ -411,17 +411,36 @@ diagnostic: 'If renders look flat, the key-to-fill ratio is too even — kill th
 
   '
 resources:
-- title: Blender Manual — Lighting
-  url: ''
+- title: Blender Manual — Lights
+  url: https://docs.blender.org/manual/en/latest/render/lights/index.html
   kind: docs
   cost: free
-  verify: true
-- title: Poly Haven HDRI library
-  url: ''
+  note: The four light types, their settings, and what size versus power actually control.
+  verify: false
+- title: Blender Manual — World
+  url: https://docs.blender.org/manual/en/latest/render/lights/world.html
+  kind: docs
+  cost: free
+  note: Environment textures, sky texture and the strength and rotation controls from 05.3.
+  verify: false
+- title: Poly Haven — CC0 HDRIs
+  url: https://polyhaven.com/hdris
   kind: asset
   cost: free
+  note: Hundreds of free HDRIs at every resolution. Take 2K unless the sky is visible in frame.
+  verify: false
+- title: Blender Studio — training and open projects
+  url: https://studio.blender.org/
+  kind: playlist
+  cost: free
+  note: Production-grade lighting and shading breakdowns from the team that makes Blender.
   verify: true
-  note: CC0 — no attribution required
+- title: CG Cookie — lighting fundamentals
+  url: https://www.youtube.com/@cgcookie
+  kind: video
+  cost: free
+  note: Photography-led explanations of key, fill and rim that transfer directly to 05.2.
+  verify: true
 gallery:
 - slot: lighting-three-ways
   caption: One object, three lighting treatments — flat, dramatic, moody.

@@ -24,6 +24,8 @@ import * as THREE from "three";
 export interface HeroHandle {
   /** Nudge the object's rotation — called by pointer drag. */
   rotateBy(dx: number, dy: number): void;
+  /** Re-measure the canvas and redraw. Call after any layout change. */
+  refresh(): void;
   /** True once the object is in the scene and the first frame has drawn. */
   ready: Promise<void>;
   /** Which of the two objects ended up rendering. */
@@ -37,8 +39,8 @@ const BRAND_SVG = "/assets/brand/blender-logo.svg";
 function clay(color: number): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     color,
-    roughness: 0.52,
-    metalness: 0.06,
+    roughness: 0.44,
+    metalness: 0.08,
     flatShading: false
   });
 }
@@ -89,22 +91,39 @@ async function extrudeSvg(url: string): Promise<THREE.Group> {
   );
 
   const g = new THREE.Group();
+  let layer = 0;
   for (const path of data.paths) {
     const fill = path.userData?.style?.fill;
     const color =
       fill && fill !== "none" ? new THREE.Color().setStyle(fill).getHex() : 0xe87d0d;
-    const material = clay(color);
+    // Pure white reads as blown out under the key light; warm it very slightly
+    // so the back layer still shows shading rather than clipping to flat.
+    const material = clay(color === 0xffffff ? 0xf6f1e8 : color);
 
+    // Layered depth rather than one flat slab.
+    //
+    // The official mark is three stacked solid shapes — a white disc behind, the
+    // Blender blue over it, the orange arc in front. Extruding all three to the
+    // same depth makes their front faces coplanar, which z-fights into a
+    // flickering mess. Giving each successive path more depth turns the stack
+    // into actual relief: the mark reads as machined out of layers, which is
+    // what "a 3D render of the logo" should look like.
+    const depth = 10 + layer * 7;
     for (const shape of SVGLoader.createShapes(path)) {
       const geo = new THREE.ExtrudeGeometry(shape, {
-        depth: 14,
+        depth,
         bevelEnabled: true,
-        bevelThickness: 2,
-        bevelSize: 1.6,
+        bevelThickness: 1.6,
+        bevelSize: 1.2,
         bevelSegments: 3
       });
-      g.add(new THREE.Mesh(geo, material));
+      const mesh = new THREE.Mesh(geo, material);
+      // Push each layer forward as well as making it thicker, so the silhouette
+      // of every colour stays visible from an angle.
+      mesh.position.z = layer * 1.5;
+      g.add(mesh);
     }
+    layer++;
   }
 
   // SVG's Y axis points down; three's points up.
@@ -116,10 +135,16 @@ async function extrudeSvg(url: string): Promise<THREE.Group> {
   box.getSize(size);
   box.getCenter(centre);
 
+  if (g.children.length === 0) {
+    // Nothing parsed — hand back an empty group so the caller's child-count
+    // check rejects it rather than mounting an invisible object.
+    return new THREE.Group();
+  }
+
   const inner = new THREE.Group();
   g.position.sub(centre);
   inner.add(g);
-  const scale = 2.4 / Math.max(size.x, size.y, size.z || 1);
+  const scale = 2.7 / Math.max(size.x, size.y, size.z || 1);
   inner.scale.setScalar(scale);
   return inner;
 }
@@ -174,14 +199,44 @@ export async function heroScene(
     renderer.render(scene, camera);
   }
 
-  const ready = (async () => {
-    let object: THREE.Group;
+  /**
+   * Is the brand SVG actually there?
+   *
+   * A bare `res.ok` is NOT sufficient, and getting this wrong produced an empty
+   * hero. Vite's dev server (and most SPA hosts) answer an unknown path with
+   * index.html and a 200, so the check passed, SVGLoader was handed a page of
+   * HTML, parsed zero paths out of it, and returned a group with no children —
+   * a blank viewport with no error anywhere to explain it.
+   *
+   * So: require a 200 AND an SVG content type, and treat anything else as absent.
+   */
+  async function brandAssetExists(): Promise<boolean> {
     try {
-      const head = await fetch(BRAND_SVG, { method: "HEAD" });
-      if (!head.ok) throw new Error("absent");
-      object = await extrudeSvg(BRAND_SVG);
-      usedSource = "brand";
+      const res = await fetch(BRAND_SVG, { method: "HEAD" });
+      if (!res.ok) return false;
+      const type = res.headers.get("content-type") ?? "";
+      return type.includes("svg");
     } catch {
+      return false;
+    }
+  }
+
+  const ready = (async () => {
+    let object: THREE.Group | null = null;
+    if (await brandAssetExists()) {
+      try {
+        const extruded = await extrudeSvg(BRAND_SVG);
+        // Second guard: a file that exists but yields no geometry is still a
+        // blank hero. Only accept it if something actually came out.
+        if (extruded.children.length > 0) {
+          object = extruded;
+          usedSource = "brand";
+        }
+      } catch {
+        object = null;
+      }
+    }
+    if (!object) {
       object = fallbackObject();
       usedSource = "fallback";
     }
@@ -206,6 +261,16 @@ export async function heroScene(
   return {
     ready,
     source: () => usedSource,
+    /**
+     * Re-measure and redraw. Needed because the canvas starts inside a
+     * `v-show` that is false — display:none means clientWidth is 0, so the
+     * first render sizes the drawing buffer to 1x1. The animation loop fixes
+     * that on its next frame, but under reduced motion there IS no loop, so
+     * without this the object stays 1x1 and invisible forever.
+     */
+    refresh() {
+      render();
+    },
     rotateBy(dx, dy) {
       pivot.rotation.y += dx * 0.0075;
       pivot.rotation.x = THREE.MathUtils.clamp(

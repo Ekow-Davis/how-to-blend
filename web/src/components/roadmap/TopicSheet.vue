@@ -243,7 +243,7 @@ onBeforeUnmount(() => {
   position: fixed;
   inset: 0;
   background: rgba(32, 30, 29, 0.34);
-  z-index: 50;
+  z-index: var(--z-modal);
   display: flex;
   justify-content: flex-end;
 }

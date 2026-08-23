@@ -617,15 +617,38 @@ diagnostic: 'Easy and hard fine but medium stiff? That is a reference gap, not a
 
   '
 resources:
-- title: Blender Manual — Rigging
-  url: ''
+- title: Blender Manual — Armatures
+  url: https://docs.blender.org/manual/en/latest/animation/armatures/index.html
   kind: docs
   cost: free
-  verify: true
-- title: CGDive — rigging & weight painting
-  url: ''
-  kind: video
+  note: Bones, roll, the three modes and the hierarchy rules from 08.1.
+  verify: false
+- title: Blender Manual — Weight painting
+  url: https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/index.html
+  kind: docs
   cost: free
+  note: Every brush and weight operation from 08.2, including Normalize and Limit Total.
+  verify: false
+- title: Blender Manual — Bone constraints
+  url: https://docs.blender.org/manual/en/latest/animation/constraints/index.html
+  kind: docs
+  cost: free
+  note: IK, pole targets, Copy Rotation and Limit Rotation — the reference for 08.3.
+  verify: false
+- title: Blender Manual — Rigify
+  url: https://docs.blender.org/manual/en/latest/addons/rigging/rigify/index.html
+  kind: docs
+  cost: free
+  note: 'The bundled add-on''s own documentation: meta-rig types, parameters and generation
+    errors.'
+  verify: false
+- title: CGDive — rigging and weight painting
+  url: https://www.youtube.com/@CGDive
+  kind: playlist
+  cost: free
+  note: >-
+    The most thorough free rigging channel for Blender. Strong specifically on Rigify and
+    weight-painting diagnosis.
   verify: true
 gallery:
 - slot: rigging-weights

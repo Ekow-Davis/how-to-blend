@@ -381,17 +381,43 @@ diagnostic: 'Stalling in production is almost always a pre-production failure �
 
   '
 resources:
-- title: PureRef (reference board tool)
-  url: ''
+- title: PureRef — reference board
+  url: https://www.pureref.com/
   kind: tool
   cost: free
-  verify: true
-- title: Blender open movies — production files
-  url: ''
+  note: Free, pay-what-you-want. Stays on top of other windows, which is the whole point of
+    it.
+  verify: false
+- title: Blender Open Movies — production files
+  url: https://studio.blender.org/films/
   kind: asset
   cost: free
+  note: >-
+    Every open movie's actual .blend files. Opening a finished production scene teaches more
+    than any tutorial.
+  verify: false
+- title: Blender Studio — training
+  url: https://studio.blender.org/training/
+  kind: asset
+  cost: paid
+  note: >-
+    Subscription-funded courses from the Blender team. The production-workflow material is
+    the relevant part here.
+  verify: false
+- title: Blender Manual — Files and linking
+  url: https://docs.blender.org/manual/en/latest/files/index.html
+  kind: docs
+  cost: free
+  note: >-
+    Linking, appending and library overrides — the reference for assembling a project across
+    files.
+  verify: false
+- title: Blender Studio — open movie breakdowns
+  url: https://www.youtube.com/@BlenderOfficial
+  kind: video
+  cost: free
+  note: Post-mortems on real productions. Watch for how they scoped and cut, not for the tricks.
   verify: true
-  note: CC-BY — attribution required if used
 gallery:
 - slot: capstone-reference-board
   caption: The reference board the whole piece was built from.

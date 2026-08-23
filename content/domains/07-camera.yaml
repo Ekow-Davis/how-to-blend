@@ -354,14 +354,14 @@ topics:
   - label: Camera Shakify
     note: Perfectly smooth motion is a persistent tell of CG. A little shake beats added geometry.
     what: >-
-      A free third-party add-on that applies recorded real-camera motion to a Blender camera.
+      A free add-on, by Nathan Vegdahl and Ian Hubert, that applies recorded real-camera motion to a Blender camera. It is now an official Blender Extension, so on 4.2 and later it installs by drag-and-drop rather than from a loose zip.
       Perfectly smooth camera movement is one of the most persistent tells of CG — real cameras
       are held by people or mounted on imperfect rigs, and the tiny irregularity is something
       audiences read as physical presence. A little shake usually adds more realism than a
       great deal of extra geometry.
     tools:
     - name: Camera Shakify
-      where: Third-party — install the .zip via Preferences ▸ Add-ons
+      where: Blender Extensions — drag and drop into Blender 4.2 or later
     - name: Noise modifier
       where: Graph Editor ▸ Channel ▸ Add F-Curve Modifier ▸ Noise — the manual alternative
     - name: Parent to an empty
@@ -516,14 +516,36 @@ diagnostic: 'If shots feel amateur despite good models, it is usually focal leng
   '
 resources:
 - title: Blender Manual — Cameras
-  url: ''
+  url: https://docs.blender.org/manual/en/latest/render/cameras.html
   kind: docs
   cost: free
-  verify: true
-- title: Camera Shakify (free add-on)
-  url: ''
+  note: Focal length, sensor fit, depth of field and the passepartout and guide overlays.
+  verify: false
+- title: Blender Manual — Constraints
+  url: https://docs.blender.org/manual/en/latest/animation/constraints/index.html
+  kind: docs
+  cost: free
+  note: Track To and Follow Path, which are the basis of the camera rigs in 07.3.
+  verify: false
+- title: Camera Shakify — official Blender Extension
+  url: https://extensions.blender.org/add-ons/camera-shakify/
   kind: tool
   cost: free
+  note: >-
+    Free, by Nathan Vegdahl and Ian Hubert, built from tracked real handheld footage. Drag-and-drop
+    install on Blender 4.2 and later.
+  verify: false
+- title: Camera Shakify — source
+  url: https://github.com/EatTheFuture/camera_shakify
+  kind: tool
+  cost: free
+  note: The GitHub repository, if you would rather install from a zip or read the shake data.
+  verify: false
+- title: Blender — official channel
+  url: https://www.youtube.com/@BlenderOfficial
+  kind: video
+  cost: free
+  note: Conference talks on cinematography and shot design from working studios.
   verify: true
 gallery:
 - slot: camera-focal-lengths
